@@ -16,7 +16,7 @@ import 'skull_king_player_tile.dart';
 import 'skull_king_ui_tools.dart';
 
 class SkullKingRoundScreen extends ConsumerWidget {
-  static const String path = "/skull-king-round";
+  static const String path = "skull-king-round";
 
   const SkullKingRoundScreen({super.key});
 

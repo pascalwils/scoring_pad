@@ -44,7 +44,7 @@ class SkullKingUiTools {
           onChanged: (value) async {
             if (value != null) {
               final result =
-                  await context.push<SkullKingGame>('${SkullKingRoundScreen.path}/${SkullKingRoundEditScreen.path}/$value');
+                  await context.push<SkullKingGame>('/${SkullKingRoundScreen.path}/${SkullKingRoundEditScreen.path}/$value');
               callback(result);
             }
           },

@@ -24,14 +24,14 @@ class SkullKingGameEngine extends GameEngine {
   void startGame(BuildContext context, WidgetRef ref, List<GamePlayer> players) {
     SkullKingGame game = _createGame(context, players);
     ref.read(currentGameManager.notifier).startGame(players, game);
-    context.go(SkullKingRoundScreen.path);
+    context.go('/${SkullKingRoundScreen.path}');
   }
 
   @override
   void continueGame(BuildContext context, WidgetRef ref) {
     final currentGame = ref.read(currentGameManager).game as SkullKingGame;
     if (currentGame.currentRound < currentGame.nbRounds()) {
-      context.go(SkullKingRoundScreen.path);
+      context.go('/${SkullKingRoundScreen.path}');
     } else {
       endGame(context);
     }
@@ -47,7 +47,7 @@ class SkullKingGameEngine extends GameEngine {
 
   @override
   void endGame(BuildContext context) {
-    context.go(SkullKingEndScreen.path);
+    context.go('/${SkullKingEndScreen.path}');
   }
 
   @override

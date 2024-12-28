@@ -16,7 +16,7 @@ import 'players_selection/player_selection_screen.dart';
 import 'game_categories_screen.dart';
 
 class GameStartScreen extends ConsumerWidget {
-  static const String path = '/game-start-screen';
+  static const String path = 'game-start-screen';
   static const int defaultMin = 2;
   static const int defaultMax = 8;
 
@@ -49,7 +49,7 @@ class GameStartScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(state.gameType?.getName(tr) ?? ""),
         leading: TextButton(
-          onPressed: () => context.go(GameCategoriesScreen.path),
+          onPressed: () => context.go('/${GameCategoriesScreen.path}'),
           child: Icon(
             Icons.arrow_back,
             color: Theme.of(context).colorScheme.onPrimaryContainer,
@@ -72,14 +72,14 @@ class GameStartScreen extends ConsumerWidget {
     final bounds = ref.read(currentEngineProvider)?.getPlayerNumberBounds(context);
     final nbMinPlayers = bounds?.min ?? defaultMin;
     final nbMaxPlayers = bounds?.max ?? defaultMax;
-    context.push('${GameStartScreen.path}/${PlayerSelectionScreen.path}/$nbMinPlayers/$nbMaxPlayers');
+    context.push('/${GameStartScreen.path}/${PlayerSelectionScreen.path}/$nbMinPlayers/$nbMaxPlayers');
   }
 
   void _onSettings(BuildContext context) {
-    context.go('${GameStartScreen.path}/${GameSettingsScreen.path}');
+    context.go('/${GameStartScreen.path}/${GameSettingsScreen.path}');
   }
 
   void _onRules(BuildContext context) {
-    context.go('${GameStartScreen.path}/${RulesScreen.path}');
+    context.go('/${GameStartScreen.path}/${RulesScreen.path}');
   }
 }

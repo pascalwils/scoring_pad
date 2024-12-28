@@ -15,7 +15,7 @@ import 'standard_game_round_screen_state_provider.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameRoundScreen extends ConsumerWidget {
-  static const String path = "/standard-game-round";
+  static const String path = "standard-game-round";
 
   const StandardGameRoundScreen({super.key});
 

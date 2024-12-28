@@ -20,7 +20,7 @@ abstract class StandardGameEngine extends GameEngine {
   void startGame(BuildContext context, WidgetRef ref, List<GamePlayer> players) {
     StandardGame game = _createGame(context, players);
     ref.read(currentGameManager.notifier).startGame(players, game);
-    context.go(StandardGameRoundScreen.path);
+    context.go('/${StandardGameRoundScreen.path}');
   }
 
   @override
@@ -29,13 +29,13 @@ abstract class StandardGameEngine extends GameEngine {
     if (currentGame.isFinished()) {
       endGame(context);
     } else {
-      context.go(StandardGameRoundScreen.path);
+      context.go('/${StandardGameRoundScreen.path}');
     }
   }
 
   @override
   void endGame(BuildContext context) {
-    context.go(StandardGameEndScreen.path);
+    context.go('/${StandardGameEndScreen.path}');
   }
 
   StandardGameParameters getCreationParameters(BuildContext context);

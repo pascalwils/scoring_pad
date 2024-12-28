@@ -11,7 +11,7 @@ import 'favorite_games_screen.dart';
 import 'games_screen.dart';
 
 class GameCategoriesScreen extends ConsumerWidget {
-  static String path = "/game_categories";
+  static String path = "game_categories";
 
   const GameCategoriesScreen({super.key});
 
@@ -70,7 +70,7 @@ class _CategoryEntry extends _Entry {
 
   @override
   void callback(BuildContext context, WidgetRef _) {
-    context.go('${GameCategoriesScreen.path}/${GamesScreen.path}/$category');
+    context.go('/${GameCategoriesScreen.path}/${GamesScreen.path}/$category');
   }
 }
 
@@ -79,7 +79,7 @@ class _FavoritesEntry extends _Entry {
 
   @override
   void callback(BuildContext context, WidgetRef _) {
-    context.go('${GameCategoriesScreen.path}/${FavoriteGamesScreen.path}');
+    context.go('/${GameCategoriesScreen.path}/${FavoriteGamesScreen.path}');
   }
 }
 

@@ -25,7 +25,7 @@ class CurrentGameManager extends StateNotifier<GameState> {
   void goToStartScreen(BuildContext context, GameType entry) async {
     state = GameState(gameType: entry, players: []);
     await _save();
-    context.go(GameStartScreen.path);
+    context.go('/${GameStartScreen.path}');
   }
 
   void startGame(List<GamePlayer> players, Game game) async {

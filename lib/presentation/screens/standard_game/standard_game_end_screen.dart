@@ -12,7 +12,7 @@ import 'standard_game_end_screen_provider.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameEndScreen extends ConsumerWidget {
-  static const String path = "/standard-game-end";
+  static const String path = "standard-game-end";
 
   final _globalKey = GlobalKey();
 

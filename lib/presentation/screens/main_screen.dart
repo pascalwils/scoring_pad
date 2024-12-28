@@ -87,7 +87,7 @@ class MainScreen extends ConsumerWidget {
         talker.warning("Context not mounted");
         return;
       }
-      context.go(GameCategoriesScreen.path);
+      context.go('/${GameCategoriesScreen.path}');
     }
   }
 }

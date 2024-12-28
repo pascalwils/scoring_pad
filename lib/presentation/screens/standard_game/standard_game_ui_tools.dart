@@ -45,7 +45,7 @@ class StandardGameUiTools {
           onChanged: (value) async {
             if (value != null) {
               final result =
-                  await context.push<StandardGame>('${StandardGameRoundScreen.path}/${StandardGameRoundEditScreen.path}/$value');
+                  await context.push<StandardGame>('/${StandardGameRoundScreen.path}/${StandardGameRoundEditScreen.path}/$value');
               callback(result);
             }
           },

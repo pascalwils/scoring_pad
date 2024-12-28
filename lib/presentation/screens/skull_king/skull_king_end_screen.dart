@@ -12,7 +12,7 @@ import '../../widgets/score_widget.dart';
 import 'skull_king_ui_tools.dart';
 
 class SkullKingEndScreen extends ConsumerWidget {
-  static const String path = "/skull-king-end";
+  static const String path = "skull-king-end";
 
   final _globalKey = GlobalKey();
 
