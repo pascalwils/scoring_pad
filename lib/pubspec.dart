@@ -50,6 +50,9 @@ mixin Pubspec {
     'dropdown_button2': '^2.3.9',
     'freezed_annotation': '^2.4.1',
     'fl_chart': '^0.68.0',
+    'fl_chart': <dynamic, dynamic>{
+      'path': '../fl_chart',
+    },
     'share_screenshot_widget': '^0.0.5',
     'about': '^2.1.3',
     'flutter_markdown': '^0.6.0',

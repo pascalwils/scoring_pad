@@ -144,6 +144,7 @@ class ScoreGraphWidget extends StatelessWidget {
     for (var it in scores) {
       result.add(LineChartBarData(
         isCurved: shape == GraphCurveShape.curved,
+        flatTangent: shape == GraphCurveShape.curved,
         isStepLineChart: shape == GraphCurveShape.step,
         color: playerSchemes[it.player.colorIndex].base,
         barWidth: 4,
