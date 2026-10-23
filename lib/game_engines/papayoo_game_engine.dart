@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
-
-import '../models/game_type.dart';
-import '../common/bounds.dart';
-import '../models/standard_game_parameters.dart';
 import 'standard_game_engine.dart';
+import '../data/models/game_type.dart';
+import '../common/bounds.dart';
+import '../data/models/standard/standard_game_parameters.dart';
 
 class PapayooGameEngine extends StandardGameEngine {
   static const int nbMinPlayers = 3;
@@ -18,18 +16,15 @@ class PapayooGameEngine extends StandardGameEngine {
   PapayooGameEngine() : super(GameType.papayoo);
 
   @override
-  Widget? getSettingsWidget() => null;
+  Bounds<int> getPlayerNumberBounds() => const Bounds(min: nbMinPlayers, max: nbMaxPlayers);
 
   @override
-  Bounds<int> getPlayerNumberBounds(BuildContext context) => const Bounds(min: nbMinPlayers, max: nbMaxPlayers);
-
-  @override
-  StandardGameParameters getCreationParameters(BuildContext context) {
+  StandardGameParameters getCreationParameters() {
     return parameters;
   }
 
   @override
-  String? getRulesFilename(BuildContext context) {
+  String? getRulesFilename() {
     return "papayoo";
   }
 }

@@ -1,4 +1,6 @@
 {
-  "cmake.configureOnOpen": false,
-  "dart.flutterSdkPath": ".fvm/versions/3.22.3"
+  "dart.flutterSdkPath": ".fvm/versions/3.41.5",
+  "files.exclude": {
+    "**/*.freezed.dart": true
+  }
 }

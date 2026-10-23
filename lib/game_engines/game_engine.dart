@@ -1,19 +1,20 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../models/game_player.dart';
+import '../data/models/game.dart';
+import '../data/models/game_player.dart';
 import '../common/bounds.dart';
+import '../data/models/player.dart';
 
 abstract class GameEngine {
-  void startGame(BuildContext context, WidgetRef ref, List<GamePlayer> players);
+  Game createGame(List<GamePlayer> players);
 
-  void continueGame(BuildContext context, WidgetRef ref);
+  void continueGame();
 
-  Widget? getSettingsWidget();
+  Bounds<int> getPlayerNumberBounds();
 
-  Bounds<int> getPlayerNumberBounds(BuildContext context);
+  void endGame();
 
-  void endGame(BuildContext context);
+  List<int> getTotalScores(Game game);
 
-  String? getRulesFilename(BuildContext context) => null;
+  bool isWinner(Game game, Player player);
+
+  String? getRulesFilename() => null;
 }

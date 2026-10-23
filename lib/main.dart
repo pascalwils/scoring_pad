@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pref/pref.dart';
+import 'package:watch_it/watch_it.dart';
 
 import 'app_router.dart';
-import 'data/datasource.dart';
-import 'settings/pref_init.dart';
+import 'injection.dart';
+import 'l10n/app_localizations.dart';
 import 'settings/pref_keys.dart';
 import 'settings/pref_locale.dart';
 import 'settings/pref_theme.dart';
@@ -13,16 +12,9 @@ import 'settings/pref_theme.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await initDatasource();
+  await setupDependencies();
 
-  final service = await prefServiceInit();
-
-  runApp(
-    PrefService(
-      service: service,
-      child: const ProviderScope(child: MyApp()),
-    ),
-  );
+  runApp(PrefService(service: di<PrefServiceShared>(), child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {

@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:watch_it/watch_it.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../data/models/game_state.dart';
+import '../../l10n/app_localizations.dart';
+import '../game_catalog_ui_repositories.dart';
+import '../managers/current_game_manager.dart';
+import '../widgets/buttons_menu.dart';
+import '../widgets/default_button.dart';
+import '../widgets/widget_tools.dart';
+import 'about_screen.dart';
+import 'games_list_screen.dart';
+import 'players/players_list_screen.dart';
+import 'select_new_game_screen.dart';
+import 'settings_screen.dart';
+
+class MainScreen extends WatchingWidget {
+  const MainScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations tr = AppLocalizations.of(context);
+
+    final currentGame = watchValue((CurrentGameManager m) => m.currentGame);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(tr.appTitle),
+        actions: [IconButton(icon: const Icon(Icons.info), onPressed: () => context.push('/${AboutScreen.path}'))],
+      ),
+      body: ButtonsMenu(_createEntries(tr, currentGame)),
+    );
+  }
+
+  List<ButtonsMenuItem> _createEntries(AppLocalizations tr, GameState? currentGame) {
+    List<ButtonsMenuItem> entries = List.empty(growable: true);
+    if (currentGame != null) {
+      entries.add(
+        ButtonsMenuItem(
+          title: tr.continueGame,
+          style: StyleEnum.filled,
+          callback: (context) {
+            context.go(roundScreenPathRepository[currentGame.gameType]!);
+          },
+        ),
+      );
+    }
+    entries.add(
+      ButtonsMenuItem(
+        title: tr.createNewGame,
+        style: currentGame != null ? StyleEnum.filledTonal : StyleEnum.filled,
+        callback: (context) {
+          if (currentGame != null) {
+            WidgetTools.showConfirmDialog(context, tr.about, (context) => context.go('/${SelectNewGameScreen.path}'));
+          } else {
+            context.go('/${SelectNewGameScreen.path}');
+          }
+        },
+      ),
+    );
+    entries.add(
+      ButtonsMenuItem(
+        title: tr.gamesList,
+        style: StyleEnum.filledTonal,
+        callback: (context) {
+          context.go('/${GamesListScreen.path}');
+        },
+      ),
+    );
+    entries.add(
+      ButtonsMenuItem(
+        title: tr.playersList,
+        style: StyleEnum.filledTonal,
+        callback: (context) {
+          context.go('/${PlayersListScreen.path}');
+        },
+      ),
+    );
+    entries.add(
+      ButtonsMenuItem(
+        title: tr.settings,
+        style: StyleEnum.outlined,
+        callback: (context) {
+          context.go('/${SettingsScreen.path}');
+        },
+      ),
+    );
+
+    return entries;
+  }
+}

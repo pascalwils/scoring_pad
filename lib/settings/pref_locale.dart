@@ -1,12 +1,13 @@
 import 'package:universal_io/io.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:pref/pref.dart';
 
+import '../l10n/app_localizations.dart';
 import 'pref_keys.dart';
 
 enum PrefLocale {
-  english, french;
+  english,
+  french;
 
   const PrefLocale();
 
@@ -28,7 +29,7 @@ enum PrefLocale {
   }
 
   String getTranslation(AppLocalizations loc) {
-    switch(this) {
+    switch (this) {
       case PrefLocale.english:
         return loc.languageEnglish;
       case PrefLocale.french:

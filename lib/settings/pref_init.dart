@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pref/pref.dart';
-import 'package:scoring_pad/presentation/widgets/score_graph_widget.dart';
 
-import '../models/skull_king/skull_king_game_mode.dart';
-import '../models/skull_king/skull_king_rules.dart';
+import '../data/models/skull_king/skull_king_game_mode.dart';
+import '../data/models/skull_king/skull_king_rules.dart';
+import 'graph_curve_shape.dart';
 import 'pref_keys.dart';
 import 'pref_locale.dart';
 import 'pref_theme.dart';
@@ -13,7 +13,7 @@ Future<PrefServiceShared> prefServiceInit() async {
     defaults: {
       // application
       uiThemePrefKey: PrefTheme.dark.name,
-      uiColorPrefKey: Colors.blue.value,
+      uiColorPrefKey: Colors.blue.toARGB32(),
       graphCurveShapePrefKey: GraphCurveShape.curved.name,
       localePrefKey: PrefLocale.fromCurrentLocale().getId(),
       // skullking
@@ -35,5 +35,3 @@ Future<PrefServiceShared> prefServiceInit() async {
     },
   );
 }
-
-

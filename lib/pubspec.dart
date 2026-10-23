@@ -1,23 +1,23 @@
 // This file is generated automatically, do not modify
 
-// ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members
+// ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members, avoid_redundant_argument_values
 
 mixin Pubspec {
-  static final buildDate = DateTime.utc(2024, 12, 25, 11, 6, 9);
+  static final buildDate = DateTime.utc(2026, 10, 23, 15, 46, 29);
 
   static const name = 'scoring_pad';
 
   static const publish_to = 'none';
 
-  static const versionFull = '1.1.0';
+  static const versionFull = '1.3.0';
 
-  static const version = '1.1.0';
+  static const version = '1.3.0';
 
-  static const versionSmall = '1.1';
+  static const versionSmall = '1.3';
 
   static const versionMajor = 1;
 
-  static const versionMinor = 1;
+  static const versionMinor = 3;
 
   static const versionPatch = 0;
 
@@ -28,7 +28,7 @@ mixin Pubspec {
   static const versionIsPreRelease = false;
 
   static const environment = <dynamic, dynamic>{
-    'sdk': '>=3.0.0 <4.0.0',
+    'sdk': '^3.11.1',
   };
 
   static const dependencies = <dynamic, dynamic>{
@@ -38,41 +38,44 @@ mixin Pubspec {
     'flutter_localizations': <dynamic, dynamic>{
       'sdk': 'flutter',
     },
-    'flutter_riverpod': '^2.4.9',
+    'watch_it': '^2.2.0',
+    'get_it': '^9.0.5',
+    'command_it': '^9.5.1',
     'equatable': '^2.0.5',
-    'go_router': '^13.0.0',
-    'intl': '^0.19.0',
-    'talker': '^3.2.0',
-    'hive': '^2.2.3',
-    'hive_flutter': '^1.1.0',
+    'go_router': '^17.1.0',
+    'intl': '^0.20.2',
+    'talker': '^5.1.15',
+    'hive_ce': '^2.19.3',
+    'hive_ce_flutter': '^2.3.4',
     'pref': '^2.8.0',
-    'flutter_material_color_picker': '^1.2.0',
-    'dropdown_button2': '^2.3.9',
-    'freezed_annotation': '^2.4.1',
-    'fl_chart': '^0.68.0',
+    'freezed_annotation': '^3.1.0',
+    'universal_io': '^2.2.2',
     'fl_chart': <dynamic, dynamic>{
       'path': '../fl_chart',
     },
-    'share_screenshot_widget': '^0.0.5',
-    'about': '^2.1.3',
-    'flutter_markdown': '^0.6.0',
+    'about': '^2.2.0',
+    'flutter_colorpicker': '^1.1.0',
+    'flutter_markdown_plus': '^1.0.7',
     'contextualactionbar': '^3.1.0',
-    'universal_io': '^2.2.2',
-    'cupertino_icons': '^1.0.6',
+    'dropdown_button2': '^3.1.0',
+    'screenshot': '^3.0.0',
+    'share_plus': '^13.3.1',
+    'cupertino_icons': '^1.0.8',
+    'listen_it': '^6.0.0',
+    'path_provider': '^2.1.6',
   };
 
   static const dev_dependencies = <dynamic, dynamic>{
     'flutter_test': <dynamic, dynamic>{
       'sdk': 'flutter',
     },
-    'flutter_lints': '^3.0.1',
-    'test': '^1.24.9',
-    'build_runner': '^2.4.9',
-    'freezed': '^2.5.2',
-    'json_serializable': '^6.8.0',
-    'hive_generator': '^2.0.1',
-    'flutter_launcher_icons': '^0.13.1',
+    'flutter_lints': '^6.0.0',
+    'flutter_launcher_icons': '^0.14.4',
     'pubspec_extract': '^2.0.5',
+    'build_runner': '^2.13.1',
+    'freezed': '^3.2.5',
+    'hive_ce_generator': '^1.11.1',
+    'mockito': '^5.6.4',
   };
 
   static const flutter_launcher_icons = <dynamic, dynamic>{
@@ -97,14 +100,4 @@ mixin Pubspec {
       'README.fr.md',
     ],
   };
-
-  static const authors = <String>[
-    'Pascal WILS',
-  ];
-
-  static const authorsName = <String>[
-    'Pascal WILS',
-  ];
-
-  static const authorsEmail = <String>[];
 }

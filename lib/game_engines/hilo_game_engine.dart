@@ -1,34 +1,25 @@
-import 'package:flutter/material.dart';
-
-import '../models/game_type.dart';
-import '../common/bounds.dart';
-import '../models/standard_game_parameters.dart';
 import 'standard_game_engine.dart';
+import '../data/models/game_type.dart';
+import '../common/bounds.dart';
+import '../data/models/standard/standard_game_parameters.dart';
 
 class HiloGameEngine extends StandardGameEngine {
   static const int nbMinPlayers = 2;
   static const int nbMaxPlayers = 6;
-  static const parameters = StandardGameParameters(
-    highScoreWins: false,
-    endScoreDefined: true,
-    endScore: 100,
-  );
+  static const parameters = StandardGameParameters(highScoreWins: false, endScoreDefined: true, endScore: 100);
 
   HiloGameEngine() : super(GameType.take5);
 
   @override
-  Widget? getSettingsWidget() => null;
+  Bounds<int> getPlayerNumberBounds() => const Bounds(min: nbMinPlayers, max: nbMaxPlayers);
 
   @override
-  Bounds<int> getPlayerNumberBounds(BuildContext context) => const Bounds(min: nbMinPlayers, max: nbMaxPlayers);
-
-  @override
-  StandardGameParameters getCreationParameters(BuildContext context) {
+  StandardGameParameters getCreationParameters() {
     return parameters;
   }
 
   @override
-  String? getRulesFilename(BuildContext context) {
+  String? getRulesFilename() {
     return "hilo";
   }
 }
