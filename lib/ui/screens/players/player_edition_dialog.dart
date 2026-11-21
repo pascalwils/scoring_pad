@@ -1,18 +1,18 @@
-import 'package:flutter/material.dart';
-import 'package:scoring_pad/domain/rules/player_name_rules.dart';
-import 'package:scoring_pad/ui/screens/players/player_error_displayer.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../../domain/rules/player_name_rules.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../data/models/player.dart';
 import '../../managers/player_manager.dart';
 import '../../widgets/default_button.dart';
+import 'player_error_displayer.dart';
 
 Future<Player?> displayPlayerEditionDialog(BuildContext context, Player? player, PlayerManager manager) async {
   AppLocalizations tr = AppLocalizations.of(context);
   return showDialog<Player?>(
     context: context,
     builder: (context) {
-      final textController = TextEditingController();
+      final textController = TextEditingController(text: player?.name);
       bool updated = textController.text.isNotEmpty;
       bool touched = false;
       PlayerNameError? error = manager.validateName(textController.text);

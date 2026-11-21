@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
       ),
       routerConfig: AppRouter.router,
       locale: PrefLocale.fromPreferences(context).getLocale(),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: AppLocalizations.supportedLocales,
     );
   }

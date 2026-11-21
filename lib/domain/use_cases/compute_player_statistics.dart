@@ -9,10 +9,9 @@ import '../repositories/games_repository.dart';
 final talker = Talker();
 
 class ComputePlayerStatistics {
-  final GameCatalog _catalog;
   final GamesRepository _repository;
 
-  ComputePlayerStatistics(this._catalog, this._repository);
+  ComputePlayerStatistics(this._repository);
 
   Future<List<GameStatistics>> execute(Player player) async {
     List<Game> games = await _repository.getAll();
@@ -28,7 +27,7 @@ class ComputePlayerStatistics {
 
         stat.nbPlayed++;
 
-        final engine = _catalog.getGameEngine(type);
+        final engine = GameCatalog().getGameEngine(type);
         if (engine != null) {
           final scores = engine.getTotalScores(game);
           final playerIndex = game.getPlayers().indexWhere((it) => it.name == player.name);

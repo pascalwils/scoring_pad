@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Expandable extends StatefulWidget {
   /// The widget that is placed at the non-collapsing part of the expandable.
@@ -80,19 +80,9 @@ class ExpandableState extends State<Expandable> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     initiallyExpanded = widget.initiallyExpanded ?? false;
-    controller = widget.animationController ??
-        AnimationController(
-          vsync: this,
-          duration: widget.animationDuration,
-        );
+    controller = widget.animationController ?? AnimationController(vsync: this, duration: widget.animationDuration);
 
-    animation = widget.animation ??
-        sizeTween.animate(
-          CurvedAnimation(
-            parent: controller,
-            curve: Curves.fastOutSlowIn,
-          ),
-        );
+    animation = widget.animation ?? sizeTween.animate(CurvedAnimation(parent: controller, curve: Curves.fastOutSlowIn));
   }
 
   @override
@@ -165,11 +155,7 @@ class ExpandableState extends State<Expandable> with TickerProviderStateMixin {
   RotationTransition _buildRotation() {
     return RotationTransition(
       turns: Tween(begin: 0.5, end: 0.0).animate(animation),
-      child: Icon(
-        Icons.keyboard_arrow_up_rounded,
-        color: widget.arrowColor,
-        size: 25.0,
-      ),
+      child: Icon(Icons.keyboard_arrow_up_rounded, color: widget.arrowColor, size: 25.0),
     );
   }
 
@@ -196,10 +182,7 @@ class ExpandableState extends State<Expandable> with TickerProviderStateMixin {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       textDirection: TextDirection.ltr,
-      children: [
-        widget.firstChild,
-        _buildRotation(),
-      ],
+      children: [widget.firstChild, _buildRotation()],
     );
   }
 
@@ -217,7 +200,7 @@ class ExpandableState extends State<Expandable> with TickerProviderStateMixin {
 
   SizeTransition _buildSecondChild() {
     return SizeTransition(
-      axisAlignment: 1,
+      alignment: Alignment(-1.0, 1.0),
       axis: Axis.vertical,
       sizeFactor: animation,
       child: widget.secondChild,

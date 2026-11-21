@@ -1,6 +1,5 @@
 import 'package:command_it/command_it.dart';
-import 'package:flutter/material.dart';
-import 'package:scoring_pad/domain/repositories/games_repository.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -8,6 +7,7 @@ import '../../data/models/game.dart';
 import '../../data/models/game_state.dart';
 import '../../data/models/player.dart';
 import '../../domain/repositories/current_game_repository.dart';
+import '../../domain/repositories/games_repository.dart';
 import '../../domain/use_cases/resume_game.dart';
 import '../../domain/use_cases/start_game.dart';
 
@@ -28,23 +28,30 @@ class CurrentGameManager {
   late final Command<Game, GameState?> resumeGame;
   late final Command<StartGameParams, GameState?> startGame;
   late final Command<Game, void> updateGame;
-  late final Command<void, void> endGame;
+  late final Command<bool, void> endGame;
   late final Command<Player, bool> isPlayerEditable;
 
   CurrentGameManager(this._currentGameRepository, this._gamesRepository, this._startGame, this._resumeGame) {
     resumeCurrentGame = Command.createAsyncNoParam<GameState?>(() async {
       final state = await _currentGameRepository.get();
       currentGame.value = state;
+      if (state != null) {
+        talker.debug("Resume current game");
+      } else {
+        talker.debug("No game to resume");
+      }
       return state;
     }, initialValue: null);
 
     resumeGame = Command.createAsync<Game, GameState?>((gameToResume) async {
+      talker.debug("Resume a given game");
       final state = await _resumeGame.execute(gameToResume);
       currentGame.value = state;
       return state;
     }, initialValue: null);
 
     startGame = Command.createAsync<StartGameParams, GameState?>((params) async {
+      talker.debug("Start a game");
       final game = await _startGame.execute(params);
       currentGame.value = game;
       return game;
@@ -52,6 +59,7 @@ class CurrentGameManager {
 
     updateGame = Command.createAsyncNoResult((Game game) async {
       if (currentGame.value != null && currentGame.value!.gameType == game.getGameType()) {
+        talker.debug("Update current game");
         currentGame.value = currentGame.value!.copyWith(game: game);
         await _currentGameRepository.save(currentGame.value!);
       } else {
@@ -59,8 +67,11 @@ class CurrentGameManager {
       }
     });
 
-    endGame = Command.createAsyncNoParamNoResult(() async {
-      if (currentGame.value != null) {}
+    endGame = Command.createAsyncNoResult((bool saveGame) async {
+      talker.debug("End the current game");
+      if (currentGame.value != null && currentGame.value!.game != null && saveGame) {
+        await _gamesRepository.saveGame(currentGame.value!.game!);
+      }
       await _currentGameRepository.clear();
     });
 

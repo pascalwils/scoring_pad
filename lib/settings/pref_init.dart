@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 import '../data/models/skull_king/skull_king_game_mode.dart';

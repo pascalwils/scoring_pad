@@ -23,26 +23,26 @@ class SkullKingGameEngine extends GameEngine {
     return _createGame(players);
   }
 
-  @override
-  void continueGame() {
-    // final currentGame = ref.read(currentGameManager).game as SkullKingGame;
-    // if (currentGame.currentRound < currentGame.nbRounds()) {
-    //   context.go('/${SkullKingRoundScreen.path}');
-    // } else {
-    //   endGame();
-    // }
-  }
+  // @override
+  // void continueGame() {
+  // final currentGame = ref.read(currentGameManager).game as SkullKingGame;
+  // if (currentGame.currentRound < currentGame.nbRounds()) {
+  //   context.go('/${SkullKingRoundScreen.path}');
+  // } else {
+  //   endGame();
+  // }
+  // }
 
   @override
   Bounds<int> getPlayerNumberBounds() =>
       Bounds(min: SkullKingGame.nbMinPlayers, max: SkullKingGame.getNbMaxPlayers(SkullKingRules.fromPreferences()));
 
-  @override
-  void endGame() {
-    // final game = ref.read(currentGameManager).game as SkullKingGame;
-    // ref.read(gamesManager.notifier).saveGame(game.copyWith(finished: true));
-    // context.go('/${SkullKingEndScreen.path}');
-  }
+  // @override
+  // void endGame() {
+  // final game = ref.read(currentGameManager).game as SkullKingGame;
+  // ref.read(gamesManager.notifier).saveGame(game.copyWith(finished: true));
+  // context.go('/${SkullKingEndScreen.path}');
+  // }
 
   @override
   List<int> getTotalScores(Game game) {

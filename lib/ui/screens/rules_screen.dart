@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -23,7 +23,7 @@ class RulesScreen extends WatchingWidget {
         title: Text(tr.rules),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
       ),
-      body: RulesWidget(rulesFilename: di<GameCatalog>().getGameEngine(gameType)?.getRulesFilename()),
+      body: RulesWidget(rulesFilename: GameCatalog().getGameEngine(gameType)?.getRulesFilename()),
     );
   }
 }

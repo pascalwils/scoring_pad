@@ -2,7 +2,7 @@ import 'dart:core';
 import 'dart:math';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -14,7 +14,6 @@ import '../../widgets/score_widget_state.dart';
 import 'standard_game_player_round_state.dart';
 import 'standard_game_player_tile.dart';
 import 'standard_game_round_data.dart';
-import 'standard_game_round_view_model.dart';
 import 'standard_game_round_edit_screen.dart';
 import 'standard_game_round_screen.dart';
 
@@ -152,16 +151,6 @@ class StandardGameUiTools {
       playerScores.sort((s1, s2) => s1.scores.last.compareTo(s2.scores.last));
     }
     return ScoreWidgetState(scores: playerScores);
-  }
-
-  static StandardGame updateGameFromViewModel(StandardGame game, StandardGameRoundViewModel viewModel) {
-    var copyRounds = List<List<int>>.empty(growable: true);
-    for (int i = 0; i < game.players.length; i++) {
-      var playerRounds = List<int>.from(game.rounds[i], growable: true);
-      playerRounds[game.currentRound] = viewModel.roundData.players[i].roundScore;
-      copyRounds.add(playerRounds);
-    }
-    return game.copyWith(rounds: copyRounds);
   }
 
   static bool computeCanEndCurrentRound(StandardGameParameters parameters, int roundTotal) {

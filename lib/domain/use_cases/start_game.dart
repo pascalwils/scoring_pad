@@ -14,13 +14,12 @@ class StartGameParams {
 }
 
 class StartGame {
-  final GameCatalog _catalog;
   final CurrentGameRepository _repository;
 
-  StartGame(this._catalog, this._repository);
+  StartGame(this._repository);
 
   Future<GameState> execute(StartGameParams params) async {
-    final game = _catalog.getGameEngine(params.gameType)?.createGame(params.players);
+    final game = GameCatalog().getGameEngine(params.gameType)?.createGame(params.players);
     if (game != null) {
       final state = GameState(gameType: params.gameType, players: params.players, game: game);
       await _repository.save(state);

@@ -1,52 +1,125 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:watch_it/watch_it.dart';
+import 'package:command_it/command_it.dart';
+import 'package:flutter/foundation.dart';
+import 'package:talker/talker.dart';
 
-import '../../../data/models/game_type.dart';
+import '../../../data/models/game.dart';
+import '../../../data/models/game_state.dart';
 import '../../../data/models/standard/standard_game.dart';
-import '../../../game_engines/game_catalog.dart';
-import '../../widgets/score_widget_state.dart';
-import 'standard_game_round_data.dart';
+import '../../../data/models/standard/standard_game_parameters.dart';
+import '../../managers/current_game_manager.dart';
+import 'standard_game_round_ui_state.dart';
+import 'standard_game_round_ui_mapper.dart';
 import 'standard_game_ui_tools.dart';
 
-part 'standard_game_round_view_model.freezed.dart';
+final talker = Talker();
 
-@freezed
-abstract class StandardGameRoundViewModel with _$StandardGameRoundViewModel {
-  const StandardGameRoundViewModel._();
+class NoCurrentGameException implements Exception {}
 
-  const factory StandardGameRoundViewModel({
-    required StandardGameRoundData roundData,
-    required GameType gameType,
-    required String? rulesFilename,
-    required int currentRound,
-    required bool isGameEnd,
-    required bool canEndCurrentRound,
-    required ScoreWidgetState scoreState,
-  }) = _StandardGameRoundViewModel;
+class StandardGameRoundViewModel {
+  final CurrentGameManager _currentGameManager;
 
-  factory StandardGameRoundViewModel.fromGame(StandardGame game) {
-    final roundData = StandardGameUiTools.computeRoundData(game, game.currentRound);
-    final gameType = game.getGameType();
-    final rulesFilename = di<GameCatalog>().getGameEngine(gameType)?.getRulesFilename();
+  final uiState = ValueNotifier<StandardGameRoundUiState?>(null);
 
-    return StandardGameRoundViewModel(
-      gameType: gameType,
-      rulesFilename: rulesFilename,
-      currentRound: game.currentRound,
-      roundData: roundData,
-      isGameEnd: StandardGameUiTools.computeGameEnd(game.parameters, roundData.players),
-      canEndCurrentRound: StandardGameUiTools.computeCanEndCurrentRound(game.parameters, roundData.total),
-      scoreState: StandardGameUiTools.computeScoresFromGame(game),
+  late final Command<void, void> nextRound;
+  late final Command<void, Game?> endGame;
+
+  StandardGameParameters? _parameters;
+  GameState? _currentGame;
+
+  StandardGameRoundViewModel(this._currentGameManager) {
+    _currentGameManager.currentGame.map((game) {
+      _currentGame = game;
+      assert(_currentGame != null && _currentGame!.game != null);
+      _updateFromGame(_currentGame!.game as StandardGame);
+    });
+
+    nextRound = Command.createAsyncNoParamNoResult(() async {
+      if (uiState.value != null) {
+        final uiStateValue = uiState.value!;
+
+        final newRoundIndex = uiStateValue.currentRound + 1;
+        final roundTotal = 0;
+
+        final currentGame = _currentGame!.game as StandardGame;
+        final updatedGame = currentGame.copyWith(currentRound: newRoundIndex);
+        await _currentGameManager.updateGame.runAsync(updatedGame);
+        uiState.value = StandardGameUiMapper.fromGame(updatedGame);
+      }
+    });
+
+    endGame = Command.createAsyncNoParam<Game?>(() async {
+      talker.debug("Ending current standard game");
+      if (uiState.value != null) {
+        final uiStateValue = uiState.value!;
+        if (uiStateValue.currentRound > 0 || (!uiStateValue.isEmpty() && uiStateValue.canEndCurrentRound)) {
+          final finished = StandardGameUiMapper.updateGameRound(_currentGame!.game as StandardGame, uiStateValue);
+          await _currentGameManager.endGame.runAsync(true);
+          _currentGame = null;
+          uiState.value = null;
+          return finished;
+        } else {
+          await _currentGameManager.endGame.runAsync(false);
+          _currentGame = null;
+          uiState.value = null;
+          return null;
+        }
+      } else {
+        throw NoCurrentGameException();
+      }
+    }, initialValue: null);
+  }
+
+  void dispose() {
+    nextRound.dispose();
+    endGame.dispose();
+  }
+
+  void _updateFromGame(StandardGame game) {
+    _parameters = game.parameters;
+    uiState.value = StandardGameUiMapper.fromGame(game);
+  }
+
+  void updateRoundScore(int playerIndex, int newScore) {
+    if (uiState.value == null) {
+      throw NoCurrentGameException();
+    }
+
+    final newRoundData = StandardGameUiTools.updateScore(_parameters!, uiState.value!.roundData, playerIndex, newScore);
+    uiState.value = uiState.value!.copyWith(
+      roundData: newRoundData,
+      isGameEnd: StandardGameUiTools.computeGameEnd(_parameters!, newRoundData.players),
+      canEndCurrentRound: StandardGameUiTools.computeCanEndCurrentRound(_parameters!, newRoundData.total),
     );
   }
 
-  bool isEmpty() {
-    // Check if last round is all 0
-    for (int i = 0; i < roundData.players.length; i++) {
-      if (roundData.players[i].roundScore != 0) {
-        return false;
-      }
-    }
-    return true;
-  }
+  // StandardGame _updateGameFromState({required StandardGame game, int? roundIndex, bool endGame = false}) {
+  //   bool updateRound = true;
+  //   if (endGame) {
+  //     updateRound = !_isEmpty();
+  //   }
+  //   if (updateRound) {
+  //     var copyRounds = List<List<int>>.empty(growable: true);
+  //     for (int i = 0; i < game.players.length; i++) {
+  //       var playerRounds = List<int>.from(game.rounds[i], growable: true);
+  //       playerRounds[roundIndex ?? game.currentRound] = players[i].roundScore;
+  //       if (roundIndex == null && !endGame) {
+  //         playerRounds.add(0);
+  //       }
+  //       copyRounds.add(playerRounds);
+  //     }
+  //     if ((roundIndex == null && !endGame) || endGame) {
+  //       return game.copyWith(currentRound: game.currentRound + 1, rounds: copyRounds);
+  //     }
+  //     return game.copyWith(rounds: copyRounds);
+  //   } else {
+  //     // clean last round if empty
+  //     if (game.rounds.every((it) => it.last == 0)) {
+  //       final newRounds = game.rounds
+  //           .map((it) => it.take(it.length - 1).toList(growable: false))
+  //           .toList(growable: false);
+  //       return game.copyWith(rounds: newRounds);
+  //     }
+  //   }
+  //   return game.copyWith();
+  // }
 }

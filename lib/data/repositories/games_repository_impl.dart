@@ -27,6 +27,7 @@ class GamesRepositoryImpl extends GamesRepository {
 
   @override
   Future<void> saveGame(Game game) async {
+    talker.debug("Save game");
     final key = game.getKey();
     final box = Hive.box(gamesBoxName);
     box.put(key, game);

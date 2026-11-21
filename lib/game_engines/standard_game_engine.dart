@@ -26,22 +26,15 @@ abstract class StandardGameEngine extends GameEngine {
     );
   }
 
-  @override
-  void continueGame() {
-    // final currentGame = ref.read(currentGameManager).game as StandardGame;
-    // if (currentGame.isFinished()) {
-    //   endGame(context, ref);
-    // } else {
-    //   context.go('/${StandardGameRoundScreen.path}');
-    // }
-  }
-
-  @override
-  void endGame() {
-    // final game = ref.read(currentGameManager).game as StandardGame;
-    // ref.read(gamesManager.notifier).saveGame(game.copyWith(finished: true));
-    // context.go('/${StandardGameEndScreen.path}');
-  }
+  // @override
+  // void continueGame() {
+  // final currentGame = ref.read(currentGameManager).game as StandardGame;
+  // if (currentGame.isFinished()) {
+  //   endGame(context, ref);
+  // } else {
+  //   context.go('/${StandardGameRoundScreen.path}');
+  // }
+  // }
 
   @override
   List<int> getTotalScores(Game game) {

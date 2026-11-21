@@ -10,10 +10,16 @@ import 'game_engine.dart';
 import 'skull_king_game_engine.dart';
 
 class GameCatalog {
+  static final GameCatalog _singleton = GameCatalog._internal();
+
   final Map<GameCategory, List<GameType>> _entries = HashMap();
   final Map<GameType, GameEngine> _engines = HashMap();
 
-  GameCatalog() {
+  factory GameCatalog() {
+    return _singleton;
+  }
+
+  GameCatalog._internal() {
     //_entries.putIfAbsent(GameCategory.Dice, () => List<GameType>.empty());
     //_entries.putIfAbsent(GameCategory.Card, () => List<GameType>.empty());
     _entries.putIfAbsent(GameCategory.board, () => _createBoardGames());

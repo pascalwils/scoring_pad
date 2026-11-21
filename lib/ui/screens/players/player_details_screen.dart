@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
@@ -63,7 +63,7 @@ class PlayerDetailsScreen extends WatchingWidget {
               if (context.mounted) {
                 if (isEditable) {
                   final playerManager = di<PlayerManager>();
-                  var player = await displayPlayerEditionDialog(context, null, playerManager);
+                  var player = await displayPlayerEditionDialog(context, currentPlayer, playerManager);
                   if (player != null) {
                     playerManager.rename(Pair(currentPlayer, player));
                   }

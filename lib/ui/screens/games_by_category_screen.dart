@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -18,7 +18,7 @@ class GamesByCategoryScreen extends WatchingWidget {
   @override
   Widget build(BuildContext context) {
     AppLocalizations tr = AppLocalizations.of(context);
-    final entries = di<GameCatalog>().getGamesWithCategory(category);
+    final entries = GameCatalog().getGamesWithCategory(category);
     return Scaffold(
       appBar: AppBar(
         title: Text(category.getTitle(tr)),

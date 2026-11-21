@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:scoring_pad/ui/screens/players/player_error_displayer.dart';
 import 'package:watch_it/watch_it.dart';

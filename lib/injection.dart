@@ -9,7 +9,6 @@ import 'data/sources/datasource.dart';
 import 'domain/use_cases/compute_player_statistics.dart';
 import 'domain/use_cases/resume_game.dart';
 import 'domain/use_cases/start_game.dart';
-import 'game_engines/game_catalog.dart';
 import 'settings/pref_init.dart';
 import 'ui/managers/current_game_manager.dart';
 import 'ui/managers/favorite_manager.dart';
@@ -23,8 +22,6 @@ Future<void> setupDependencies() async {
 
   di.registerSingleton<PrefServiceShared>(service);
 
-  di.registerSingleton<GameCatalog>(GameCatalog());
-
   // Register repositories
   registerFavoritesRepository();
   registerGamesRepostory();
@@ -32,9 +29,9 @@ Future<void> setupDependencies() async {
   registerCurrentGameRepository();
 
   // Register use-cases
-  di.registerFactory(() => StartGame(di(), di()));
+  di.registerFactory(() => StartGame(di()));
   di.registerFactory(() => ResumeGame(di()));
-  di.registerFactory(() => ComputePlayerStatistics(di(), di()));
+  di.registerFactory(() => ComputePlayerStatistics(di()));
 
   // Register managers
   registerCurrentGameManager(currentGameRepository: di(), gamesRepository: di(), startGame: di(), resumeGame: di());

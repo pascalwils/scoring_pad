@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -72,7 +72,7 @@ class PlayersSelectionScreen extends WatchingWidget {
                     shrinkWrap: true,
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     children: _getSelectedPlayerTiles(state.selectedPlayers, playerSchemes, stateNotifier),
-                    onReorder: (int oldIndex, int newIndex) {
+                    onReorderItem: (int oldIndex, int newIndex) {
                       stateNotifier.reorderPlayers(oldIndex, newIndex);
                     },
                   )

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,6 +21,8 @@ class MainScreen extends WatchingWidget {
   @override
   Widget build(BuildContext context) {
     AppLocalizations tr = AppLocalizations.of(context);
+
+    callOnce((_) => di<CurrentGameManager>().resumeCurrentGame());
 
     final currentGame = watchValue((CurrentGameManager m) => m.currentGame);
 
