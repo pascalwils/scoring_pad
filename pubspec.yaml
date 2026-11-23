@@ -34,7 +34,6 @@ dependencies:
   flutter_colorpicker: ^1.1.0
   flutter_markdown_plus:
     path: ../flutter_markdown_plus-feat-material-ui
-  contextualactionbar: ^3.1.0
   dropdown_button2: ^4.0.0
   screenshot: ^3.0.0
   share_plus: ^13.3.1

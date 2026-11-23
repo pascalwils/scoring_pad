@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
-import 'package:scoring_pad/data/models/game_state.dart';
 import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/standard/standard_game.dart';
-import 'package:scoring_pad/domain/repositories/current_game_repository.dart';
 import 'package:scoring_pad/domain/use_cases/resume_game.dart';
 import 'package:scoring_pad/domain/use_cases/start_game.dart';
 import 'package:scoring_pad/game_engines/game_catalog.dart';
@@ -13,19 +11,6 @@ import 'package:scoring_pad/ui/screens/standard_game/standard_game_round_view_mo
 import 'package:scoring_pad/ui/screens/standard_game/standard_game_ui_tools.dart';
 
 import '../../../helpers/fakes.dart';
-
-class FakeCurrentGameRepository extends CurrentGameRepository {
-  GameState? state;
-
-  @override
-  Future<GameState?> get() async => state;
-
-  @override
-  Future<void> save(GameState state) async => this.state = state;
-
-  @override
-  Future<void> clear() async => state = null;
-}
 
 const _players = [GamePlayer(name: "toto", colorIndex: 0), GamePlayer(name: "titi", colorIndex: 1)];
 

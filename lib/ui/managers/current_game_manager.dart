@@ -45,6 +45,7 @@ class CurrentGameManager {
 
     resumeGame = Command.createAsync<Game, GameState?>((gameToResume) async {
       talker.debug("Resume a given game");
+      await _archiveInProgressGame(except: gameToResume);
       final state = await _resumeGame.execute(gameToResume);
       currentGame.value = state;
       return state;
@@ -97,6 +98,27 @@ class CurrentGameManager {
       await _gamesRepository.saveGame(game);
     } else {
       await _currentGameRepository.save(updated);
+    }
+  }
+
+  /// Shows a game of the history (typically a finished one) as the current game, e.g. on the end screen.
+  ///
+  /// It is not stored in the current game slot, so it can never be "continued".
+  /// A game in progress is moved to the history first, so that it is not lost.
+  Future<void> viewFinishedGame(Game game) async {
+    talker.debug("View a game of the history");
+    await _archiveInProgressGame(except: game);
+    currentGame.value = _resumeGame.buildState(game);
+  }
+
+  /// Moves the game in progress (if any, and different from [except]) to the history,
+  /// and empties the current game slot.
+  Future<void> _archiveInProgressGame({required Game except}) async {
+    final state = currentGame.value ?? await _currentGameRepository.get();
+    final game = state?.game;
+    if (state != null && game != null && state.isInProgress() && game != except) {
+      await _gamesRepository.saveGame(game);
+      await _currentGameRepository.clear();
     }
   }
 

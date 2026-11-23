@@ -1,9 +1,12 @@
-import 'package:contextualactionbar/contextualactionbar.dart';
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../game_catalog_ui_repositories.dart';
+import '../managers/current_game_manager.dart' hide talker;
 import '../managers/games_manager.dart';
 import '../../l10n/app_localizations.dart';
 import '../../data/models/game.dart';
@@ -28,45 +31,61 @@ class GamesListScreen extends WatchingWidget {
 
     final List<Game> games = watchValue((GamesManager m) => m.games);
 
-    return ContextualScaffold<Game>(
-      contextualAppBar: ContextualAppBar(
-        counterBuilder: (int itemsCount) {
-          return Text(tr.selectedGames(itemsCount));
-        },
-        contextualActions: [
-          ContextualAction(
-            itemsHandler: (List<Game> items) {
-              _onDeleteGames(context, tr, items);
-            },
-            child: const Icon(Icons.delete),
-          ),
-        ],
-      ),
-      appBar: AppBar(
-        title: Text(tr.gamesList),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            context.pop();
-          },
-        ),
-      ),
+    // Keys of the selected games. The selection mode is active as long as it is not empty.
+    final selectionNotifier = createOnce(() => ValueNotifier<Set<String>>({}));
+    final selectedKeys = watch(selectionNotifier).value;
+    final selectionMode = selectedKeys.isNotEmpty;
+
+    void toggleSelection(Game game) {
+      final newSelection = Set<String>.of(selectedKeys);
+      if (!newSelection.remove(game.getKey())) {
+        newSelection.add(game.getKey());
+      }
+      selectionNotifier.value = newSelection;
+    }
+
+    return Scaffold(
+      appBar: selectionMode
+          ? AppBar(
+              leading: IconButton(icon: const Icon(Icons.close), onPressed: () => selectionNotifier.value = {}),
+              title: Text(tr.selectedGames(selectedKeys.length)),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: () {
+                    final selectedGames = games.where((it) => selectedKeys.contains(it.getKey())).toList();
+                    selectionNotifier.value = {};
+                    _onDeleteGames(context, tr, selectedGames);
+                  },
+                ),
+              ],
+            )
+          : AppBar(
+              title: Text(tr.gamesList),
+              leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+            ),
       body: games.isEmpty
           ? Center(child: isFetching ? const CircularProgressIndicator() : Text(tr.noGames))
           : ListView.separated(
               itemCount: games.length,
               itemBuilder: (context, index) {
                 final game = games[index];
-                return DefaultDismissible(
-                  key: Key(game.getKey()),
-                  icon: Icons.delete,
-                  onDismissed: () {
-                    _onDeleteGames(context, tr, [game]);
-                  },
-                  // confirmDismiss: (direction) async =>
-                  //     await WidgetTools.checkInProgress(context, [game]),
-                  child: ContextualActionWidget<Game>(data: game, child: _getContent(context, tr, game)),
+                final tile = _getContent(
+                  context,
+                  game,
+                  selected: selectedKeys.contains(game.getKey()),
+                  onTap: selectionMode ? () => toggleSelection(game) : () => _openGame(context, game),
+                  onLongPress: () => toggleSelection(game),
                 );
+                // Swiping is disabled while selecting games
+                return selectionMode
+                    ? KeyedSubtree(key: Key(game.getKey()), child: tile)
+                    : DefaultDismissible(
+                        key: Key(game.getKey()),
+                        icon: Icons.delete,
+                        onDismissed: () => _onDeleteGames(context, tr, [game]),
+                        child: tile,
+                      );
               },
               separatorBuilder: (context, index) => const Divider(),
             ),
@@ -77,66 +96,66 @@ class GamesListScreen extends WatchingWidget {
     return players.map((e) => e.name).join(", ");
   }
 
-  Widget _getContent(BuildContext context, AppLocalizations tr, Game game) {
-    return GestureDetector(
-      onTap: () async {
-        if (game.isFinished()) {
-          // final currentGame = ref.read(currentGameManager);
-          // if (currentGame.isInProgress()) {
-          //   ref.read(gamesManager.notifier).saveGame(currentGame.game!);
-          // }
-          // ref.read(currentGameManager.notifier).continueGame(game);
-          // GameCatalog()
-          //     .getGameEngine(game.getGameType())
-          //     ?.endGame(context, ref);
-        } else {
-          // bool create = await WidgetTools.checkGameInProgress(context, ref);
-          // if (create) {
-          //   if (!context.mounted) {
-          //     talker.warning("Context not mounted");
-          //     return;
-          //   }
-          //   ref.read(currentGameManager.notifier).continueGame(game);
-          //   GameCatalog()
-          //       .getGameEngine(game.getGameType())
-          //       ?.continueGame(context);
-          // }
-        }
-      },
-      child: ListTile(
-        title: Row(
-          children: [
-            Text(DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(game.getStartTime())),
-            const SizedBox(width: 8),
-            Text(DateFormat.Hms().format(game.getStartTime())),
-          ],
-        ),
-        leading: game.getGameType().getIcon(),
-        subtitle: Text(_getStringFromPlayers(game.getPlayers())),
-        trailing: game.isFinished() ? const Icon(Icons.done) : null,
+  Widget _getContent(
+    BuildContext context,
+    Game game, {
+    required bool selected,
+    required VoidCallback onTap,
+    required VoidCallback onLongPress,
+  }) {
+    return ListTile(
+      selected: selected,
+      selectedTileColor: Theme.of(context).colorScheme.secondaryContainer,
+      onTap: onTap,
+      onLongPress: onLongPress,
+      title: Row(
+        children: [
+          Text(DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(game.getStartTime())),
+          const SizedBox(width: 8),
+          Text(DateFormat.Hms().format(game.getStartTime())),
+        ],
       ),
+      leading: game.getGameType().getIcon(),
+      subtitle: Text(_getStringFromPlayers(game.getPlayers())),
+      trailing: game.isFinished() ? const Icon(Icons.done) : null,
     );
   }
 
-  void _onDeleteGames(BuildContext context, AppLocalizations tr, List<Game> games) async {
-    // bool delete = await WidgetTools.checkInProgress(context, games);
-    // if (delete) {
-    //   if (!context.mounted) {
-    //     talker.warning("Context not mounted");
-    //     return;
-    //   }
-    //   ref.read(gamesManager.notifier).removeGames(games);
-    //   ScaffoldMessenger.of(context).showSnackBar(
-    //     SnackBar(
-    //       content: Text(tr.gamesDeleted(games.length)),
-    //       action: SnackBarAction(
-    //         onPressed: () {
-    //           ref.read(gamesManager.notifier).undoRemove();
-    //         },
-    //         label: tr.undo,
-    //       ),
-    //     ),
-    //   );
-    // }
+  /// Shows the end screen of a finished game, or resumes a game that was not finished.
+  Future<void> _openGame(BuildContext context, Game game) async {
+    final type = game.getGameType();
+    final path = game.isFinished() ? endScreenPathRepository[type] : roundScreenPathRepository[type];
+    if (path == null) {
+      talker.error("No screen to open a game of type $type");
+      return;
+    }
+    final manager = di<CurrentGameManager>();
+    try {
+      if (game.isFinished()) {
+        await manager.viewFinishedGame(game);
+      } else {
+        await manager.resumeGame.runAsync(game);
+      }
+    } catch (e) {
+      talker.error("Unable to open the game ${game.getKey()}", e);
+      return;
+    }
+    if (context.mounted) {
+      context.go(path);
+    }
+  }
+
+  void _onDeleteGames(BuildContext context, AppLocalizations tr, List<Game> games) {
+    final manager = di<GamesManager>();
+    // The games leave the list synchronously, the storage is updated in the background
+    unawaited(manager.removeGames(games));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(tr.gamesDeleted(games.length)),
+          action: SnackBarAction(label: tr.undo, onPressed: () => unawaited(manager.undoRemove())),
+        ),
+      );
   }
 }

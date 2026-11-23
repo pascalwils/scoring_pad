@@ -8,10 +8,16 @@ class ResumeGame {
 
   ResumeGame(this.repository);
 
-  Future<GameState?> execute(Game game) async {
+  /// Builds the state of the given game, without saving it
+  GameState buildState(Game game) {
     int colorIndex = 0;
     final players = game.getPlayers().map((it) => GamePlayer(name: it.name, colorIndex: colorIndex++)).toList();
-    final state = GameState(gameType: game.getGameType(), players: players, game: game);
+    return GameState(gameType: game.getGameType(), players: players, game: game);
+  }
+
+  /// Makes the given game the current game
+  Future<GameState?> execute(Game game) async {
+    final state = buildState(game);
     await repository.save(state);
     return state;
   }

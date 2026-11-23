@@ -4,8 +4,10 @@ import 'package:command_it/command_it.dart';
 import 'package:scoring_pad/common/pair.dart';
 import 'package:scoring_pad/data/models/favorites.dart';
 import 'package:scoring_pad/data/models/game.dart';
+import 'package:scoring_pad/data/models/game_state.dart';
 import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/player.dart';
+import 'package:scoring_pad/domain/repositories/current_game_repository.dart';
 import 'package:scoring_pad/domain/repositories/favorites_repository.dart';
 import 'package:scoring_pad/domain/repositories/games_repository.dart';
 import 'package:scoring_pad/domain/repositories/players_repository.dart';
@@ -47,7 +49,9 @@ class FakeGamesRepository extends GamesRepository {
         removedGames.add(g);
       }
     }
-    undoStack.push(removedGames);
+    if (removedGames.isNotEmpty) {
+      undoStack.push(removedGames);
+    }
   }
 
   @override
@@ -59,6 +63,19 @@ class FakeGamesRepository extends GamesRepository {
       }
     }
   }
+}
+
+class FakeCurrentGameRepository extends CurrentGameRepository {
+  GameState? state;
+
+  @override
+  Future<GameState?> get() async => state;
+
+  @override
+  Future<void> save(GameState state) async => this.state = state;
+
+  @override
+  Future<void> clear() async => state = null;
 }
 
 class FakeFavoritesRepository extends FavoritesRepository {

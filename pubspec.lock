@@ -184,14 +184,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "9.5.2"
-  contextualactionbar:
-    dependency: "direct main"
-    description:
-      name: contextualactionbar
-      sha256: "7ce810333dc5408060f158bb9661ceb1c20be051ed176ab048faccf4e4116772"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.1.0"
   convert:
     dependency: transitive
     description:
@@ -634,14 +626,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.19.6"
-  nested:
-    dependency: transitive
-    description:
-      name: nested
-      sha256: "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.0"
   objective_c:
     dependency: transitive
     description:
@@ -762,14 +746,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.6"
-  provider:
-    dependency: transitive
-    description:
-      name: provider
-      sha256: "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272"
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.1.5+1"
   pub_semver:
     dependency: transitive
     description:

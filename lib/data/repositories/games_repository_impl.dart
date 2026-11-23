@@ -21,7 +21,8 @@ class GamesRepositoryImpl extends GamesRepository {
     final keys = box.keys.toList();
     talker.debug("Games keys : $keys");
     final games = box.values.map((it) => it as Game).toList();
-    games.sort((a, b) => a.compareTo(b));
+    // Most recent games first
+    games.sort((a, b) => b.compareTo(a));
     return games;
   }
 
@@ -51,7 +52,7 @@ class GamesRepositoryImpl extends GamesRepository {
     }
 
     for (final Game game in renamedGames) {
-      box.put(game.getKey(), game);
+      await box.put(game.getKey(), game);
     }
   }
 
@@ -61,23 +62,28 @@ class GamesRepositoryImpl extends GamesRepository {
     final box = Hive.box(gamesBoxName);
     for (Game g in gamesToRemove) {
       try {
-        box.delete(g.getKey());
+        await box.delete(g.getKey());
         removedGames.add(g);
       } catch (e) {
         talker.error("Unable to remove game ${g.getKey()} of type ${g.getGameType()} from database", e);
       }
     }
-    undoStack.push(removedGames);
+    if (removedGames.isNotEmpty) {
+      undoStack.push(removedGames);
+    }
     talker.debug("${removedGames.length} game(s) has(ve) been removed");
   }
 
   @override
   FutureOr<void> undoRemove(UndoStack<List<Game>> undoStack, Object? reason) async {
+    if (undoStack.isEmpty) {
+      return;
+    }
     List<Game> removedGames = undoStack.pop();
     if (removedGames.isNotEmpty) {
       final box = Hive.box(gamesBoxName);
       for (Game g in removedGames) {
-        box.put(g.getKey(), g);
+        await box.put(g.getKey(), g);
       }
       talker.debug("${removedGames.length} game(s) has(ve) been restored");
     }

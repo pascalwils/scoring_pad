@@ -12,30 +12,45 @@ class GamesManager {
 
   final ListNotifier<Game> games = ListNotifier(data: []);
 
+  final UndoStack<List<Game>> _undoStack = UndoStack();
+
   late final Command<void, List<Game>> loadAllGames;
-  late final Command<List<Game>, void> removeGames;
 
   GamesManager(this._gamesRepository) {
     loadAllGames = Command.createAsyncNoParam<List<Game>>(() async {
       return _refreshGames();
     }, initialValue: []);
-
-    removeGames =
-        Command.createUndoableNoResult<List<Game>, List<Game>>(
-            (gamesToRemove, undoStack) => _gamesRepository.removeGames(gamesToRemove, undoStack),
-            undo: (undoStack, reason) => _gamesRepository.undoRemove(undoStack, reason),
-            restriction: loadAllGames.isRunningSync,
-          )
-          ..errors.listen((error, _) {
-            if (error != null) {
-              talker.error("Unable to remove games from database: ${error.error}");
-            }
-          });
   }
 
   void dispose() {
     loadAllGames.dispose();
-    removeGames.dispose();
+  }
+
+  /// True if the last removal can be undone
+  bool get canUndo => _undoStack.isNotEmpty;
+
+  /// Removes the games.
+  ///
+  /// They disappear from [games] immediately (a swiped item must leave the list in the same frame),
+  /// then they are removed from the storage. Each call can be undone with [undoRemove].
+  Future<void> removeGames(List<Game> gamesToRemove) async {
+    games.removeWhere(gamesToRemove.contains);
+    try {
+      await _gamesRepository.removeGames(gamesToRemove, _undoStack);
+    } catch (e) {
+      talker.error("Unable to remove games from database", e);
+      // Show what is really stored
+      await _refreshGames();
+    }
+  }
+
+  /// Restores the games removed by the last [removeGames]
+  Future<void> undoRemove() async {
+    if (_undoStack.isEmpty) {
+      return;
+    }
+    await _gamesRepository.undoRemove(_undoStack, null);
+    await _refreshGames();
   }
 
   Future<List<Game>> _refreshGames() async {

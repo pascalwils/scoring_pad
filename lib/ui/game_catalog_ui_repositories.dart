@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models/game_type.dart';
 import 'screens/game_settings/free_game_settings.dart';
 import 'screens/game_settings/skull_king_game_settings.dart';
+import 'screens/skull_king/skull_king_end_screen.dart';
 import 'screens/skull_king/skull_king_round_screen.dart';
+import 'screens/standard_game/standard_game_end_screen.dart';
 import 'screens/standard_game/standard_game_round_screen.dart';
 
 /// Repository for settings widgets factory associated to game types
@@ -19,4 +21,13 @@ final Map<GameType, String> roundScreenPathRepository = {
   GameType.papayoo: "/${StandardGameRoundScreen.path}",
   GameType.skullking: "/${SkullKingRoundScreen.path}",
   GameType.take5: "/${StandardGameRoundScreen.path}",
+};
+
+/// Repository for end screen path associated to game types
+final Map<GameType, String> endScreenPathRepository = {
+  GameType.free: "/${StandardGameEndScreen.path}",
+  GameType.hilo: "/${StandardGameEndScreen.path}",
+  GameType.papayoo: "/${StandardGameEndScreen.path}",
+  GameType.skullking: "/${SkullKingEndScreen.path}",
+  GameType.take5: "/${StandardGameEndScreen.path}",
 };

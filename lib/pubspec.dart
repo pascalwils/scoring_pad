@@ -61,7 +61,6 @@ mixin Pubspec {
     'flutter_markdown_plus': <dynamic, dynamic>{
       'path': '../flutter_markdown_plus-feat-material-ui',
     },
-    'contextualactionbar': '^3.1.0',
     'dropdown_button2': '^4.0.0',
     'screenshot': '^3.0.0',
     'share_plus': '^13.3.1',
