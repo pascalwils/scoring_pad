@@ -16,6 +16,7 @@ import 'standard_game_player_tile.dart';
 import 'standard_game_round_data.dart';
 import 'standard_game_round_edit_screen.dart';
 import 'standard_game_round_screen.dart';
+import 'standard_game_round_ui_mapper.dart';
 
 class StandardGameUiTools {
   // Prevent construction of this utility class
@@ -86,10 +87,13 @@ class StandardGameUiTools {
           ],
           onChanged: (value) async {
             if (value != null) {
-              final result = await context.push<StandardGame>(
+              final result = await context.push<StandardGameRoundData>(
                 '/${StandardGameRoundScreen.path}/${StandardGameRoundEditScreen.path}/$value',
               );
-              await di<CurrentGameManager>().updateGame.runAsync(result);
+              // null means the edition has been cancelled
+              if (result != null) {
+                await _applyRoundEdition(value, result);
+              }
             }
           },
           dropdownStyleData: const DropdownStyleData(width: 100, padding: EdgeInsets.symmetric(vertical: 6)),
@@ -100,8 +104,16 @@ class StandardGameUiTools {
     }
   }
 
+  static Future<void> _applyRoundEdition(int roundIndex, StandardGameRoundData roundData) async {
+    final manager = di<CurrentGameManager>();
+    final game = manager.currentGame.value?.game;
+    if (game is StandardGame) {
+      await manager.saveCurrentGame(StandardGameUiMapper.updateGameRound(game, roundData, roundIndex: roundIndex));
+    }
+  }
+
   static StandardGameRoundData computeRoundData(StandardGame game, int round) {
-    final total = game.rounds.map((round) => round[game.currentRound]).fold(0, (a, b) => a + b);
+    final total = game.rounds.map((playerRounds) => playerRounds[round]).fold(0, (a, b) => a + b);
     final remainder = game.parameters.roundScoreDefined ? game.parameters.roundScore - total : null;
     final players = _computePlayersFromGame(game, round);
     return StandardGameRoundData(players: players, total: total, remainder: remainder);
@@ -116,7 +128,7 @@ class StandardGameUiTools {
           name: game.players[i].name,
           colorIndex: game.players[i].colorIndex,
           totalScore: rounds.take(round).fold(0, (a, b) => a + b),
-          roundScore: rounds[game.currentRound],
+          roundScore: rounds[round],
         ),
       );
     }
@@ -124,7 +136,7 @@ class StandardGameUiTools {
   }
 
   static bool computeGameEnd(StandardGameParameters parameters, List<StandardGamePlayerRoundState> players) {
-    if (parameters.endScoreDefined) {
+    if (parameters.endScoreDefined && players.isNotEmpty) {
       final maxScore = players.map((it) => it.totalScore + it.roundScore).reduce(max);
       return maxScore >= parameters.endScore;
     }

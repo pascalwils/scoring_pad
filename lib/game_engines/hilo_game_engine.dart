@@ -8,7 +8,7 @@ class HiloGameEngine extends StandardGameEngine {
   static const int nbMaxPlayers = 6;
   static const parameters = StandardGameParameters(highScoreWins: false, endScoreDefined: true, endScore: 100);
 
-  HiloGameEngine() : super(GameType.take5);
+  HiloGameEngine() : super(GameType.hilo);
 
   @override
   Bounds<int> getPlayerNumberBounds() => const Bounds(min: nbMinPlayers, max: nbMaxPlayers);

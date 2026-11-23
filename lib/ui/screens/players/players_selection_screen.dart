@@ -9,7 +9,7 @@ import '../../../data/models/game_type.dart';
 import '../../../data/models/player.dart';
 import '../../app_color_schemes.dart';
 import '../../game_catalog_ui_repositories.dart';
-import '../../managers/current_game_manager.dart';
+import '../../managers/current_game_manager.dart' hide talker;
 import '../../managers/player_manager.dart';
 import 'player_edition_dialog.dart';
 import '../../widgets/player_palette.dart';
@@ -53,11 +53,21 @@ class PlayersSelectionScreen extends WatchingWidget {
           IconButton(
             icon: const Icon(Icons.check),
             onPressed: state.isValid(minPlayers: minPlayers, maxPlayers: maxPlayers)
-                ? () {
+                ? () async {
                     final startScreenPath = roundScreenPathRepository[gameType];
                     if (startScreenPath != null) {
-                      di.get<CurrentGameManager>().startGame(StartGameParams(gameType, state.selectedPlayers));
-                      context.go(startScreenPath);
+                      try {
+                        // Wait for the game to exist before showing the round screen
+                        await di.get<CurrentGameManager>().startGame.runAsync(
+                          StartGameParams(gameType, state.selectedPlayers),
+                        );
+                      } catch (e) {
+                        talker.error("Unable to start the game $gameType", e);
+                        return;
+                      }
+                      if (context.mounted) {
+                        context.go(startScreenPath);
+                      }
                     }
                   }
                 : null,

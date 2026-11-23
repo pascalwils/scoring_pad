@@ -16,14 +16,14 @@ class WidgetTools {
           title: Text(tr.warning),
           content: Text(text, softWrap: true),
           actions: [
+            TextButton(child: Text(tr.no), onPressed: () => Navigator.pop(dialogContext)),
             TextButton(
-              child: Text(tr.no),
+              child: Text(tr.yes),
               onPressed: () {
                 Navigator.pop(dialogContext);
                 callback(context);
               },
             ),
-            TextButton(child: Text(tr.yes), onPressed: () => Navigator.pop(dialogContext)),
           ],
         );
       },

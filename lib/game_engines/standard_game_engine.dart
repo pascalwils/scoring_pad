@@ -22,19 +22,10 @@ abstract class StandardGameEngine extends GameEngine {
       finished: false,
       startTime: DateTime.now(),
       parameters: getCreationParameters(),
-      rounds: List.filled(players.length, List.filled(1, 0)),
+      // One independent list per player: they must never share the same instance
+      rounds: List.generate(players.length, (_) => [0]),
     );
   }
-
-  // @override
-  // void continueGame() {
-  // final currentGame = ref.read(currentGameManager).game as StandardGame;
-  // if (currentGame.isFinished()) {
-  //   endGame(context, ref);
-  // } else {
-  //   context.go('/${StandardGameRoundScreen.path}');
-  // }
-  // }
 
   @override
   List<int> getTotalScores(Game game) {

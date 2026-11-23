@@ -25,7 +25,7 @@ class StandardGameRoundEditScreen extends WatchingWidget {
 
     final roundDataNotifier = createOnce(() => ValueNotifier(_computeRoundData(currentGameState)));
 
-    final roundData = watch(roundDataNotifier) as StandardGameRoundData;
+    final roundData = watch(roundDataNotifier).value;
 
     return Scaffold(
       appBar: AppBar(

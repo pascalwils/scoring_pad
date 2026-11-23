@@ -81,17 +81,8 @@ class StandardGameRoundScreen extends WatchingWidget {
         StandardGameUiTools.buildEditRoundButton(context, uiState.currentRound, tr),
         TextButton(
           onPressed: uiState.isGameEnd
-              ? () => viewModel.endGame(context)
-              : () => WidgetTools.showEndGameDialog(context, () async {
-                  final finished = await viewModel.endGame.runAsync();
-                  if (context.mounted) {
-                    if (finished != null) {
-                      context.go('/${StandardGameEndScreen.path}');
-                    } else {
-                      context.go('/');
-                    }
-                  }
-                }),
+              ? () => _endGame(context, viewModel)
+              : () => WidgetTools.showEndGameDialog(context, () => _endGame(context, viewModel)),
           child: Icon(Icons.check, color: Theme.of(context).colorScheme.onPrimaryContainer),
         ),
       ];
@@ -158,7 +149,7 @@ class StandardGameRoundScreen extends WatchingWidget {
     StandardGameRoundUiState uiState,
   ) {
     if (uiState.isGameEnd) {
-      TextButton(onPressed: () => viewModel.endGame.run, child: const Icon(Icons.check));
+      return TextButton(onPressed: () => _endGame(context, viewModel), child: const Icon(Icons.check));
     }
 
     return TextButton(
@@ -169,7 +160,15 @@ class StandardGameRoundScreen extends WatchingWidget {
     );
   }
 
+  /// Ends the game, then shows the scoreboard (or goes back home if nothing was played).
+  Future<void> _endGame(BuildContext context, StandardGameRoundViewModel viewModel) async {
+    final finished = await viewModel.endGame.runAsync();
+    if (context.mounted) {
+      context.go(finished != null ? '/${StandardGameEndScreen.path}' : '/');
+    }
+  }
+
   Widget _buildBlankBody(BuildContext context) {
-    return Center(child: const Text("Fetch current game"));
+    return const Center(child: CircularProgressIndicator());
   }
 }

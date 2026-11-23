@@ -21,14 +21,14 @@ class CurrentGameRepositoryImpl extends CurrentGameRepository {
   @override
   Future<void> save(GameState state) async {
     final box = Hive.box(currentGameBoxName);
-    box.put(key, state);
+    await box.put(key, state);
     talker.debug("Current game has been saved.");
   }
 
   @override
   Future<void> clear() async {
     final box = Hive.box(currentGameBoxName);
-    box.clear();
+    await box.clear();
   }
 }
 

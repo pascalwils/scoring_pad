@@ -57,15 +57,7 @@ class CurrentGameManager {
       return game;
     }, initialValue: null);
 
-    updateGame = Command.createAsyncNoResult((Game game) async {
-      if (currentGame.value != null && currentGame.value!.gameType == game.getGameType()) {
-        talker.debug("Update current game");
-        currentGame.value = currentGame.value!.copyWith(game: game);
-        await _currentGameRepository.save(currentGame.value!);
-      } else {
-        throw BadCurrentGameException;
-      }
-    });
+    updateGame = Command.createAsyncNoResult((Game game) => saveCurrentGame(game));
 
     endGame = Command.createAsyncNoResult((bool saveGame) async {
       talker.debug("End the current game");
@@ -73,6 +65,10 @@ class CurrentGameManager {
         await _gamesRepository.saveGame(currentGame.value!.game!);
       }
       await _currentGameRepository.clear();
+      if (!saveGame) {
+        // Abandoned game: nothing to show anymore
+        currentGame.value = null;
+      }
     });
 
     isPlayerEditable = Command.createAsync<Player, bool>((player) async {
@@ -84,10 +80,44 @@ class CurrentGameManager {
     }, initialValue: false);
   }
 
+  /// Replaces the game of the current game state and persists it.
+  ///
+  /// The in-memory state is updated synchronously (before the first await), and writes
+  /// are issued in call order. A finished game is stored with the games history instead
+  /// of the current game slot.
+  Future<void> saveCurrentGame(Game game) async {
+    final state = currentGame.value;
+    if (state == null || state.gameType != game.getGameType()) {
+      throw BadCurrentGameException();
+    }
+    talker.debug("Update current game");
+    final updated = state.copyWith(game: game);
+    currentGame.value = updated;
+    if (game.isFinished()) {
+      await _gamesRepository.saveGame(game);
+    } else {
+      await _currentGameRepository.save(updated);
+    }
+  }
+
+  /// Ends the current game with its final state: the game is saved in the games history
+  /// and removed from the current game slot. The state stays available (finished) for the end screen.
+  Future<void> finishGame(Game finished) async {
+    talker.debug("Finish the current game");
+    final state = currentGame.value;
+    if (state == null || state.gameType != finished.getGameType()) {
+      throw BadCurrentGameException();
+    }
+    currentGame.value = state.copyWith(game: finished);
+    await _gamesRepository.saveGame(finished);
+    await _currentGameRepository.clear();
+  }
+
   void dispose() {
     resumeCurrentGame.dispose();
     resumeGame.dispose();
     startGame.dispose();
+    updateGame.dispose();
     endGame.dispose();
     isPlayerEditable.dispose();
   }

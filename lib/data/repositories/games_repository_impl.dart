@@ -30,7 +30,7 @@ class GamesRepositoryImpl extends GamesRepository {
     talker.debug("Save game");
     final key = game.getKey();
     final box = Hive.box(gamesBoxName);
-    box.put(key, game);
+    await box.put(key, game);
     talker.debug("Game has been saved.");
   }
 

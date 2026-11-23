@@ -91,10 +91,8 @@ class StandardGameEndScreen extends WatchingWidget {
 
     result.add(
       TextButton(
-        onPressed: () async {
-          di<CurrentGameManager>().endGame.runAsync();
-          context.go("/");
-        },
+        // The game has already been saved when it was finished
+        onPressed: () => context.go("/"),
         child: Icon(Icons.close, color: Theme.of(context).colorScheme.onPrimaryContainer),
       ),
     );
