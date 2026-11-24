@@ -7,6 +7,7 @@ import 'data/repositories/games_repository_impl.dart';
 import 'data/repositories/players_repository_impl.dart';
 import 'data/sources/datasource.dart';
 import 'domain/use_cases/compute_player_statistics.dart';
+import 'domain/use_cases/rename_player.dart';
 import 'domain/use_cases/resume_game.dart';
 import 'domain/use_cases/start_game.dart';
 import 'settings/pref_init.dart';
@@ -32,10 +33,11 @@ Future<void> setupDependencies() async {
   di.registerFactory(() => StartGame(di()));
   di.registerFactory(() => ResumeGame(di()));
   di.registerFactory(() => ComputePlayerStatistics(di()));
+  di.registerFactory(() => RenamePlayer(di(), di()));
 
   // Register managers
   registerCurrentGameManager(currentGameRepository: di(), gamesRepository: di(), startGame: di(), resumeGame: di());
   registerGamesManager(gamesRepository: di());
   registerFavoriteManager(repository: di());
-  registerPlayerManager(playersRepository: di(), computePlayerStats: di());
+  registerPlayerManager(playersRepository: di(), computePlayerStats: di(), renamePlayer: di());
 }

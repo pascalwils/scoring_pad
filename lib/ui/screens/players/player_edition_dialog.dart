@@ -15,7 +15,8 @@ Future<Player?> displayPlayerEditionDialog(BuildContext context, Player? player,
       final textController = TextEditingController(text: player?.name);
       bool updated = textController.text.isNotEmpty;
       bool touched = false;
-      PlayerNameError? error = manager.validateName(textController.text);
+      // When editing a player, its own name is not a duplicate
+      PlayerNameError? error = manager.validateName(textController.text, renaming: player);
 
       return StatefulBuilder(
         // Wrap with StatefulBuilder for managing state
@@ -28,18 +29,18 @@ Future<Player?> displayPlayerEditionDialog(BuildContext context, Player? player,
               autofocus: true,
               decoration: InputDecoration(
                 hintText: tr.playerName,
-                errorText: showError ? PlayerErrorDisplayer.errorMessage(error!) : "",
+                errorText: showError ? PlayerErrorDisplayer.errorMessage(error!, tr) : "",
                 counterText: '',
               ),
               onChanged: (value) {
                 setState(() {
                   touched = true;
-                  error = manager.validateName(textController.text);
+                  error = manager.validateName(textController.text, renaming: player);
                 });
               },
               onFieldSubmitted: (value) {
                 if (error == null) {
-                  Navigator.pop(context, Player(name: textController.text));
+                  Navigator.pop(context, Player(name: PlayerNameRules.normalize(textController.text)));
                 }
               },
             ),
@@ -54,7 +55,7 @@ Future<Player?> displayPlayerEditionDialog(BuildContext context, Player? player,
                 label: updated ? tr.update : tr.add,
                 onPressed: error == null
                     ? () {
-                        Navigator.pop(context, Player(name: textController.text));
+                        Navigator.pop(context, Player(name: PlayerNameRules.normalize(textController.text)));
                       }
                     : null,
               ),

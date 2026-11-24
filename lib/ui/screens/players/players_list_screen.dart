@@ -50,7 +50,10 @@ class PlayersListScreen extends WatchingWidget {
                 return GestureDetector(
                   onTap: () {
                     final playerName = players[index].name;
-                    context.go('/${PlayersListScreen.path}/${PlayerDetailsScreen.path}/$playerName');
+                    // The name can contain characters that are special in a path (/, ?, #, %...)
+                    context.go(
+                      '/${PlayersListScreen.path}/${PlayerDetailsScreen.path}/${Uri.encodeComponent(playerName)}',
+                    );
                   },
                   child: ListTile(title: Text(players[index].name)),
                 );

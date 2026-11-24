@@ -253,5 +253,17 @@
   "noGames": "No games played yet",
   "@noGames": {
     "type": "text"
+  },
+  "players_error_notFound": "This player do not exist anymore.",
+  "players_error_anotherError": "An error has occurred.",
+  "players_error_empty": "The name can not be empty.",
+  "players_error_duplicate": "This name is already in use.",
+  "players_error_tooLong": "Up to {maxLength} characters.",
+  "@players_error_tooLong": {
+    "placeholders": {
+      "maxLength": {
+        "type": "int"
+      }
+    }
   }
 }

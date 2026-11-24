@@ -146,5 +146,10 @@
   "noGames": "Pas encore de parties jouées",
   "@noGames": {
     "type": "text"
-  }
+  },
+  "players_error_notFound": "Ce joueur n'existe plus.",
+  "players_error_anotherError": "Une erreur est survenue.",
+  "players_error_empty": "Le nom ne peut être vide.",
+  "players_error_duplicate": "Ce nom est déjà utilisé.",
+  "players_error_tooLong": "{maxLength} caractères maximum. "
 }

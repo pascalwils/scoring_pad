@@ -925,6 +925,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No games played yet'**
   String get noGames;
+
+  /// No description provided for @players_error_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This player do not exist anymore.'**
+  String get players_error_notFound;
+
+  /// No description provided for @players_error_anotherError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error has occurred.'**
+  String get players_error_anotherError;
+
+  /// No description provided for @players_error_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'The name can not be empty.'**
+  String get players_error_empty;
+
+  /// No description provided for @players_error_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is already in use.'**
+  String get players_error_duplicate;
+
+  /// No description provided for @players_error_tooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {maxLength} characters.'**
+  String players_error_tooLong(int maxLength);
 }
 
 class _AppLocalizationsDelegate

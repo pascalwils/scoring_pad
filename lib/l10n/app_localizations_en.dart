@@ -488,4 +488,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noGames => 'No games played yet';
+
+  @override
+  String get players_error_notFound => 'This player do not exist anymore.';
+
+  @override
+  String get players_error_anotherError => 'An error has occurred.';
+
+  @override
+  String get players_error_empty => 'The name can not be empty.';
+
+  @override
+  String get players_error_duplicate => 'This name is already in use.';
+
+  @override
+  String players_error_tooLong(int maxLength) {
+    return 'Up to $maxLength characters.';
+  }
 }

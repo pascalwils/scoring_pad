@@ -19,22 +19,26 @@ class PlayersRepositoryImpl extends PlayersRepository {
   @override
   Future<void> add(Player player) async {
     final box = Hive.box(playerBoxName);
-    box.put(player.name, 0);
+    await box.put(player.name, 0);
     talker.debug("Add player ${player.name} to database.");
   }
 
   @override
   Future<void> remove(Player player) async {
     final box = Hive.box(playerBoxName);
-    box.delete(player.name);
+    await box.delete(player.name);
     talker.debug("remove player ${player.name} from database.");
   }
 
   @override
   Future<void> rename(Pair<Player> pairOfPlayers) async {
+    if (pairOfPlayers.first.name == pairOfPlayers.second.name) {
+      return;
+    }
     final box = Hive.box(playerBoxName);
-    box.delete(pairOfPlayers.first.name);
-    box.put(pairOfPlayers.second.name, 0);
+    // Add the new name first: an interruption must never lose the player
+    await box.put(pairOfPlayers.second.name, 0);
+    await box.delete(pairOfPlayers.first.name);
     talker.debug("Rename player ${pairOfPlayers.first.name} to ${pairOfPlayers.second.name} in database.");
   }
 }

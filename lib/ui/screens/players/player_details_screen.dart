@@ -14,6 +14,7 @@ import 'player_edition_dialog.dart';
 import '../../widgets/widget_tools.dart';
 import '../../managers/player_manager.dart';
 import 'player_error_displayer.dart';
+import 'players_list_screen.dart';
 
 final talker = Talker();
 
@@ -64,8 +65,19 @@ class PlayerDetailsScreen extends WatchingWidget {
                 if (isEditable) {
                   final playerManager = di<PlayerManager>();
                   var player = await displayPlayerEditionDialog(context, currentPlayer, playerManager);
-                  if (player != null) {
-                    playerManager.rename(Pair(currentPlayer, player));
+                  if (player != null && player.name != currentPlayer.name) {
+                    try {
+                      await playerManager.rename.runAsync(Pair(currentPlayer, player));
+                    } catch (_) {
+                      // The error is displayed by the handler registered above
+                      return;
+                    }
+                    // This screen shows the old name: replace it by the screen of the renamed player
+                    if (context.mounted) {
+                      context.replace(
+                        '/${PlayersListScreen.path}/${PlayerDetailsScreen.path}/${Uri.encodeComponent(player.name)}',
+                      );
+                    }
                   }
                 } else {
                   WidgetTools.showAlertDialog(
