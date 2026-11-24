@@ -49,3 +49,4 @@ app.*.map.json
 *.freezed.dart
 *.mocks.dart
 *.g.dart
+/android/gradle/gradle-daemon-jvm.properties
