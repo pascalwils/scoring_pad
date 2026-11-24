@@ -96,6 +96,17 @@ void main() {
     expect(await repository.getAll(), hasLength(1));
   });
 
+  test('add a player with the reserved name is refused', () async {
+    final repository = FakePlayersRepository();
+    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    manager.add.errors.listen((error, _) {});
+    await expectLater(
+      manager.add.runAsync(Player(name: "__")),
+      throwsA(isA<InvalidPlayerNameException>().having((e) => e.error, 'error', PlayerNameError.reserved)),
+    );
+    expect(await repository.getAll(), isEmpty);
+  });
+
   test('a player can be renamed with another case, and the name check ignores the player itself', () async {
     final repository = FakePlayersRepository();
     await repository.add(Player(name: "john"));

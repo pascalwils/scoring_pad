@@ -151,5 +151,6 @@
   "players_error_anotherError": "Une erreur est survenue.",
   "players_error_empty": "Le nom ne peut être vide.",
   "players_error_duplicate": "Ce nom est déjà utilisé.",
+  "players_error_reserved": "Ce nom ne peut pas être utilisé.",
   "players_error_tooLong": "{maxLength} caractères maximum. "
 }

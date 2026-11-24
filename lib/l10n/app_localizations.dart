@@ -950,6 +950,12 @@ abstract class AppLocalizations {
   /// **'This name is already in use.'**
   String get players_error_duplicate;
 
+  /// No description provided for @players_error_reserved.
+  ///
+  /// In en, this message translates to:
+  /// **'This name can not be used.'**
+  String get players_error_reserved;
+
   /// No description provided for @players_error_tooLong.
   ///
   /// In en, this message translates to:

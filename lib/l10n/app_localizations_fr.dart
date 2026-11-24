@@ -503,6 +503,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get players_error_duplicate => 'Ce nom est déjà utilisé.';
 
   @override
+  String get players_error_reserved => 'Ce nom ne peut pas être utilisé.';
+
+  @override
   String players_error_tooLong(int maxLength) {
     return '$maxLength caractères maximum. ';
   }

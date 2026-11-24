@@ -1,6 +1,6 @@
 import '../../data/models/player.dart';
 
-enum PlayerNameError { empty, tooLong, duplicate }
+enum PlayerNameError { empty, tooLong, duplicate, reserved }
 
 class InvalidPlayerNameException implements Exception {
   final PlayerNameError error;
@@ -21,6 +21,9 @@ class PlayerNotFoundException implements Exception {
 class PlayerNameRules {
   static const maxLength = 30;
 
+  /// Name that can not be used by a player: the player selection uses it as the key of its "add a player" button
+  static const reservedName = "__";
+
   /// The name as it must be stored: without leading and trailing spaces
   static String normalize(String name) => name.trim();
 
@@ -35,6 +38,9 @@ class PlayerNameRules {
     }
     if (normalized.length > maxLength) {
       return PlayerNameError.tooLong;
+    }
+    if (normalized == reservedName) {
+      return PlayerNameError.reserved;
     }
     final key = normalized.toLowerCase();
     if (existing.any((p) => p.name != renaming?.name && p.name.toLowerCase() == key)) {

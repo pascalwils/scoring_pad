@@ -92,6 +92,14 @@ void main() {
     );
   });
 
+  test('refuses the reserved name', () async {
+    await expectLater(
+      renamePlayer.execute(Player(name: "John"), Player(name: " __ ")),
+      throwsA(_invalidName(PlayerNameError.reserved)),
+    );
+    expect(await playerNames(), unorderedEquals(["John", "Jane", "Jim"]));
+  });
+
   test('refuses an unknown player', () async {
     await expectLater(
       renamePlayer.execute(Player(name: "Nobody"), Player(name: "Somebody")),

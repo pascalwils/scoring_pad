@@ -20,5 +20,6 @@ class PlayerErrorDisplayer {
     PlayerNameError.empty => tr.players_error_empty,
     PlayerNameError.tooLong => tr.players_error_tooLong(PlayerNameRules.maxLength),
     PlayerNameError.duplicate => tr.players_error_duplicate,
+    PlayerNameError.reserved => tr.players_error_reserved,
   };
 }

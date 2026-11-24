@@ -2,18 +2,21 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../data/models/player.dart';
+import '../../domain/rules/player_name_rules.dart';
 
 const double rowHeight = 48.0;
 
 class PlayerPalette extends StatelessWidget {
-  static const String addButtonKey = "__";
+  /// No player can have this name (see [PlayerNameRules.reservedName])
+  static const String addButtonKey = PlayerNameRules.reservedName;
   final List<Player> items;
   final void Function(String key) listener;
 
   const PlayerPalette._internal({required this.items, required this.listener});
 
   factory PlayerPalette.fromItems(List<Player> items, void Function(String key) listener) {
-    List<Player> result = List.from(items);
+    // A player stored with the reserved name (before it was forbidden) would clash with the add button
+    List<Player> result = items.where((it) => it.name != addButtonKey).toList();
     result.insert(0, const Player(name: addButtonKey));
     return PlayerPalette._internal(items: result, listener: listener);
   }
@@ -44,8 +47,9 @@ class PlayerPalette extends StatelessWidget {
 
   Widget _buildWidget(BuildContext context, Player item) {
     final scheme = Theme.of(context).colorScheme;
-    final background = item.name == "__" ? scheme.primary : scheme.secondaryContainer;
-    final foreground = item.name == "__" ? scheme.onPrimary : scheme.onSecondaryContainer;
+    final isAddButton = item.name == addButtonKey;
+    final background = isAddButton ? scheme.primary : scheme.secondaryContainer;
+    final foreground = isAddButton ? scheme.onPrimary : scheme.onSecondaryContainer;
     return Material(
       color: background,
       child: InkWell(
@@ -56,7 +60,7 @@ class PlayerPalette extends StatelessWidget {
           width: double.infinity,
           height: rowHeight,
           alignment: Alignment.center,
-          child: (item.name == addButtonKey)
+          child: isAddButton
               ? _buildIconAndText(context, foreground)
               : _buildText(item.name, foreground),
         ),
