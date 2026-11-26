@@ -58,11 +58,17 @@ mixin Pubspec {
       },
     },
     'about': <dynamic, dynamic>{
-      'path': '../flutter_about',
+      'git': <dynamic, dynamic>{
+        'url': 'https://github.com/pascalwils/flutter_about.git',
+        'ref': '8fb76766986b1b6bff7715cadd3b51d08a58b553',
+      },
     },
     'flutter_colorpicker': '^1.1.0',
     'flutter_markdown_plus': <dynamic, dynamic>{
-      'path': '../flutter_markdown_plus-feat-material-ui',
+      'git': <dynamic, dynamic>{
+        'url': 'https://github.com/pascalwils/flutter_markdown_plus.git',
+        'ref': '1f1c495ee845b5f6ec25eacb5a084250f43c5361',
+      },
     },
     'dropdown_button2': '^4.0.0',
     'screenshot': '^3.0.0',

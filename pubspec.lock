@@ -12,9 +12,11 @@ packages:
   about:
     dependency: "direct main"
     description:
-      path: "../flutter_about"
-      relative: true
-    source: path
+      path: "."
+      ref: "8fb76766986b1b6bff7715cadd3b51d08a58b553"
+      resolved-ref: "8fb76766986b1b6bff7715cadd3b51d08a58b553"
+      url: "https://github.com/pascalwils/flutter_about.git"
+    source: git
     version: "2.2.0"
   analyzer:
     dependency: transitive
@@ -342,9 +344,11 @@ packages:
   flutter_markdown_plus:
     dependency: "direct main"
     description:
-      path: "../flutter_markdown_plus-feat-material-ui"
-      relative: true
-    source: path
+      path: "."
+      ref: "1f1c495ee845b5f6ec25eacb5a084250f43c5361"
+      resolved-ref: "1f1c495ee845b5f6ec25eacb5a084250f43c5361"
+      url: "https://github.com/pascalwils/flutter_markdown_plus.git"
+    source: git
     version: "1.0.12"
   flutter_test:
     dependency: "direct dev"

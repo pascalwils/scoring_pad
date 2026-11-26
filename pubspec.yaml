@@ -32,11 +32,17 @@ dependencies:
     git:
       url: https://github.com/pascalwils/fl_chart.git
       ref: e67e9d6e8049c270f50225287e84d5327e59df45
+  # Fork of about ported to material_ui (branch feature/material-ui), pinned to a commit
   about:
-    path: ../flutter_about
+    git:
+      url: https://github.com/pascalwils/flutter_about.git
+      ref: 8fb76766986b1b6bff7715cadd3b51d08a58b553
   flutter_colorpicker: ^1.1.0
+  # Fork of flutter_markdown_plus ported to material_ui (branch feat/material-ui), pinned to a commit
   flutter_markdown_plus:
-    path: ../flutter_markdown_plus-feat-material-ui
+    git:
+      url: https://github.com/pascalwils/flutter_markdown_plus.git
+      ref: 1f1c495ee845b5f6ec25eacb5a084250f43c5361
   dropdown_button2: ^4.0.0
   screenshot: ^3.0.0
   share_plus: ^13.3.1
