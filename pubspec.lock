@@ -291,9 +291,11 @@ packages:
   fl_chart:
     dependency: "direct main"
     description:
-      path: "../fl_chart"
-      relative: true
-    source: path
+      path: "."
+      ref: e67e9d6e8049c270f50225287e84d5327e59df45
+      resolved-ref: e67e9d6e8049c270f50225287e84d5327e59df45
+      url: "https://github.com/pascalwils/fl_chart.git"
+    source: git
     version: "0.70.2"
   flutter:
     dependency: "direct main"

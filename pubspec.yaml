@@ -27,8 +27,11 @@ dependencies:
   pref: ^3.0.0
   freezed_annotation: ^3.1.0
   universal_io: ^2.2.2
+  # Fork of fl_chart with the flat tangent for curves (branch feature/flat-tangent), pinned to a commit
   fl_chart:
-    path: ../fl_chart
+    git:
+      url: https://github.com/pascalwils/fl_chart.git
+      ref: e67e9d6e8049c270f50225287e84d5327e59df45
   about:
     path: ../flutter_about
   flutter_colorpicker: ^1.1.0

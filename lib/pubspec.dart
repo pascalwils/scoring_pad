@@ -52,7 +52,10 @@ mixin Pubspec {
     'freezed_annotation': '^3.1.0',
     'universal_io': '^2.2.2',
     'fl_chart': <dynamic, dynamic>{
-      'path': '../fl_chart',
+      'git': <dynamic, dynamic>{
+        'url': 'https://github.com/pascalwils/fl_chart.git',
+        'ref': 'e67e9d6e8049c270f50225287e84d5327e59df45',
+      },
     },
     'about': <dynamic, dynamic>{
       'path': '../flutter_about',
