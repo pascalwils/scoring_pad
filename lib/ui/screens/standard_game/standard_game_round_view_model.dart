@@ -13,8 +13,6 @@ import 'standard_game_ui_tools.dart';
 
 final talker = Talker();
 
-class NoCurrentGameException implements Exception {}
-
 /// The current game (held by [CurrentGameManager]) is the single source of truth:
 /// every change is written into the game and persisted, and [uiState] is derived from it.
 class StandardGameRoundViewModel {

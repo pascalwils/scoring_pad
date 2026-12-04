@@ -1,17 +1,13 @@
-import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:watch_it/watch_it.dart';
 
 import '../../../data/models/game_state.dart';
 import '../../../data/models/standard/standard_game.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../managers/current_game_manager.dart';
+import '../../screenshot_sharing.dart';
 import '../../widgets/score_widget.dart';
 import '../../widgets/score_widget_state.dart';
 import 'standard_game_ui_tools.dart';
@@ -84,7 +80,7 @@ class StandardGameEndScreen extends WatchingWidget {
 
     result.add(
       TextButton(
-        onPressed: () async => _shareScreenshot(controller),
+        onPressed: () => shareScreenshot(controller),
         child: Icon(Icons.share, color: Theme.of(context).colorScheme.onPrimaryContainer),
       ),
     );
@@ -100,18 +96,4 @@ class StandardGameEndScreen extends WatchingWidget {
     return result;
   }
 
-  void _shareScreenshot(ScreenshotController controller) async {
-    await controller.capture(delay: const Duration(milliseconds: 10)).then((Uint8List? image) async {
-      if (image != null) {
-        final directory = await getApplicationDocumentsDirectory();
-        final imagePath = '${directory.path}/image.jpg';
-        final imageFile = await File(imagePath).create();
-        await imageFile.writeAsBytes(image);
-
-        final params = ShareParams(files: [XFile(imagePath)]);
-
-        await SharePlus.instance.share(params);
-      }
-    });
-  }
 }

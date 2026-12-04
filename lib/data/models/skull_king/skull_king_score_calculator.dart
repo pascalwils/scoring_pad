@@ -22,17 +22,9 @@ abstract class SkullKingScoreCalculator {
   }
 
   int getScoreForRound(SkullKingPlayerRound round, int nbCards) {
-    int result = 0;
     final bids = round.getValue(SkullKingRoundField.bids);
     final won = round.getValue(SkullKingRoundField.won);
-    if (bids == won) {
-      result = _getScoreForWin(round, bids, nbCards);
-    } else if ((bids - won).abs() == 1) {
-      result = _getScoreForNearlyWin(round, bids, nbCards);
-    } else {
-      result = _getScoreForLose(round, bids, nbCards);
-    }
-    return result;
+    return bids == won ? _getScoreForWin(round, bids, nbCards) : _getScoreForLose(round, bids, nbCards);
   }
 
   int _getScoreForWin(SkullKingPlayerRound round, int bids, int nbCards) {
@@ -47,17 +39,8 @@ abstract class SkullKingScoreCalculator {
     return result;
   }
 
-  int _getScoreForNearlyWin(SkullKingPlayerRound round, int bids, int nbCards) {
-    int result = 0;
-    if (bids == 0) {
-      result -= nbCards * pointsForLostBids;
-    } else {
-      result -= (bids - round.getValue(SkullKingRoundField.won)).abs() * pointsForLostBids;
-    }
-    result -= _getSpecificLostScoreForRound(round);
-    return result;
-  }
-
+  /// Off by one or by more: 10 points are lost for each trick of difference
+  /// (for each card of the round when bidding zero).
   int _getScoreForLose(SkullKingPlayerRound round, int bids, int nbCards) {
     int result = 0;
     if (bids == 0) {
@@ -92,26 +75,70 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
   static const pointsForBlack14 = 20;
   static const pointsForSkullKing = 40;
 
-  @override
-  int _getSpecificWinScoreForRound(SkullKingPlayerRound round) {
+  /// Bonus points of a round, except the wager of the Rascal of Roatan
+  int getBonusPoints(SkullKingPlayerRound round) {
     int result = 0;
+    result += round.getValue(SkullKingRoundField.pirates) * SkullKingScoreCalculator.pointsForPirate;
     result += round.getValue(SkullKingRoundField.skullKing) * pointsForSkullKing;
     result += round.getValue(SkullKingRoundField.mermaids) * pointsForMermaid;
     result += round.getValue(SkullKingRoundField.loots) * pointsForLoot;
     result += round.getValue(SkullKingRoundField.standard14) * pointsForStandard14;
     result += round.getValue(SkullKingRoundField.black14) * pointsForBlack14;
-    result += round.getValue(SkullKingRoundField.rascalBid);
     result += round.getValue(SkullKingRoundField.bonuses);
     return result;
   }
 
+  /// Points bet by the Rascal of Roatan: earned if the bid is correct, lost otherwise
+  int getWager(SkullKingPlayerRound round) => round.getValue(SkullKingRoundField.rascalBid);
+
+  @override
+  int _getSpecificWinScoreForRound(SkullKingPlayerRound round) {
+    // The pirates are already counted by the common part of the score
+    return getBonusPoints(round) -
+        round.getValue(SkullKingRoundField.pirates) * SkullKingScoreCalculator.pointsForPirate +
+        getWager(round);
+  }
+
   @override
   int _getSpecificLostScoreForRound(SkullKingPlayerRound round) {
-    return round.getValue(SkullKingRoundField.rascalBid) - round.getValue(SkullKingRoundField.bonuses);
+    return getWager(round) - round.getValue(SkullKingRoundField.bonuses);
+  }
+}
+
+/// The Rascal's scoring: every player has the same potential points, 10 per card of the round
+/// (15 with the cannonball), whatever the bid. A direct hit earns all of them and all the bonus points,
+/// a glancing blow (off by one) half of them, and a complete miss none.
+/// With the cannonball, anything but a direct hit earns nothing.
+class Since2021RascalSkullKingScoreCalculator extends Since2021SkullKingScoreCalculator {
+  static const pointsPerCard = 10;
+  static const pointsPerCardWithCannonball = 15;
+
+  /// True if the player can choose between grapeshot and cannonball
+  final bool cannonballEnabled;
+
+  Since2021RascalSkullKingScoreCalculator({required this.cannonballEnabled});
+
+  @override
+  int getScoreForRound(SkullKingPlayerRound round, int nbCards) {
+    final difference = (round.getValue(SkullKingRoundField.bids) - round.getValue(SkullKingRoundField.won)).abs();
+    final cannonball = cannonballEnabled && (round.cannonball ?? false);
+    final bonuses = getBonusPoints(round);
+    final wager = getWager(round);
+
+    if (difference == 0) {
+      return nbCards * (cannonball ? pointsPerCardWithCannonball : pointsPerCard) + bonuses + wager;
+    }
+    if (difference == 1 && !cannonball) {
+      return (nbCards * pointsPerCard + bonuses) ~/ 2 - wager;
+    }
+    return -wager;
   }
 }
 
 SkullKingScoreCalculator getSkullKingScoreCalculator(SkullKingGameParameters parameters) => switch (parameters.rules) {
   SkullKingRules.initial => InitialSkullKingScoreCalculator(),
-  SkullKingRules.since2021 => Since2021SkullKingScoreCalculator(),
+  SkullKingRules.since2021 =>
+    parameters.rascalScore
+        ? Since2021RascalSkullKingScoreCalculator(cannonballEnabled: parameters.rascalCannonball)
+        : Since2021SkullKingScoreCalculator(),
 };

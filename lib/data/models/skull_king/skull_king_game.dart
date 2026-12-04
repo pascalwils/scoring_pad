@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'skull_king_game_parameters.dart';
+import 'skull_king_round_field.dart';
 import 'skull_king_rules.dart';
 import 'skull_king_player_game.dart';
 
@@ -51,6 +52,17 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
 
   int nbRounds() {
     return playerGames[0].rounds.length;
+  }
+
+  int nbWon(int roundIndex) {
+    if(roundIndex < 0 || roundIndex >= playerGames[0].rounds.length) {
+      return 0;
+    }
+    int result = 0;
+    for(var game in playerGames) {
+      result += game.rounds[roundIndex].getValue(SkullKingRoundField.won);
+    }
+    return result;
   }
 
   @override

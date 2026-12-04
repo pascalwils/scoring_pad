@@ -15,6 +15,9 @@ final talker = Talker();
 
 class BadCurrentGameException implements Exception {}
 
+/// There is no game in progress (of the expected type) to work on
+class NoCurrentGameException implements Exception {}
+
 class CurrentGameManager {
   final CurrentGameRepository _currentGameRepository;
   final GamesRepository _gamesRepository;
