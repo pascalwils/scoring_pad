@@ -73,7 +73,7 @@ class StandardGameUiTools {
       final items = List<int>.generate(currentRound, (index) => index);
       return DropdownButtonHideUnderline(
         child: DropdownButton2<int>(
-          customButton: Icon(Icons.edit, color: Theme.of(context).colorScheme.onPrimaryContainer),
+          customButton: Icon(Icons.undo, color: Theme.of(context).colorScheme.onPrimaryContainer),
           items: [
             ...items.map(
               (e) => DropdownItem<int>(
