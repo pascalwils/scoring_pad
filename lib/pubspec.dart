@@ -3,7 +3,7 @@
 // ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members, avoid_redundant_argument_values
 
 mixin Pubspec {
-  static final buildDate = DateTime.utc(2026, 11, 21, 17, 33, 56);
+  static final buildDate = DateTime.utc(2026, 11, 26, 21, 33, 20);
 
   static const name = 'scoring_pad';
 
@@ -38,7 +38,7 @@ mixin Pubspec {
     'flutter_localizations': <dynamic, dynamic>{
       'sdk': 'flutter',
     },
-    'material_ui': 'any',
+    'material_ui': '^1.11.1',
     'watch_it': '^2.2.0',
     'get_it': '^9.0.5',
     'command_it': '^9.5.1',

@@ -14,7 +14,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  material_ui: any
+  material_ui: ^1.11.1
   watch_it: ^2.2.0
   get_it: ^9.0.5
   command_it: ^9.5.1
