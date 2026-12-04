@@ -20,9 +20,9 @@ class GameCatalog {
   }
 
   GameCatalog._internal() {
-    //_entries.putIfAbsent(GameCategory.Dice, () => List<GameType>.empty());
-    //_entries.putIfAbsent(GameCategory.Card, () => List<GameType>.empty());
-    _entries.putIfAbsent(GameCategory.board, () => _createBoardGames());
+    //_entries.putIfAbsent(GameCategory.dice, () => List<GameType>.empty());
+    _entries.putIfAbsent(GameCategory.card, () => _createCardGames());
+    //_entries.putIfAbsent(GameCategory.board, () => _createBoardGames());
 
     _engines.putIfAbsent(GameType.papayoo, () => PapayooGameEngine());
     _engines.putIfAbsent(GameType.skullking, () => SkullKingGameEngine());
@@ -35,7 +35,7 @@ class GameCatalog {
 
   GameEngine? getGameEngine(GameType type) => _engines[type];
 
-  List<GameType> _createBoardGames() {
+  List<GameType> _createCardGames() {
     return [
       GameType.papayoo,
       // GameType.prophecy,

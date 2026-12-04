@@ -21,9 +21,9 @@ class SelectNewGameScreen extends WatchingWidget {
 
     final List<_Entry> entries = [
       _FavoritesEntry(tr),
-      //_CategoryEntry(iconName: "dices", translation: tr, category: GameCategory.Dice),
-      //_CategoryEntry(iconName: "cards", translation: tr, category: GameCategory.Card),
-      _CategoryEntry(iconName: "board-game", translation: tr, category: GameCategory.board),
+      //_CategoryEntry(iconName: "dices", translation: tr, category: GameCategory.dice),
+      _CategoryEntry(iconName: "cards", translation: tr, category: GameCategory.card),
+      //_CategoryEntry(iconName: "board-game", translation: tr, category: GameCategory.board),
       _FreeGameEntry(tr),
     ];
 
