@@ -14,6 +14,7 @@ import 'package:scoring_pad/settings/pref_keys.dart';
 import 'package:scoring_pad/ui/managers/current_game_manager.dart';
 import 'package:scoring_pad/ui/screens/skull_king/skull_king_end_screen.dart';
 import 'package:scoring_pad/ui/screens/skull_king/skull_king_round_screen.dart';
+import 'package:scoring_pad/ui/widgets/integer_field.dart';
 import 'package:watch_it/watch_it.dart';
 
 import '../../../helpers/fakes.dart';
@@ -234,6 +235,18 @@ void main() {
       for (final text in expansionTexts) {
         expect(find.text(text), findsWidgets, reason: text);
       }
+    });
+
+    screenTest('Mary Thorne, the seventh pirate, is only captured with the 2025 expansion pack', (tester) async {
+      Future<int> maxPirates(SkullKingGameParameters parameters) async {
+        await startGame(tester, newSkullKingGame(parameters: parameters));
+        await tester.tap(find.text(tr.skBonusPoints).first);
+        await tester.pumpAndSettle();
+        return tester.widget<IntegerField>(find.widgetWithText(IntegerField, tr.skPiratesCaptured).first).maxValue;
+      }
+
+      expect(await maxPirates(_rules2021), 6);
+      expect(await maxPirates(_rules2021.copyWith(expansionPack2025: true)), 7);
     });
 
     screenTest('the score includes the cards of the 2025 expansion pack', (tester) async {

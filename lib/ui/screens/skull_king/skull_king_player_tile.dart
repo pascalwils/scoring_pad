@@ -76,7 +76,7 @@ class SkullKingPlayerTile extends StatelessWidget {
       _fields[SkullKingRoundField.pirates] = _FieldDefinition(
         standardText: tr.skPiratesCaptured,
         emojiText: tr.skPiratesCapturedEmoji,
-        maxValue: SkullKingGame.nbPirates,
+        maxValue: SkullKingGame.getNbPirates(parameters),
       );
       _fields[SkullKingRoundField.skullKing] = _FieldDefinition(
         standardText: tr.skSkullKingCaptured,

@@ -21,13 +21,18 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
   static const nbMaxPlayersOldRules = 6;
   static const nbMaxCardsFor8Players = 9;
 
-  static const nbPirates = 7;
+  static const nbPirates = 6;
+  static const nbPiratesWithExpansion = nbPirates + 1; // Mary Thorne, of the 2025 expansion pack
   static const nbMermaids = 2;
   static const nbLoots = 2;
   static const nbColors = 3;
   static const nbSeaMonsters = 3;
 
   const SkullKingGame._();
+
+  /// Number of pirates (the Tigress included) that can be captured in a round
+  static int getNbPirates(SkullKingGameParameters parameters) =>
+      parameters.expansionPack2025 ? nbPiratesWithExpansion : nbPirates;
 
   const factory SkullKingGame({
     required List<GamePlayer> players,
