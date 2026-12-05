@@ -12,7 +12,7 @@ abstract class SkullKingGameParameters with _$SkullKingGameParameters {
     @Default(SkullKingRules.initial) SkullKingRules rules,
     @Default(false) bool lootCardsPresent,
     @Default(false) bool advancedPirateAbilitiesEnabled,
-    @Default(false) bool additionalBonusesEnabled,
+    @Default(false) bool freeAdjustmentEnabled,
     @Default(false) bool rascalScore,
     @Default(false) bool rascalCannonball,
   }) = _SkullKingGameParameters;

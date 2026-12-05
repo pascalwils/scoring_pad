@@ -75,7 +75,8 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
   static const pointsForBlack14 = 20;
   static const pointsForSkullKing = 40;
 
-  /// Bonus points of a round, except the wager of the Rascal of Roatan
+  /// Bonus points of the rules, earned with a correct bid (all of them for a direct hit with the Rascal's scoring).
+  /// It is neither the wager of the Rascal of Roatan, nor the free adjustment of the points, see below.
   int getBonusPoints(SkullKingPlayerRound round) {
     int result = 0;
     result += round.getValue(SkullKingRoundField.pirates) * SkullKingScoreCalculator.pointsForPirate;
@@ -84,9 +85,12 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
     result += round.getValue(SkullKingRoundField.loots) * pointsForLoot;
     result += round.getValue(SkullKingRoundField.standard14) * pointsForStandard14;
     result += round.getValue(SkullKingRoundField.black14) * pointsForBlack14;
-    result += round.getValue(SkullKingRoundField.bonuses);
     return result;
   }
+
+  /// Points added to, or removed from, a player by the other players for house rules, outside of the rules.
+  /// They always apply as they are: whether the bid is correct or not, with any scoring.
+  int getAdjustment(SkullKingPlayerRound round) => round.getValue(SkullKingRoundField.adjustment);
 
   /// Points bet by the Rascal of Roatan: earned if the bid is correct, lost otherwise
   int getWager(SkullKingPlayerRound round) => round.getValue(SkullKingRoundField.rascalBid);
@@ -96,12 +100,14 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
     // The pirates are already counted by the common part of the score
     return getBonusPoints(round) -
         round.getValue(SkullKingRoundField.pirates) * SkullKingScoreCalculator.pointsForPirate +
-        getWager(round);
+        getWager(round) +
+        getAdjustment(round);
   }
 
   @override
   int _getSpecificLostScoreForRound(SkullKingPlayerRound round) {
-    return getWager(round) - round.getValue(SkullKingRoundField.bonuses);
+    // Subtracted by the common part of the score: the wager is lost, the adjustment is kept
+    return getWager(round) - getAdjustment(round);
   }
 }
 
@@ -109,6 +115,7 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
 /// (15 with the cannonball), whatever the bid. A direct hit earns all of them and all the bonus points,
 /// a glancing blow (off by one) half of them, and a complete miss none.
 /// With the cannonball, anything but a direct hit earns nothing.
+/// The wager is lost unless the bid is correct, and the free adjustment of the points always applies.
 class Since2021RascalSkullKingScoreCalculator extends Since2021SkullKingScoreCalculator {
   static const pointsPerCard = 10;
   static const pointsPerCardWithCannonball = 15;
@@ -124,14 +131,15 @@ class Since2021RascalSkullKingScoreCalculator extends Since2021SkullKingScoreCal
     final cannonball = cannonballEnabled && (round.cannonball ?? false);
     final bonuses = getBonusPoints(round);
     final wager = getWager(round);
+    final adjustment = getAdjustment(round);
 
     if (difference == 0) {
-      return nbCards * (cannonball ? pointsPerCardWithCannonball : pointsPerCard) + bonuses + wager;
+      return nbCards * (cannonball ? pointsPerCardWithCannonball : pointsPerCard) + bonuses + wager + adjustment;
     }
     if (difference == 1 && !cannonball) {
-      return (nbCards * pointsPerCard + bonuses) ~/ 2 - wager;
+      return (nbCards * pointsPerCard + bonuses) ~/ 2 - wager + adjustment;
     }
-    return -wager;
+    return -wager + adjustment;
   }
 }
 

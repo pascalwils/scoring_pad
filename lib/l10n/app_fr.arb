@@ -78,7 +78,7 @@
   "skRulesInitial": "Initiales",
   "skRulesSince2021": "Depuis 2021",
   "skRules": "Règles",
-  "skAdditionalBonuses": "Bonus/Malus  suppl.",
+  "skFreeAdjustment": "Ajustement libre",
   "pointsAbbr": "pts",
   "roundNumber": "Tour {roundNumber}",
   "roundOnTotal": "Tour {roundNumber}/{totalNumber}",

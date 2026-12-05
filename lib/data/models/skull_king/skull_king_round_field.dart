@@ -8,5 +8,5 @@ enum SkullKingRoundField {
   skullKing,
   loots,
   rascalBid,
-  bonuses,
+  adjustment,
 }

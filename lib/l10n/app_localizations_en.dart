@@ -259,7 +259,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skRules => 'Rules';
 
   @override
-  String get skAdditionalBonuses => 'Additional bonuses';
+  String get skFreeAdjustment => 'Free adjustment';
 
   @override
   String get pointsAbbr => 'pts';

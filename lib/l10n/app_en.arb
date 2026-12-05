@@ -92,7 +92,7 @@
   "skRulesInitial": "Initial",
   "skRulesSince2021": "Since 2021",
   "skRules": "Rules",
-  "skAdditionalBonuses": "Additional bonuses",
+  "skFreeAdjustment": "Free adjustment",
   "pointsAbbr": "pts",
   "roundNumber": "Round {roundNumber}",
   "@roundNumber": {

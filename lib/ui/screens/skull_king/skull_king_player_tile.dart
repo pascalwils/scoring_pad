@@ -104,11 +104,11 @@ class SkullKingPlayerTile extends StatelessWidget {
         maxValue: SkullKingGame.nbLoots,
       );
       _fields[SkullKingRoundField.rascalBid] = _FieldDefinition(standardText: tr.skRascalBid, maxValue: 20, step: 10);
-      _fields[SkullKingRoundField.bonuses] = _FieldDefinition(
-        standardText: tr.skAdditionalBonuses,
+      _fields[SkullKingRoundField.adjustment] = _FieldDefinition(
+        standardText: tr.skFreeAdjustment,
         minValue: -90,
         maxValue: 90,
-        step: 10,
+        step: 5,
       );
     }
   }
@@ -233,9 +233,9 @@ class SkullKingPlayerTile extends StatelessWidget {
           _buildField(SkullKingRoundField.rascalBid, round, initialRound, style, oldStyle, scheme, useEmoji, null),
         );
       }
-      if (parameters.additionalBonusesEnabled) {
+      if (parameters.freeAdjustmentEnabled) {
         result.add(
-          _buildField(SkullKingRoundField.bonuses, round, initialRound, style, oldStyle, scheme, useEmoji, null),
+          _buildField(SkullKingRoundField.adjustment, round, initialRound, style, oldStyle, scheme, useEmoji, null),
         );
       }
     }

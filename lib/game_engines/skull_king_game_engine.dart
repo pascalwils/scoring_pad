@@ -70,7 +70,7 @@ class SkullKingGameEngine extends GameEngine {
       rules: rules,
       lootCardsPresent: since2021 && pref.get(skLootCardsPrefKey),
       advancedPirateAbilitiesEnabled: since2021 && pref.get(skAdvancedPiratesPrefKey),
-      additionalBonusesEnabled: since2021 && pref.get(skAdditionalBonusesPrefKey),
+      freeAdjustmentEnabled: since2021 && pref.get(skFreeAdjustmentPrefKey),
       rascalScore: rascalScore,
       rascalCannonball: rascalScore && pref.get(skRascalCannonball),
     );

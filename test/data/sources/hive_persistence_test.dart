@@ -57,12 +57,12 @@ void main() {
         rules: SkullKingRules.since2021,
         lootCardsPresent: true,
         advancedPirateAbilitiesEnabled: true,
-        additionalBonusesEnabled: true,
+        freeAdjustmentEnabled: true,
         rascalScore: true,
         rascalCannonball: true,
       ),
     );
-    game = withRound(game, 0, 0, skullKingRound(bids: 2, won: 2, cannonball: true, others: {F.skullKing: 1, F.bonuses: -20}));
+    game = withRound(game, 0, 0, skullKingRound(bids: 2, won: 2, cannonball: true, others: {F.skullKing: 1, F.adjustment: -20}));
     game = withRound(game, 1, 1, skullKingRound(bids: 1, won: 3, cannonball: false, others: {F.rascalBid: 10}));
     return game.copyWith(currentRound: 2);
   }
@@ -90,7 +90,7 @@ void main() {
     expect(read.startTime, game.startTime);
     expect(read.parameters, game.parameters);
     expect(read.playerGames, game.playerGames);
-    expect(read.playerGames[0].rounds[0].fields, {F.bids: 2, F.won: 2, F.skullKing: 1, F.bonuses: -20});
+    expect(read.playerGames[0].rounds[0].fields, {F.bids: 2, F.won: 2, F.skullKing: 1, F.adjustment: -20});
     expect(read.playerGames[0].rounds[0].cannonball, isTrue);
     expect(read.playerGames[1].rounds[1].cannonball, isFalse);
     expect(read.playerGames[2].rounds[0].cannonball, isNull);

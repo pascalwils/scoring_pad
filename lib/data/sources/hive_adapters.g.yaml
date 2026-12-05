@@ -129,7 +129,7 @@ types:
         index: 7
       rascalBid:
         index: 8
-      bonuses:
+      adjustment:
         index: 9
   SkullKingGameMode:
     typeId: 10
@@ -159,7 +159,7 @@ types:
         index: 2
       advancedPirateAbilitiesEnabled:
         index: 3
-      additionalBonusesEnabled:
+      freeAdjustmentEnabled:
         index: 4
       rascalScore:
         index: 5

@@ -21,7 +21,7 @@ Future<PrefServiceShared> prefServiceInit() async {
       skRulesPrefKey: SkullKingRules.initial.name,
       skLootCardsPrefKey: false,
       skAdvancedPiratesPrefKey: false,
-      skAdditionalBonusesPrefKey: false,
+      skFreeAdjustmentPrefKey: false,
       skEmojiForBonusTypes: false,
       skRascalScoreMode: false,
       skRascalCannonball: false,

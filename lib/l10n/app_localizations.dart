@@ -566,11 +566,11 @@ abstract class AppLocalizations {
   /// **'Rules'**
   String get skRules;
 
-  /// No description provided for @skAdditionalBonuses.
+  /// No description provided for @skFreeAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Additional bonuses'**
-  String get skAdditionalBonuses;
+  /// **'Free adjustment'**
+  String get skFreeAdjustment;
 
   /// No description provided for @pointsAbbr.
   ///

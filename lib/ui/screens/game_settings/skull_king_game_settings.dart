@@ -63,9 +63,9 @@ class SkullkingGameSettings extends StatelessWidget {
             ),
             PrefTitle(title: Text(tr.scoreSettings)),
             PrefSwitch(
-              title: Text(tr.skAdditionalBonuses),
+              title: Text(tr.skFreeAdjustment),
               switchActiveColor: Theme.of(context).colorScheme.primary,
-              pref: skAdditionalBonusesPrefKey,
+              pref: skFreeAdjustmentPrefKey,
             ),
             PrefSwitch(
               title: Text(tr.skRascalScoreMode),
