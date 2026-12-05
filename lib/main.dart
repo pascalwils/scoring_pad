@@ -25,6 +25,8 @@ class MyApp extends StatelessWidget {
     final brightness = _getBrightness(context);
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
+      // Title shown by the system, for instance in the list of the recent applications
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: ThemeData(
         brightness: brightness,
         useMaterial3: true,
