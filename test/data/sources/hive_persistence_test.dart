@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:command_it/command_it.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:scoring_pad/common/pair.dart';
 import 'package:scoring_pad/data/models/game.dart';
 import 'package:scoring_pad/data/models/game_state.dart';
 import 'package:scoring_pad/data/models/game_type.dart';
+import 'package:scoring_pad/data/models/player.dart';
 import 'package:scoring_pad/data/models/skull_king/skull_king_game.dart';
 import 'package:scoring_pad/data/models/skull_king/skull_king_game_mode.dart';
 import 'package:scoring_pad/data/models/skull_king/skull_king_game_parameters.dart';
@@ -13,7 +15,9 @@ import 'package:scoring_pad/data/models/skull_king/skull_king_round_field.dart';
 import 'package:scoring_pad/data/models/skull_king/skull_king_rules.dart';
 import 'package:scoring_pad/data/models/standard/standard_game.dart';
 import 'package:scoring_pad/data/repositories/current_game_repository_impl.dart';
+import 'package:scoring_pad/data/repositories/favorites_repository_impl.dart';
 import 'package:scoring_pad/data/repositories/games_repository_impl.dart';
+import 'package:scoring_pad/data/repositories/players_repository_impl.dart';
 import 'package:scoring_pad/data/sources/datasource.dart';
 import 'package:scoring_pad/data/sources/hive_registrar.g.dart';
 import 'package:scoring_pad/game_engines/game_catalog.dart';
@@ -34,8 +38,12 @@ void main() {
   setUp(() async {
     await Hive.openBox(gamesBoxName);
     await Hive.openBox(currentGameBoxName);
+    await Hive.openBox(favoriteBoxName);
+    await Hive.openBox(playerBoxName);
     await Hive.box(gamesBoxName).clear();
     await Hive.box(currentGameBoxName).clear();
+    await Hive.box(favoriteBoxName).clear();
+    await Hive.box(playerBoxName).clear();
   });
 
   tearDown(() => Hive.close());
@@ -64,6 +72,8 @@ void main() {
     await Hive.close();
     await Hive.openBox(gamesBoxName);
     await Hive.openBox(currentGameBoxName);
+    await Hive.openBox(favoriteBoxName);
+    await Hive.openBox(playerBoxName);
   }
 
   test('a Skull King game survives a restart of the application', () async {
@@ -135,5 +145,51 @@ void main() {
 
     await repository.undoRemove(undoStack, null);
     expect((await repository.getAll()).map((g) => g.getKey()), ['3000', '2000', '1000']);
+  });
+
+  test('the favorites survive a restart of the application', () async {
+    final repository = FavoritesRepositoryImpl();
+    await repository.toggle(GameType.skullking);
+    await repository.toggle(GameType.hilo);
+    await repository.toggle(GameType.take5);
+    await repository.toggle(GameType.hilo); // removed
+    await reopenBoxes();
+
+    final favorites = await repository.getAll();
+
+    expect(favorites.entries, unorderedEquals([GameType.skullking, GameType.take5]));
+  });
+
+  test('a favorite game that does not exist anymore is ignored', () async {
+    await Hive.box(favoriteBoxName).put(123456789, 0);
+    await FavoritesRepositoryImpl().toggle(GameType.papayoo);
+    await reopenBoxes();
+
+    final favorites = await FavoritesRepositoryImpl().getAll();
+
+    expect(favorites.entries, [GameType.papayoo]);
+  });
+
+  test('the players survive a restart of the application, with a renamed one', () async {
+    final repository = PlayersRepositoryImpl();
+    await repository.add(const Player(name: "John"));
+    await repository.add(const Player(name: "Jane"));
+    await repository.add(const Player(name: "Jim"));
+    await repository.remove(const Player(name: "Jim"));
+    await repository.rename(Pair(const Player(name: "John"), const Player(name: "Johnny")));
+    await reopenBoxes();
+
+    final players = await repository.getAll();
+
+    expect(players.map((p) => p.name), unorderedEquals(["Johnny", "Jane"]));
+  });
+
+  test('renaming a player keeps him when the new name is the same', () async {
+    final repository = PlayersRepositoryImpl();
+    await repository.add(const Player(name: "John"));
+
+    await repository.rename(Pair(const Player(name: "John"), const Player(name: "John")));
+
+    expect((await repository.getAll()).map((p) => p.name), ["John"]);
   });
 }

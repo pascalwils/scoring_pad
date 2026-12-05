@@ -80,7 +80,7 @@ class PlayerDetailsScreen extends WatchingWidget {
                     }
                   }
                 } else {
-                  WidgetTools.showAlertDialog(
+                  await WidgetTools.showAlertDialog(
                     context: context,
                     title: tr.playerRenameDialogTitle,
                     content: [Text(tr.playerRenameContent)],
@@ -105,7 +105,7 @@ class PlayerDetailsScreen extends WatchingWidget {
                     context.pop();
                   }
                 } else {
-                  WidgetTools.showAlertDialog(
+                  await WidgetTools.showAlertDialog(
                     context: context,
                     title: tr.playerDeleteDialogTitle,
                     content: [Text(tr.playerDeleteContent)],

@@ -22,7 +22,8 @@ class FavoriteManager {
     }, initialValue: Favorites.empty());
 
     toggleFavorite = Command.createAsyncNoResult<GameType>((gameType) async {
-      _repository.toggle(gameType);
+      // Read the favorites again only once the change is written
+      await _repository.toggle(gameType);
       favorites.value = await _repository.getAll();
     });
   }

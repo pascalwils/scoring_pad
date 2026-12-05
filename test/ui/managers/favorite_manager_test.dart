@@ -31,9 +31,27 @@ void main() {
 
   test('toggle off a favorite', () async {
     final repository = FakeFavoritesRepository();
-    repository.toggle(GameType.skullking);
+    await repository.toggle(GameType.skullking);
     final manager = FavoriteManager(repository);
     await manager.toggleFavorite.runAsync(GameType.skullking);
     expect(manager.favorites.value.entries, hasLength(0));
   });
+
+  test('the favorites are read again once the change is written', () async {
+    final repository = _SlowFavoritesRepository();
+    final manager = FavoriteManager(repository);
+
+    await manager.toggleFavorite.runAsync(GameType.hilo);
+
+    expect(manager.favorites.value.entries, [GameType.hilo]);
+  });
+}
+
+/// Writes its change after a delay, like a real storage can
+class _SlowFavoritesRepository extends FakeFavoritesRepository {
+  @override
+  Future<void> toggle(GameType game) async {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await super.toggle(game);
+  }
 }

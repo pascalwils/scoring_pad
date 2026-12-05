@@ -14,17 +14,27 @@ class FavoritesRepositoryImpl extends FavoritesRepository {
   Future<Favorites> getAll() async {
     final box = Hive.box(favoriteBoxName);
     talker.debug("Get all favorites.");
-    return Favorites(entries: box.keys.map((e) => GameType.fromId(e)).toList().whereType<GameType>().toList());
+    final entries = <GameType>[];
+    for (final key in box.keys) {
+      final type = GameType.values.where((it) => it.id == key).firstOrNull;
+      if (type == null) {
+        // A game that does not exist anymore must not prevent from reading the others
+        talker.warning("Unknown favorite game $key ignored.");
+      } else {
+        entries.add(type);
+      }
+    }
+    return Favorites(entries: entries);
   }
 
   @override
   Future<void> toggle(GameType game) async {
     final box = Hive.box(favoriteBoxName);
     if (box.get(game.id) == null) {
-      box.put(game.id, 0);
+      await box.put(game.id, 0);
       talker.debug("Add favorite '$game' to database.");
     } else {
-      box.delete(game.id);
+      await box.delete(game.id);
       talker.debug("Remove favorite '$game' from database.");
     }
   }

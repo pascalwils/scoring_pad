@@ -52,7 +52,7 @@ void main() {
 
   test('remove an unknon player', () async {
     final repository = FakePlayersRepository();
-    repository.add(Player(name: "John"));
+    await repository.add(Player(name: "John"));
     final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
     await manager.remove.runAsync(Player(name: "Jane"));
     expect(manager.players.value, hasLength(1));
@@ -61,7 +61,7 @@ void main() {
 
   test('remove a player', () async {
     final repository = FakePlayersRepository();
-    repository.add(Player(name: "John"));
+    await repository.add(Player(name: "John"));
     final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
     await manager.remove.runAsync(Player(name: "John"));
     expect(manager.players.value, isEmpty);
@@ -69,7 +69,7 @@ void main() {
 
   test('rename a player', () async {
     final repository = FakePlayersRepository();
-    repository.add(Player(name: "John"));
+    await repository.add(Player(name: "John"));
     final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
     await manager.rename.runAsync(Pair(Player(name: "John"), Player(name: "Jane")));
     expect(manager.players.value, hasLength(1));
