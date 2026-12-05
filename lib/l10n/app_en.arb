@@ -209,6 +209,23 @@
       }
     }
   },
+  "tiedWinnersMessage": "{names} tied for the win",
+  "@tiedWinnersMessage": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "skTiedEndMessage": "{names} are the Captains of the 7 seas!",
+  "@skTiedEndMessage": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "namesAnd": "and",
   "selectedGames": "{count, plural, zero{0 game selected} one{1 game selected} other{{count} games selected}}",
   "@selectedGames": {
     "placeholders": {

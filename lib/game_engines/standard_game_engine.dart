@@ -33,26 +33,20 @@ abstract class StandardGameEngine extends GameEngine {
     return standardGame.rounds.map((it) => it.fold(0, (a, b) => a + b)).toList(growable: false);
   }
 
+  /// A player wins when nobody has a better score: the players that are tied are all winners
   @override
   bool isWinner(Game game, Player player) {
     final standardGame = game as StandardGame;
-    if (standardGame.isFinished()) {
-      final scores = getTotalScores(game);
-      final playerIndex = standardGame.players.indexWhere((it) => it.name == player.name);
-      final playerScore = scores[playerIndex];
-      if (standardGame.parameters.highScoreWins) {
-        final maxScore = scores.reduce(max);
-        if (scores.indexOf(maxScore) == playerIndex || playerScore >= maxScore) {
-          return true;
-        }
-      } else {
-        final minScore = scores.reduce(min);
-        if (scores.indexOf(minScore) == playerIndex || playerScore <= minScore) {
-          return true;
-        }
-      }
+    if (!standardGame.isFinished()) {
+      return false;
     }
-    return false;
+    final playerIndex = standardGame.players.indexWhere((it) => it.name == player.name);
+    if (playerIndex < 0) {
+      return false;
+    }
+    final scores = getTotalScores(game);
+    final bestScore = standardGame.parameters.highScoreWins ? scores.reduce(max) : scores.reduce(min);
+    return scores[playerIndex] == bestScore;
   }
 
   StandardGameParameters getCreationParameters();

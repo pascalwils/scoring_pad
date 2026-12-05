@@ -836,6 +836,24 @@ abstract class AppLocalizations {
   /// **'{playerName} won the game'**
   String winnerMessage(String playerName);
 
+  /// No description provided for @tiedWinnersMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} tied for the win'**
+  String tiedWinnersMessage(String names);
+
+  /// No description provided for @skTiedEndMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} are the Captains of the 7 seas!'**
+  String skTiedEndMessage(String names);
+
+  /// No description provided for @namesAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get namesAnd;
+
   /// No description provided for @selectedGames.
   ///
   /// In en, this message translates to:

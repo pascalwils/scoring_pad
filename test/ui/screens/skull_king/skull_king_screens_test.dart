@@ -245,6 +245,23 @@ void main() {
       expect(find.byIcon(Icons.share), findsOneWidget);
     });
 
+    screenTest('the players that are tied are all captains of the 7 Seas', (tester) async {
+      // Nobody bid nor took a trick: everybody scores the same
+      var game = newSkullKingGame(parameters: _rules2021).copyWith(currentRound: 1, finished: true);
+      await manager.viewFinishedGame(game);
+      await pumpScreen(tester, location: '/skull-king-end');
+
+      expect(find.text(tr.skTiedEndMessage('toto, titi and tata')), findsOneWidget);
+
+      // Two players are tied, the third one is behind
+      game = withRound(game, 2, 0, skullKingRound(bids: 1));
+      await manager.viewFinishedGame(game);
+      await tester.pumpAndSettle();
+
+      expect(find.text(tr.skTiedEndMessage('toto and titi')), findsOneWidget);
+      expect(find.textContaining('tata and'), findsNothing);
+    });
+
     screenTest('closing goes back home', (tester) async {
       await manager.viewFinishedGame(newSkullKingGame().copyWith(currentRound: 1, finished: true));
       await pumpScreen(tester, location: '/skull-king-end');

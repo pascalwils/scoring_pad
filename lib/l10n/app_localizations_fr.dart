@@ -426,6 +426,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tiedWinnersMessage(String names) {
+    return '$names ont gagné la partie ex æquo';
+  }
+
+  @override
+  String skTiedEndMessage(String names) {
+    return '$names sont les Capitaines des 7 Mers !';
+  }
+
+  @override
+  String get namesAnd => 'et';
+
+  @override
   String selectedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

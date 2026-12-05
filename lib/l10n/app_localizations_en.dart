@@ -425,6 +425,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tiedWinnersMessage(String names) {
+    return '$names tied for the win';
+  }
+
+  @override
+  String skTiedEndMessage(String names) {
+    return '$names are the Captains of the 7 seas!';
+  }
+
+  @override
+  String get namesAnd => 'and';
+
+  @override
   String selectedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

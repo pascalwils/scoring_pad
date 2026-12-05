@@ -8,6 +8,7 @@ import '../../../data/models/skull_king/skull_king_game.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../managers/current_game_manager.dart';
 import '../../screenshot_sharing.dart';
+import '../../winners.dart';
 import '../../widgets/score_widget.dart';
 import '../../widgets/score_widget_state.dart';
 import 'skull_king_ui_mapper.dart';
@@ -51,7 +52,12 @@ class SkullKingEndScreen extends WatchingWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
-                  state.scores.isNotEmpty ? tr.skEndMessage(state.scores[0].player.name) : "",
+                  getWinnersMessage(
+                    getWinnerNames(state),
+                    tr,
+                    winner: tr.skEndMessage,
+                    tied: tr.skTiedEndMessage,
+                  ),
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
