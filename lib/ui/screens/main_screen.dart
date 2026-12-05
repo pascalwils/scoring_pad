@@ -55,7 +55,11 @@ class MainScreen extends WatchingWidget {
         style: currentGame != null ? StyleEnum.filledTonal : StyleEnum.filled,
         callback: (context) {
           if (currentGame != null) {
-            WidgetTools.showConfirmDialog(context, tr.about, (context) => context.go('/${SelectNewGameScreen.path}'));
+            WidgetTools.showConfirmDialog(
+              context,
+              tr.newGameWarningMessage,
+              (context) => context.go('/${SelectNewGameScreen.path}'),
+            );
           } else {
             context.go('/${SelectNewGameScreen.path}');
           }

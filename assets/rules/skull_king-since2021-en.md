@@ -41,7 +41,7 @@ Using your 2 bid reminder cards, place one over the other to indictate your bid.
 
 > Captain’s Log: In the event that you bid more than 5, simply say the number out loud instead of extending your fingers on the third pound.
 
-## The Carrrds
+## The Cards
 
 Understanding the interaction of the various cards and their value is essential to accurately predict the number of tricks you’ll win, so pay close attention and then check your player aid if you need a reminder.
 
