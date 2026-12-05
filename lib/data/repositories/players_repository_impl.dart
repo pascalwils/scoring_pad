@@ -1,13 +1,11 @@
 import 'package:hive_ce/hive.dart';
-import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../common/logger.dart';
 import '../../domain/repositories/players_repository.dart';
 import '../models/player.dart';
 import '../../common/pair.dart';
 import '../sources/datasource.dart';
-
-final talker = Talker();
 
 class PlayersRepositoryImpl extends PlayersRepository {
   @override

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:talker/talker.dart';
 
 import 'data/game_category.dart';
 import 'data/models/game_type.dart';
@@ -24,7 +23,7 @@ import 'ui/screens/standard_game/standard_game_end_screen.dart';
 import 'ui/screens/settings_screen.dart';
 import 'ui/screens/about_screen.dart';
 
-final talker = Talker();
+import 'common/logger.dart';
 
 class AppRouter {
   // all the route paths. So that we can access them easily across the app

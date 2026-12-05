@@ -3,9 +3,8 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:talker/talker.dart';
 
-final _talker = Talker();
+import '../common/logger.dart';
 
 /// Captures the widget tree of the [controller] and shares it as a picture.
 ///
@@ -22,6 +21,6 @@ Future<void> shareScreenshot(ScreenshotController controller) async {
     final file = await File('${directory.path}/scoreboard.png').writeAsBytes(image, flush: true);
     await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'image/png')]));
   } catch (e) {
-    _talker.error("Unable to share the screenshot", e);
+    talker.error("Unable to share the screenshot", e);
   }
 }

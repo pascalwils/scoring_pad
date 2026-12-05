@@ -1,8 +1,8 @@
 import 'package:command_it/command_it.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../common/logger.dart';
 import '../../data/models/game.dart';
 import '../../data/models/game_state.dart';
 import '../../data/models/player.dart';
@@ -10,8 +10,6 @@ import '../../domain/repositories/current_game_repository.dart';
 import '../../domain/repositories/games_repository.dart';
 import '../../domain/use_cases/resume_game.dart';
 import '../../domain/use_cases/start_game.dart';
-
-final talker = Talker();
 
 class BadCurrentGameException implements Exception {}
 

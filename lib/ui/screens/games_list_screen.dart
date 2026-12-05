@@ -5,8 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../common/logger.dart';
 import '../game_catalog_ui_repositories.dart';
-import '../managers/current_game_manager.dart' hide talker;
+import '../managers/current_game_manager.dart';
 import '../managers/games_manager.dart';
 import '../../l10n/app_localizations.dart';
 import '../../data/models/game.dart';

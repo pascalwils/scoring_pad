@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../../common/logger.dart';
 import '../../../common/pair.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../domain/models/game_statistics.dart';
@@ -15,8 +15,6 @@ import '../../widgets/widget_tools.dart';
 import '../../managers/player_manager.dart';
 import 'player_error_displayer.dart';
 import 'players_list_screen.dart';
-
-final talker = Talker();
 
 class PlayerDetailsScreen extends WatchingWidget {
   static String path = "player-details";

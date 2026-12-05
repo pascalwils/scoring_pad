@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:command_it/command_it.dart';
 import 'package:flutter/foundation.dart';
-import 'package:talker/talker.dart';
 
+import '../../../common/logger.dart';
 import '../../../data/models/game.dart';
 import '../../../data/models/skull_king/skull_king_game.dart';
 import '../../../data/models/skull_king/skull_king_round_field.dart';
@@ -11,8 +11,6 @@ import '../../managers/current_game_manager.dart';
 import 'skull_king_round_data.dart';
 import 'skull_king_round_ui_state.dart';
 import 'skull_king_ui_mapper.dart';
-
-final talker = Talker();
 
 /// The current game (held by [CurrentGameManager]) is the single source of truth:
 /// every change is written into the game and persisted, and [uiState] is derived from it.

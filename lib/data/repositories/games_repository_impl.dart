@@ -2,16 +2,14 @@ import 'dart:async';
 
 import 'package:command_it/command_it.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../common/logger.dart';
 import '../../common/pair.dart';
 import '../../domain/repositories/games_repository.dart';
 import '../sources/datasource.dart';
 import '../models/game.dart';
 import '../models/player.dart';
-
-final talker = Talker();
 
 class GamesRepositoryImpl extends GamesRepository {
   @override

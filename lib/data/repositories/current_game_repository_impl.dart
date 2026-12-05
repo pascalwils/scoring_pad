@@ -1,12 +1,10 @@
 import 'package:hive_ce/hive.dart';
-import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../common/logger.dart';
 import '../../domain/repositories/current_game_repository.dart';
 import '../sources/datasource.dart';
 import '../models/game_state.dart';
-
-final talker = Talker();
 
 class CurrentGameRepositoryImpl extends CurrentGameRepository {
   static const key = "gameKey";

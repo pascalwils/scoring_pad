@@ -1,11 +1,9 @@
 import 'package:command_it/command_it.dart';
-import 'package:talker/talker.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../common/logger.dart';
 import '../../data/models/game.dart';
 import '../../domain/repositories/games_repository.dart';
-
-final talker = Talker();
 
 class GamesManager {
   final GamesRepository _gamesRepository;

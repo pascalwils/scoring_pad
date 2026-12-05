@@ -1,12 +1,10 @@
-import 'package:talker/talker.dart';
 
+import '../../common/logger.dart';
 import '../../data/models/game.dart';
 import '../../data/models/player.dart';
 import '../../game_engines/game_catalog.dart';
 import '../models/game_statistics.dart';
 import '../repositories/games_repository.dart';
-
-final talker = Talker();
 
 class ComputePlayerStatistics {
   final GamesRepository _repository;

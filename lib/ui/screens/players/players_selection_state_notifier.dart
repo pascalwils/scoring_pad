@@ -1,10 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:talker/talker.dart';
 
 import '../../../data/models/game_player.dart';
 import 'players_selection_state.dart';
-
-final talker = Talker();
 
 class PlayersSelectionStateNotifier extends ValueNotifier<PlayersSelectionState> {
   PlayersSelectionStateNotifier() : super(PlayersSelectionState.initial());

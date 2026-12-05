@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../../../common/logger.dart';
 import '../../../domain/use_cases/start_game.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../data/models/game_player.dart';
@@ -9,7 +10,7 @@ import '../../../data/models/game_type.dart';
 import '../../../data/models/player.dart';
 import '../../app_color_schemes.dart';
 import '../../game_catalog_ui_repositories.dart';
-import '../../managers/current_game_manager.dart' hide talker;
+import '../../managers/current_game_manager.dart';
 import '../../managers/player_manager.dart';
 import 'player_edition_dialog.dart';
 import '../../widgets/player_palette.dart';
