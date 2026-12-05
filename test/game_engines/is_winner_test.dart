@@ -1,10 +1,10 @@
+import 'package:scoring_pad/game_engines/take5_game_engine.dart';
+import 'package:scoring_pad/game_engines/skull_king_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/player.dart';
 import 'package:scoring_pad/data/models/skull_king/skull_king_game_parameters.dart';
 import 'package:scoring_pad/data/models/skull_king/skull_king_rules.dart';
 import 'package:scoring_pad/data/models/standard/standard_game.dart';
-import 'package:scoring_pad/game_engines/game_catalog.dart';
 
 import '../helpers/skull_king_games.dart';
 
@@ -12,8 +12,9 @@ const _toto = Player(name: "toto");
 const _titi = Player(name: "titi");
 const _tata = Player(name: "tata");
 
-StandardGame _take5(List<int> scores, {bool finished = true}) =>
-    (GameCatalog().getGameEngine(GameType.take5)!.createGame(skullKingPlayers) as StandardGame).copyWith(
+StandardGame _take5(List<int> scores, {bool finished = true}) => Take5GameEngine()
+    .createGame(skullKingPlayers)
+    .copyWith(
       finished: finished,
       currentRound: 1,
       rounds: [
@@ -23,7 +24,7 @@ StandardGame _take5(List<int> scores, {bool finished = true}) =>
 
 void main() {
   group('standard games (the lowest score wins at Take 5)', () {
-    final engine = GameCatalog().getGameEngine(GameType.take5)!;
+    final engine = Take5GameEngine();
 
     test('a single winner', () {
       final game = _take5([12, 30, 7]);
@@ -46,7 +47,7 @@ void main() {
   });
 
   group('Skull King', () {
-    final engine = GameCatalog().getGameEngine(GameType.skullking)!;
+    final engine = SkullKingGameEngine();
     const parameters = SkullKingGameParameters(rules: SkullKingRules.since2021);
 
     test('players that are tied are all winners', () {
@@ -71,6 +72,26 @@ void main() {
       final game = newSkullKingGame(parameters: parameters).copyWith(currentRound: 1);
       expect(engine.isWinner(game, _toto), isFalse);
       expect(engine.isWinner(game.copyWith(finished: true), const Player(name: "nobody")), isFalse);
+    });
+  });
+  group('a game of another kind than the one of the engine', () {
+    final take5 = Take5GameEngine();
+    final skullKing = SkullKingGameEngine();
+    final standardGame = _take5([7, 30, 7]);
+    final skullKingGame = newSkullKingGame(parameters: const SkullKingGameParameters(rules: SkullKingRules.since2021))
+        .copyWith(currentRound: 1, finished: true);
+
+    test('has no total scores and no winner instead of failing', () {
+      expect(take5.totalScoresOf(skullKingGame), isNull);
+      expect(skullKing.totalScoresOf(standardGame), isNull);
+      expect(take5.isWinnerOf(skullKingGame, _toto), isFalse);
+      expect(skullKing.isWinnerOf(standardGame, _toto), isFalse);
+    });
+
+    test('is scored by its own engine', () {
+      expect(take5.totalScoresOf(standardGame), [7, 30, 7]);
+      expect(take5.isWinnerOf(standardGame, _toto), isTrue);
+      expect(skullKing.totalScoresOf(skullKingGame), isNotNull);
     });
   });
 }

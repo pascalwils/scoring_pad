@@ -1,10 +1,10 @@
+import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
 import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/standard/standard_game.dart';
 import 'package:scoring_pad/domain/use_cases/resume_game.dart';
 import 'package:scoring_pad/domain/use_cases/start_game.dart';
-import 'package:scoring_pad/game_engines/game_catalog.dart';
 import 'package:scoring_pad/ui/managers/current_game_manager.dart';
 import 'package:scoring_pad/ui/managers/games_manager.dart';
 
@@ -12,8 +12,8 @@ import '../../helpers/fakes.dart';
 
 const _players = [GamePlayer(name: "toto", colorIndex: 0), GamePlayer(name: "titi", colorIndex: 1)];
 
-StandardGame _game(int id, {bool finished = true}) => (GameCatalog().getGameEngine(GameType.take5)!.createGame(_players)
-        as StandardGame)
+StandardGame _game(int id, {bool finished = true}) => Take5GameEngine()
+    .createGame(_players)
     .copyWith(startTime: DateTime.fromMillisecondsSinceEpoch(id), finished: finished);
 
 void main() {

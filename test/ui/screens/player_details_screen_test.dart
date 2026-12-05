@@ -1,15 +1,13 @@
+import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
-import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/player.dart';
-import 'package:scoring_pad/data/models/standard/standard_game.dart';
 import 'package:scoring_pad/domain/use_cases/compute_player_statistics.dart';
 import 'package:scoring_pad/domain/use_cases/rename_player.dart';
 import 'package:scoring_pad/domain/use_cases/resume_game.dart';
 import 'package:scoring_pad/domain/use_cases/start_game.dart';
-import 'package:scoring_pad/game_engines/game_catalog.dart';
 import 'package:scoring_pad/l10n/app_localizations.dart';
 import 'package:scoring_pad/ui/managers/current_game_manager.dart';
 import 'package:scoring_pad/ui/managers/player_manager.dart';
@@ -31,11 +29,11 @@ void main() {
       await players.add(Player(name: name));
     }
     await games.saveGame(
-      (GameCatalog().getGameEngine(GameType.take5)!.createGame([
+      Take5GameEngine()
+          .createGame([
                 const GamePlayer(name: "John", colorIndex: 0),
                 const GamePlayer(name: "Jane", colorIndex: 1),
               ])
-              as StandardGame)
           .copyWith(finished: true, currentRound: 1),
     );
     di.registerSingleton<CurrentGameManager>(

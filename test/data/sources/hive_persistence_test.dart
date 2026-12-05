@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'dart:io';
 
 import 'package:command_it/command_it.dart';
@@ -20,7 +21,6 @@ import 'package:scoring_pad/data/repositories/games_repository_impl.dart';
 import 'package:scoring_pad/data/repositories/players_repository_impl.dart';
 import 'package:scoring_pad/data/sources/datasource.dart';
 import 'package:scoring_pad/data/sources/hive_registrar.g.dart';
-import 'package:scoring_pad/game_engines/game_catalog.dart';
 
 import '../../helpers/skull_king_games.dart';
 
@@ -111,7 +111,7 @@ void main() {
 
   test('a standard game survives a restart of the application', () async {
     final game =
-        (GameCatalog().getGameEngine(GameType.take5)!.createGame(skullKingPlayers) as StandardGame).copyWith(
+        Take5GameEngine().createGame(skullKingPlayers).copyWith(
           currentRound: 1,
           finished: true,
           rounds: [

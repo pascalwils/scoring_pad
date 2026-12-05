@@ -4,7 +4,6 @@ import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 
 import 'game_engine.dart';
-import '../data/models/game.dart';
 import '../data/models/player.dart';
 import '../data/models/skull_king/skull_king_score_calculator.dart';
 import '../data/models/game_player.dart';
@@ -17,9 +16,9 @@ import '../data/models/skull_king/skull_king_game_parameters.dart';
 import '../common/bounds.dart';
 import '../settings/pref_keys.dart';
 
-class SkullKingGameEngine extends GameEngine {
+class SkullKingGameEngine extends GameEngine<SkullKingGame> {
   @override
-  Game createGame(List<GamePlayer> players) {
+  SkullKingGame createGame(List<GamePlayer> players) {
     return _createGame(players);
   }
 
@@ -28,21 +27,19 @@ class SkullKingGameEngine extends GameEngine {
       Bounds(min: SkullKingGame.nbMinPlayers, max: SkullKingGame.getNbMaxPlayers(SkullKingRules.fromPreferences()));
 
   @override
-  List<int> getTotalScores(Game game) {
-    final skGame = game as SkullKingGame;
+  List<int> getTotalScores(SkullKingGame game) {
     final scores = List<int>.empty(growable: true);
-    final calculator = getSkullKingScoreCalculator(skGame.parameters);
-    for (int i = 0; i < skGame.players.length; i++) {
-      scores.add(calculator.getScore(game: skGame, playerIndex: i, toRoundIndex: skGame.currentRound - 1));
+    final calculator = getSkullKingScoreCalculator(game.parameters);
+    for (int i = 0; i < game.players.length; i++) {
+      scores.add(calculator.getScore(game: game, playerIndex: i, toRoundIndex: game.currentRound - 1));
     }
     return scores;
   }
 
   @override
-  bool isWinner(Game game, Player player) {
-    final skGame = game as SkullKingGame;
-    if (skGame.isFinished()) {
-      final playerIndex = skGame.players.indexWhere((it) => it.name == player.name);
+  bool isWinner(SkullKingGame game, Player player) {
+    if (game.isFinished()) {
+      final playerIndex = game.players.indexWhere((it) => it.name == player.name);
       if (playerIndex < 0) {
         return false;
       }

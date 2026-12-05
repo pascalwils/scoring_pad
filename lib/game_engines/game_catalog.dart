@@ -1,6 +1,7 @@
 import 'dart:collection';
 
 import '../data/game_category.dart';
+import '../data/models/game.dart';
 import '../data/models/game_type.dart';
 import 'free_game_engine.dart';
 import 'hilo_game_engine.dart';
@@ -13,7 +14,7 @@ class GameCatalog {
   static final GameCatalog _singleton = GameCatalog._internal();
 
   final Map<GameCategory, List<GameType>> _entries = HashMap();
-  final Map<GameType, GameEngine> _engines = HashMap();
+  final Map<GameType, GameEngine<Game>> _engines = HashMap();
 
   factory GameCatalog() {
     return _singleton;
@@ -33,7 +34,7 @@ class GameCatalog {
 
   List<GameType> getGamesWithCategory(GameCategory category) => _entries[category]!;
 
-  GameEngine? getGameEngine(GameType type) => _engines[type];
+  GameEngine<Game>? getGameEngine(GameType type) => _engines[type];
 
   List<GameType> _createCardGames() {
     return [

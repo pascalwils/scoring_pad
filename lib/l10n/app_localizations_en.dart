@@ -431,7 +431,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String skTiedEndMessage(String names) {
-    return '$names are the Captains of the 7 seas!';
+    return '$names are the Captains of the 7 Seas!';
   }
 
   @override

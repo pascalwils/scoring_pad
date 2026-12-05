@@ -1,13 +1,12 @@
+import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
-import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/standard/standard_game.dart';
 import 'package:scoring_pad/domain/use_cases/resume_game.dart';
 import 'package:scoring_pad/domain/use_cases/start_game.dart';
-import 'package:scoring_pad/game_engines/game_catalog.dart';
 import 'package:scoring_pad/l10n/app_localizations.dart';
 import 'package:scoring_pad/l10n/app_localizations_en.dart';
 import 'package:scoring_pad/settings/pref_keys.dart';
@@ -25,7 +24,7 @@ const _players = [
 
 /// A finished game of Take 5, where the lowest score wins
 StandardGame _game(List<int> scores) =>
-    (GameCatalog().getGameEngine(GameType.take5)!.createGame(_players) as StandardGame).copyWith(
+    Take5GameEngine().createGame(_players).copyWith(
       finished: true,
       currentRound: 1,
       rounds: [

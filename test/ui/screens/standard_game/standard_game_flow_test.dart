@@ -1,10 +1,11 @@
+import 'package:scoring_pad/game_engines/take5_game_engine.dart';
+import 'package:scoring_pad/game_engines/hilo_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
 import 'package:scoring_pad/data/models/game_type.dart';
 import 'package:scoring_pad/data/models/standard/standard_game.dart';
 import 'package:scoring_pad/domain/use_cases/resume_game.dart';
 import 'package:scoring_pad/domain/use_cases/start_game.dart';
-import 'package:scoring_pad/game_engines/game_catalog.dart';
 import 'package:scoring_pad/ui/managers/current_game_manager.dart';
 import 'package:scoring_pad/ui/screens/standard_game/standard_game_round_ui_mapper.dart';
 import 'package:scoring_pad/ui/screens/standard_game/standard_game_round_view_model.dart';
@@ -14,7 +15,8 @@ import '../../../helpers/fakes.dart';
 
 const _players = [GamePlayer(name: "toto", colorIndex: 0), GamePlayer(name: "titi", colorIndex: 1)];
 
-StandardGame _newGame(GameType type) => GameCatalog().getGameEngine(type)!.createGame(_players) as StandardGame;
+StandardGame _newGame(GameType type) =>
+    (type == GameType.hilo ? HiloGameEngine() : Take5GameEngine()).createGame(_players);
 
 void main() {
   group('game creation', () {

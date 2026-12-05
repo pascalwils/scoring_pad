@@ -845,7 +845,7 @@ abstract class AppLocalizations {
   /// No description provided for @skTiedEndMessage.
   ///
   /// In en, this message translates to:
-  /// **'{names} are the Captains of the 7 seas!'**
+  /// **'{names} are the Captains of the 7 Seas!'**
   String skTiedEndMessage(String names);
 
   /// No description provided for @namesAnd.

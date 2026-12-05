@@ -1,4 +1,3 @@
-
 import '../../common/logger.dart';
 import '../../data/models/game.dart';
 import '../../data/models/player.dart';
@@ -26,11 +25,11 @@ class ComputePlayerStatistics {
         stat.nbPlayed++;
 
         final engine = GameCatalog().getGameEngine(type);
-        if (engine != null) {
-          final scores = engine.getTotalScores(game);
+        final scores = engine?.totalScoresOf(game);
+        if (engine != null && scores != null) {
           final playerIndex = game.getPlayers().indexWhere((it) => it.name == player.name);
           final playerScore = playerIndex < scores.length ? scores[playerIndex] : 0;
-          if (engine.isWinner(game, player)) {
+          if (engine.isWinnerOf(game, player)) {
             stat.nbWon++;
           }
           if (stat.scoreMax == null || stat.scoreMax! < playerScore) {
@@ -40,7 +39,7 @@ class ComputePlayerStatistics {
             stat.scoreMin = playerScore;
           }
         } else {
-          talker.error("Unknown game type $type in database");
+          talker.error("No engine able to score a game of type $type found in database");
         }
       }
     }

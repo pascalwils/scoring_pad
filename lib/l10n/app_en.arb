@@ -217,7 +217,7 @@
       }
     }
   },
-  "skTiedEndMessage": "{names} are the Captains of the 7 seas!",
+  "skTiedEndMessage": "{names} are the Captains of the 7 Seas!",
   "@skTiedEndMessage": {
     "placeholders": {
       "names": {
