@@ -41,6 +41,11 @@ void main() {
       SkullKingRoundField.rascalBid: 8,
       // It was called "bonuses" before
       SkullKingRoundField.adjustment: 9,
+      // The 2025 expansion pack
+      SkullKingRoundField.expansion7: 10,
+      SkullKingRoundField.expansion8: 11,
+      SkullKingRoundField.firstMate: 12,
+      SkullKingRoundField.seaMonsters: 13,
     };
 
     for (final entry in indexes.entries) {
@@ -61,6 +66,8 @@ void main() {
     final parameters = SkullKingGameParametersAdapter().read(reader);
 
     expect(parameters.freeAdjustmentEnabled, isTrue);
+    // A game saved before the expansion pack existed is played without it
+    expect(parameters.expansionPack2025, isFalse);
     expect(parameters.mode, SkullKingGameMode.regular);
     expect(parameters.rules, SkullKingRules.initial);
   });
@@ -75,6 +82,7 @@ void main() {
         freeAdjustmentEnabled: true,
         rascalScore: true,
         rascalCannonball: true,
+        expansionPack2025: true,
       ),
     );
     final reader = BinaryReaderImpl(writer.toBytes(), Hive);
@@ -86,5 +94,6 @@ void main() {
     expect(fields[4], isTrue, reason: 'freeAdjustmentEnabled (additionalBonusesEnabled before)');
     expect(fields[5], isTrue, reason: 'rascalScore');
     expect(fields[6], isTrue, reason: 'rascalCannonball');
+    expect(fields[7], isTrue, reason: 'expansionPack2025');
   });
 }

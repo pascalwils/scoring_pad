@@ -9,4 +9,8 @@ enum SkullKingRoundField {
   loots,
   rascalBid,
   adjustment,
+  expansion7,
+  expansion8,
+  firstMate,
+  seaMonsters,
 }

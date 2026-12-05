@@ -22,9 +22,10 @@ Future<PrefServiceShared> prefServiceInit() async {
       skLootCardsPrefKey: false,
       skAdvancedPiratesPrefKey: false,
       skFreeAdjustmentPrefKey: false,
-      skEmojiForBonusTypes: false,
-      skRascalScoreMode: false,
-      skRascalCannonball: false,
+      skEmojiForBonusTypesPrefKey: false,
+      skRascalScoreModePrefKey: false,
+      skRascalCannonballPrefKey: false,
+      sk2025ExpansionPackPrefKey: false,
       // free game
       fgHighScoreWin: true,
       fgRoundScoreDefined: false,

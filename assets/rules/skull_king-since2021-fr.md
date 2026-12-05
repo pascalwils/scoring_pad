@@ -277,3 +277,86 @@ Débloquez le pouvoir de chaque pirate ! Pour ce faire, vous devez d’abord gag
 **Harry le Géant** : Connu pour affronter des panthères par plaisir, personne n’ose lui chercher des noises.\
 **Pouvoir** : Vous pouvez choisir de modifier votre mise de plus ou moins 1, ou de la laisser telle quelle.
 
+## Extension 2025
+
+Commencez par intégrer les cartes de couleur additionnelles, la nouvelle pirate et le 15 joker à votre paquet de cartes Skull King. Ensuite, ajoutez les cartes de l'extension que vous souhaitez.
+
+Toutes les cartes de l'extension ont un symbole de compas dans le coin en bas à gauche, permettant de facilement les identifier.
+
+Les cartes de l'extension suivent en grande partie les mêmes règles que celles du jeu de base. Les éventuelles différences sont décrites ici ainsi que sur les fiches de référence incluses dans le coffret.
+
+*Remarque : Avec toutes les cartes de l'extension, vous pouvez jouer les 10 manches jusqu'à 9 joueurs. Si vous jouez à plus de 9, veillez à ce chacun ait le même nombre de cartes lors des dernières manches. Dans ce cas, jouez les dernières manches avec le nombre maximum de cartes possible.*
+
+### Nouvelles cartes de couleur
+
+Il y a un 7, un 8 et un 0/14 pour chacune des quatre couleurs.
+
+#### Les 7 et les 8
+
+Ces cartes se jouent comme des cartes de couleur classiques. Si plusieurs 7 ou 8 sont à égalité pour la plus haute valeur dans un pli, c'est la première carte jouée qui l'emporte.
+
+> Exemple : Kevin entame avec un 8 jaune. Terri, qui n'a pas de carte jaune, joue un 12 violet. Greg joue un 8 jaune issu des nouvelles cartes de l'extension, et Matt joue une carte « fuite ». Les 8 sont à égalité, et Kevin remporte le pli puisqu'il a joué son 8 en premier.
+
+Capturer un 7 ou un 8 d’extension rapporte soit +5 points (pour les 8), soit -5 points (pour les 7), mais uniquement si le joueur réalise son enchère lors de ce tour.
+
+#### 0/14
+
+Lorsqu'elle est jouée, le joueur doit immédiatement déclarer si la carte vaut 0 ou 14. Contrairement aux « 14 » classiques, elle ne rapporte pas de points bonus lorsqu'elle est capturée. Si plusieurs « 14 » sont à égalité en tant que carte la plus forte, c'est la première qui a été jouée qui remporte le pli.
+
+*Remarque : ces cartes ne sont pas utilisées dans les parties à deux joueurs.*
+
+#### 15 joker
+
+Cette carte de couleur se comporte comme un joker. Elle peut représenter la couleur jaune, violette ou verte, mais jamais la noire (atout).
+
+Si un pli a déjà une couleur demandée (jaune, violette ou verte), cette carte se joue dans cette couleur avec une valeur de 15.
+
+S'il n'y a pas encore de couleur demandée, le joueur choisit jaune, violet ou vert comme couleur de la carte lorsqu'il la joue. Elle ne peut pas être déclarée noire (atout).
+
+Si la couleur demandée est le noir, le Joker 15 perd face à l'atout. Aucune déclaration de couleur n'est nécessaire.
+
+*Remarque : si la Baleine blanche est jouée dans le même pli, appliquez les règles du jeu de base. Le 15 est la carte la plus forte et remporte le pli.*
+
+### Nouvelle carte pirate
+
+#### Mary Throne
+
+Cette carte est jouée comme un pirate classique.
+
+Pouvoir (si utilisé) : Si Mary Thorne remporte un pli, le joueur ayant remporté le pli doit choisir au hasard une carte dans la main de n'importe quel joueur (y compris la sienne), sans la regarder. Le joueur choisi doit jouer la carte choisie au pli suivant, quelles que soient les cartes déjà jouées.
+
+### Nouvelles cartes additionnelles
+
+#### Second
+
+Il bat toutes les cartes sauf le Skull King et les sirènes. Il peut utiliser les pouvoirs des pirates qu'il capture, mais ne gagne aucun bonus pour ces captures. Si le Skull King ou une Sirène le capture, ils gagnent 30 points.
+
+#### Supplice de la planche
+
+Cette carte ne remporte pas le pli. Lorsqu'elle est jouée, le joueur qui l'a posée doit retirer un pirate à la fin du pli, s'il y en a un. S'il y a plusieurs pirates dans le pli, le joueur choisit lequel retirer, ce qui peut changer le pirate le plus fort.
+
+Si le Skull King remporte un pli dans lequel un pirate a été retiré par « le supplice de la planche », aucun bonus n'est gagné pour la capture de ce pirate, puisqu'il ne fait plus partie du pli.
+
+#### Raie tachetée
+
+La carte la plus basse remporte le pli. S'il y a une égalité, la première carte posée l'emporte.
+
+*Remarque : La dernière carte Leviathan des profondeurs jouée dans le pli (Kraken, Baleine blanche, Raie tachetée) détermine l'effet appliqué.*
+
+#### Dernière salve
+
+Cette carte ne gagne pas de pli et ne compte pas comme une carte « fuite ». Une fois que tous les joueurs ont joué, le joueur qui l'a posée doit jouer immédiatement une autre carte. Il jouera donc avec une carte de moins jusqu'à la fin de la manche et ne participera pas au dernier pli.
+
+#### Casier de Davy Jones
+
+Utilisez cette carte uniquement si vous jouez avec les léviathans (Kraken, Baleine blanche et/ou Raie tachetée).
+
+Cette carte ne gagne pas de pli. Elle détruit tous les léviathans du pli. La carte la plus forte remporte alors le pli. Gagnez 20 points par léviathan détruit, quel que soit l'ordre des cartes.
+
+### Quelques remarques
+
+- Les points bonus (ou points de pénalité) ne sont toujours attribués à un joueur, à la fin de la manche, que s'il réussit son pari.
+- « Le Casier de Davy Jones », « la Dernière salve », « la Raie tachetée » et « le supplice de la planche » ne sont pas des cartes « fuite » et n'agissent pas comme telles dans un pli. Si elles sont jouées dans un pli où toutes les autres cartes jouées sont des cartes d'évasion, la première carte d'évasion jouée remporte le pli.
+- Lorsque « Le Casier de Davy Jones », « la Dernière salve », « la Raie tachetée » ou « le supplice de la planche » mènent un pli, le choix de la couleur demandée est reporté au joueur suivant.
+- Dans un pli où seules des cartes spéciales non gagnantes sont jouées, sans aucune carte ayant un rang, le pli est défaussé. Le joueur qui a mené ouvre le pli suivant. (Exemple : le joueur 1 joue « Le Casier de Davy Jones », le joueur 2 joue « la Raie tachetée » et le joueur 3 joue « le supplice de la planche ». Le pli est défaussé et le joueur 1 mène le pli suivant.)
+- À 2 joueurs, les cartes 15 joker, « le supplice de la planche » et 0/14 ne sont pas utilisées.

@@ -86,7 +86,7 @@ class SkullKingPlayerTile extends StatelessWidget {
       _fields[SkullKingRoundField.standard14] = _FieldDefinition(
         standardText: tr.skStandard14s,
         emojiText: tr.skStandard14sEmoji,
-        maxValue: SkullKingGame.nbStandard14s,
+        maxValue: SkullKingGame.nbColors,
       );
       _fields[SkullKingRoundField.black14] = _FieldDefinition(
         standardText: tr.skBlack14,
@@ -110,6 +110,26 @@ class SkullKingPlayerTile extends StatelessWidget {
         maxValue: 90,
         step: 5,
       );
+      _fields[SkullKingRoundField.firstMate] = _FieldDefinition(
+        standardText: tr.skFirstMateCaptured,
+        emojiText: tr.skFirstMateCapturedEmoji,
+        maxValue: 1,
+      );
+      _fields[SkullKingRoundField.expansion7] = _FieldDefinition(
+        standardText: tr.skExpansion7sCaptured,
+        emojiText: tr.skExpansion7sCapturedEmoji,
+        maxValue: SkullKingGame.nbColors,
+      );
+      _fields[SkullKingRoundField.expansion8] = _FieldDefinition(
+        standardText: tr.skExpansion8sCaptured,
+        emojiText: tr.skExpansion8sCapturedEmoji,
+        maxValue: SkullKingGame.nbColors,
+      );
+      _fields[SkullKingRoundField.seaMonsters] = _FieldDefinition(
+        standardText: tr.skSeaMonstersCaptured,
+        emojiText: tr.skSeaMonstersCapturedEmoji,
+        maxValue: SkullKingGame.nbSeaMonsters,
+      );
     }
   }
 
@@ -120,7 +140,7 @@ class SkullKingPlayerTile extends StatelessWidget {
     final initialRound = state.initialRound;
     final oldTextStyle = TextStyle(color: computeDimmedColorForText(scheme.text), fontSize: 16);
     final bonusTextStyle = textStyle.copyWith(color: scheme.base, fontWeight: FontWeight.bold);
-    final useEmoji = PrefService.of(context).get<bool>(skEmojiForBonusTypes) ?? false;
+    final useEmoji = PrefService.of(context).get<bool>(skEmojiForBonusTypesPrefKey) ?? false;
 
     if (parameters.rascalScore && parameters.rascalCannonball) {
       result.add(
@@ -223,6 +243,20 @@ class SkullKingPlayerTile extends StatelessWidget {
       result.add(
         _buildField(SkullKingRoundField.mermaids, round, initialRound, style, oldStyle, scheme, useEmoji, null),
       );
+      if (parameters.expansionPack2025) {
+        result.add(
+          _buildField(SkullKingRoundField.expansion7, round, initialRound, style, oldStyle, scheme, useEmoji, null),
+        );
+        result.add(
+          _buildField(SkullKingRoundField.expansion8, round, initialRound, style, oldStyle, scheme, useEmoji, null),
+        );
+        result.add(
+          _buildField(SkullKingRoundField.firstMate, round, initialRound, style, oldStyle, scheme, useEmoji, null),
+        );
+        result.add(
+          _buildField(SkullKingRoundField.seaMonsters, round, initialRound, style, oldStyle, scheme, useEmoji, null),
+        );
+      }
       if (parameters.lootCardsPresent) {
         result.add(
           _buildField(SkullKingRoundField.loots, round, initialRound, style, oldStyle, scheme, useEmoji, null),

@@ -21,10 +21,11 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
   static const nbMaxPlayersOldRules = 6;
   static const nbMaxCardsFor8Players = 9;
 
-  static const nbPirates = 6;
+  static const nbPirates = 7;
   static const nbMermaids = 2;
   static const nbLoots = 2;
-  static const nbStandard14s = 3;
+  static const nbColors = 3;
+  static const nbSeaMonsters = 3;
 
   const SkullKingGame._();
 

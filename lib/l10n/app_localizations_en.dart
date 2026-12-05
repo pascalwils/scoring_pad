@@ -391,6 +391,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freeGame => 'User-defined Game';
 
   @override
+  String get sk2025ExpansionPack => '2025 Expansion Pack';
+
+  @override
+  String get skFirstMateCaptured => 'First Mate Captured';
+
+  @override
+  String get skExpansion7sCaptured => '7s Captured';
+
+  @override
+  String get skFirstMateCapturedEmoji => 'First Mate Captured';
+
+  @override
+  String get skExpansion7sCapturedEmoji => '7️⃣ Captured';
+
+  @override
+  String get skExpansion8sCaptured => '8s Captured';
+
+  @override
+  String get skExpansion8sCapturedEmoji => '8️⃣ Captured';
+
+  @override
+  String get skSeaMonstersCaptured => 'Sea Monsters Captured';
+
+  @override
+  String get skSeaMonstersCapturedEmoji => '🦑🐋🪼 Captured';
+
+  @override
   String get fgMaxScore => 'Score';
 
   @override

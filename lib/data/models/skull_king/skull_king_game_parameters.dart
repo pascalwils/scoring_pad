@@ -15,5 +15,6 @@ abstract class SkullKingGameParameters with _$SkullKingGameParameters {
     @Default(false) bool freeAdjustmentEnabled,
     @Default(false) bool rascalScore,
     @Default(false) bool rascalCannonball,
+    @Default(false) bool expansionPack2025,
   }) = _SkullKingGameParameters;
 }

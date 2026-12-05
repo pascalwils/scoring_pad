@@ -75,6 +75,42 @@ void main() {
     });
   });
 
+  group('2025 expansion pack', () {
+    final calculator = Since2021SkullKingScoreCalculator();
+
+    test('each card is worth its points with a correct bid', () {
+      int score(F field, int count) =>
+          calculator.getScoreForRound(skullKingRound(bids: 1, won: 1, others: {field: count}), 5) - 20;
+
+      expect(score(F.expansion8, 2), 2 * Since2021SkullKingScoreCalculator.pointsFor8s);
+      expect(score(F.firstMate, 1), Since2021SkullKingScoreCalculator.pointsForFirstMate);
+      expect(score(F.seaMonsters, 2), 2 * Since2021SkullKingScoreCalculator.pointsForSeaMonsters);
+    });
+
+    test('the 7s remove points', () {
+      final round = skullKingRound(bids: 1, won: 1, others: {F.expansion7: 2});
+      expect(calculator.getScoreForRound(round, 5), 20 - 2 * Since2021SkullKingScoreCalculator.pointsFor7s);
+    });
+
+    test('they are only counted with a correct bid', () {
+      final others = {F.expansion7: 1, F.expansion8: 1, F.firstMate: 1, F.seaMonsters: 1};
+      expect(calculator.getScoreForRound(skullKingRound(bids: 1, won: 2, others: others), 5), -10);
+    });
+
+    test('they are added to the other bonus points', () {
+      final round = skullKingRound(bids: 2, won: 2, others: {F.pirates: 1, F.mermaids: 1, F.firstMate: 1});
+      expect(calculator.getScoreForRound(round, 5), 40 + 30 + 20 + 30);
+    });
+
+    test("with the Rascal's scoring they follow the other bonus points: all, half, none", () {
+      final rascal = Since2021RascalSkullKingScoreCalculator(cannonballEnabled: false);
+      final bonuses = {F.firstMate: 1, F.seaMonsters: 1}; // 50 points
+      expect(rascal.getScoreForRound(skullKingRound(bids: 2, won: 2, others: bonuses), 4), 40 + 50);
+      expect(rascal.getScoreForRound(skullKingRound(bids: 2, won: 3, others: bonuses), 4), (40 + 50) ~/ 2);
+      expect(rascal.getScoreForRound(skullKingRound(bids: 2, won: 4, others: bonuses), 4), 0);
+    });
+  });
+
   group('free adjustment of the points ("adjustment" field)', () {
     test('it applies whether the bid is correct or not', () {
       final calculator = Since2021SkullKingScoreCalculator();

@@ -74,6 +74,10 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
   static const pointsForStandard14 = 10;
   static const pointsForBlack14 = 20;
   static const pointsForSkullKing = 40;
+  static const pointsFor7s = 5;
+  static const pointsFor8s = 5;
+  static const pointsForFirstMate = 30;
+  static const pointsForSeaMonsters = 20;
 
   /// Bonus points of the rules, earned with a correct bid (all of them for a direct hit with the Rascal's scoring).
   /// It is neither the wager of the Rascal of Roatan, nor the free adjustment of the points, see below.
@@ -85,6 +89,10 @@ class Since2021SkullKingScoreCalculator extends SkullKingScoreCalculator {
     result += round.getValue(SkullKingRoundField.loots) * pointsForLoot;
     result += round.getValue(SkullKingRoundField.standard14) * pointsForStandard14;
     result += round.getValue(SkullKingRoundField.black14) * pointsForBlack14;
+    result -= round.getValue(SkullKingRoundField.expansion7) * pointsFor7s;
+    result += round.getValue(SkullKingRoundField.expansion8) * pointsFor8s;
+    result += round.getValue(SkullKingRoundField.firstMate) * pointsForFirstMate;
+    result += round.getValue(SkullKingRoundField.seaMonsters) * pointsForSeaMonsters;
     return result;
   }
 

@@ -69,7 +69,7 @@ void main() {
     );
     await tester.pumpWidget(
       PrefService(
-        service: PrefServiceCache(defaults: {skEmojiForBonusTypes: false, graphCurveShapePrefKey: 'curved'}),
+        service: PrefServiceCache(defaults: {skEmojiForBonusTypesPrefKey: false, graphCurveShapePrefKey: 'curved'}),
         child: MaterialApp.router(
           routerConfig: router,
           locale: const Locale('en'),
@@ -206,6 +206,48 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.textContaining('Skull King Rules since 2021'), findsOneWidget);
+    });
+
+    screenTest('the cards of the 2025 expansion pack are only offered with the expansion pack', (tester) async {
+      final expansionTexts = [
+        tr.skExpansion7sCaptured,
+        tr.skExpansion8sCaptured,
+        tr.skFirstMateCaptured,
+        tr.skSeaMonstersCaptured,
+      ];
+
+      await startGame(tester, newSkullKingGame(parameters: _rules2021));
+      await tester.tap(find.text(tr.skBonusPoints).first);
+      await tester.pumpAndSettle();
+      expect(find.text(tr.skMermaidsCaptured), findsWidgets);
+      for (final text in expansionTexts) {
+        expect(find.text(text), findsNothing, reason: text);
+      }
+
+      await startGame(
+        tester,
+        newSkullKingGame(parameters: _rules2021.copyWith(expansionPack2025: true)),
+      );
+      await tester.tap(find.text(tr.skBonusPoints).first);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      for (final text in expansionTexts) {
+        expect(find.text(text), findsWidgets, reason: text);
+      }
+    });
+
+    screenTest('the score includes the cards of the 2025 expansion pack', (tester) async {
+      final game = withRound(
+        newSkullKingGame(parameters: _rules2021.copyWith(expansionPack2025: true)),
+        0,
+        0,
+        skullKingRound(bids: 1, won: 1, others: {F.firstMate: 1, F.expansion8: 1}),
+      );
+      await startGame(tester, game);
+
+      expect(tester.takeException(), isNull);
+      // 20 for the bid, 30 for the first mate and 5 for the 8
+      expect(find.text('55'), findsOneWidget);
     });
 
     screenTest('the rascal options are only offered when they apply', (tester) async {

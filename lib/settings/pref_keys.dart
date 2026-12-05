@@ -12,9 +12,10 @@ const String skRulesPrefKey = "sk_rules";
 const String skLootCardsPrefKey = "sk_loot_cards";
 const String skAdvancedPiratesPrefKey = "sk_advanced_pirates";
 const String skFreeAdjustmentPrefKey = "sk_additional_bonuses";
-const String skEmojiForBonusTypes = "sk_emoji";
-const String skRascalScoreMode = "sk_rascal_score_mode";
-const String skRascalCannonball = "sk_rascal_cannonball";
+const String skEmojiForBonusTypesPrefKey = "sk_emoji";
+const String skRascalScoreModePrefKey = "sk_rascal_score_mode";
+const String skRascalCannonballPrefKey = "sk_rascal_cannonball";
+const String sk2025ExpansionPackPrefKey = "sk_2025_expansion_pack";
 
 // Free Game
 

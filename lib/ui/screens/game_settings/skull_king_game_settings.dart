@@ -61,6 +61,11 @@ class SkullkingGameSettings extends StatelessWidget {
               switchActiveColor: Theme.of(context).colorScheme.primary,
               pref: skAdvancedPiratesPrefKey,
             ),
+            PrefSwitch(
+              title: Text(tr.sk2025ExpansionPack),
+              switchActiveColor: Theme.of(context).colorScheme.primary,
+              pref: sk2025ExpansionPackPrefKey,
+            ),
             PrefTitle(title: Text(tr.scoreSettings)),
             PrefSwitch(
               title: Text(tr.skFreeAdjustment),
@@ -70,16 +75,16 @@ class SkullkingGameSettings extends StatelessWidget {
             PrefSwitch(
               title: Text(tr.skRascalScoreMode),
               switchActiveColor: Theme.of(context).colorScheme.primary,
-              pref: skRascalScoreMode,
+              pref: skRascalScoreModePrefKey,
             ),
             PrefHiderGeneric<bool>(
               nullValue: false,
-              pref: skRascalScoreMode,
+              pref: skRascalScoreModePrefKey,
               children: [
                 PrefSwitch(
                   title: Text(tr.skRascalCannonball),
                   switchActiveColor: Theme.of(context).colorScheme.primary,
-                  pref: skRascalCannonball,
+                  pref: skRascalCannonballPrefKey,
                 ),
               ],
             ),
@@ -89,7 +94,7 @@ class SkullkingGameSettings extends StatelessWidget {
         PrefSwitch(
           title: Text(tr.skEmojiBonusTypes),
           switchActiveColor: Theme.of(context).colorScheme.primary,
-          pref: skEmojiForBonusTypes,
+          pref: skEmojiForBonusTypesPrefKey,
         ),
       ],
     );

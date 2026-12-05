@@ -61,7 +61,7 @@ class SkullKingGameEngine extends GameEngine<SkullKingGame> {
     // The options of the settings are hidden with the initial rules, but their values are still stored:
     // they must not apply to a game with the initial rules.
     final since2021 = rules == SkullKingRules.since2021;
-    final rascalScore = since2021 && pref.get(skRascalScoreMode);
+    final rascalScore = since2021 && pref.get(skRascalScoreModePrefKey);
     final parameters = SkullKingGameParameters(
       mode: SkullKingGameMode.fromPreferences(),
       rules: rules,
@@ -69,7 +69,8 @@ class SkullKingGameEngine extends GameEngine<SkullKingGame> {
       advancedPirateAbilitiesEnabled: since2021 && pref.get(skAdvancedPiratesPrefKey),
       freeAdjustmentEnabled: since2021 && pref.get(skFreeAdjustmentPrefKey),
       rascalScore: rascalScore,
-      rascalCannonball: rascalScore && pref.get(skRascalCannonball),
+      rascalCannonball: rascalScore && pref.get(skRascalCannonballPrefKey),
+      expansionPack2025: since2021 && pref.get(sk2025ExpansionPackPrefKey),
     );
     int nbRounds = parameters.mode.nbCards.length;
     final rounds = List<SkullKingPlayerGame>.generate(

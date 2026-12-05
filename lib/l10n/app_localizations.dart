@@ -782,6 +782,60 @@ abstract class AppLocalizations {
   /// **'User-defined Game'**
   String get freeGame;
 
+  /// No description provided for @sk2025ExpansionPack.
+  ///
+  /// In en, this message translates to:
+  /// **'2025 Expansion Pack'**
+  String get sk2025ExpansionPack;
+
+  /// No description provided for @skFirstMateCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'First Mate Captured'**
+  String get skFirstMateCaptured;
+
+  /// No description provided for @skExpansion7sCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'7s Captured'**
+  String get skExpansion7sCaptured;
+
+  /// No description provided for @skFirstMateCapturedEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'First Mate Captured'**
+  String get skFirstMateCapturedEmoji;
+
+  /// No description provided for @skExpansion7sCapturedEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'7️⃣ Captured'**
+  String get skExpansion7sCapturedEmoji;
+
+  /// No description provided for @skExpansion8sCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'8s Captured'**
+  String get skExpansion8sCaptured;
+
+  /// No description provided for @skExpansion8sCapturedEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'8️⃣ Captured'**
+  String get skExpansion8sCapturedEmoji;
+
+  /// No description provided for @skSeaMonstersCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea Monsters Captured'**
+  String get skSeaMonstersCaptured;
+
+  /// No description provided for @skSeaMonstersCapturedEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'🦑🐋🪼 Captured'**
+  String get skSeaMonstersCapturedEmoji;
+
   /// No description provided for @fgMaxScore.
   ///
   /// In en, this message translates to:

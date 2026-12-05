@@ -109,7 +109,7 @@ types:
         index: 1
   SkullKingRoundField:
     typeId: 9
-    nextIndex: 10
+    nextIndex: 14
     fields:
       bids:
         index: 0
@@ -131,6 +131,14 @@ types:
         index: 8
       adjustment:
         index: 9
+      expansion7:
+        index: 10
+      expansion8:
+        index: 11
+      firstMate:
+        index: 12
+      seaMonsters:
+        index: 13
   SkullKingGameMode:
     typeId: 10
     nextIndex: 6
@@ -149,7 +157,7 @@ types:
         index: 5
   SkullKingGameParameters:
     typeId: 11
-    nextIndex: 7
+    nextIndex: 8
     fields:
       mode:
         index: 0
@@ -165,6 +173,8 @@ types:
         index: 5
       rascalCannonball:
         index: 6
+      expansionPack2025:
+        index: 7
   SkullKingRules:
     typeId: 12
     nextIndex: 2

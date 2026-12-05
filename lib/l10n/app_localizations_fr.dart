@@ -214,7 +214,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get skPiratesCapturedEmoji => '⚔️ capturés';
 
   @override
-  String get skStandard14sEmoji => '🟢🟡🟣 14s';
+  String get skStandard14sEmoji => '🟢🟡🟣 14';
 
   @override
   String get skBlack14Emoji => '⚫ 14';
@@ -390,6 +390,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get freeGame => 'Jeu personnalisé';
+
+  @override
+  String get sk2025ExpansionPack => 'Extension 2025';
+
+  @override
+  String get skFirstMateCaptured => 'Second capturé';
+
+  @override
+  String get skExpansion7sCaptured => '7 capturés';
+
+  @override
+  String get skFirstMateCapturedEmoji => 'Second capturé';
+
+  @override
+  String get skExpansion7sCapturedEmoji => '7️⃣ capturés';
+
+  @override
+  String get skExpansion8sCaptured => '8 capturés';
+
+  @override
+  String get skExpansion8sCapturedEmoji => '8️⃣ capturés';
+
+  @override
+  String get skSeaMonstersCaptured => 'Léviathans capturés';
+
+  @override
+  String get skSeaMonstersCapturedEmoji => '🦑🐋🪼 capturés';
 
   @override
   String get fgMaxScore => 'Score';
