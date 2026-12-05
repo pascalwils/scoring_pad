@@ -39,7 +39,7 @@ void main() {
 
   tearDown(() => di.reset());
 
-  Future<void> pumpScreen(WidgetTester tester) async {
+  Future<void> pumpScreen(WidgetTester tester, {String language = 'en', bool? use24Hour}) async {
     final router = GoRouter(
       routes: [
         GoRoute(path: '/', builder: (_, _) => const GamesListScreen()),
@@ -49,13 +49,49 @@ void main() {
     await tester.pumpWidget(
       MaterialApp.router(
         routerConfig: router,
-        locale: const Locale('en'),
+        locale: Locale(language),
+        // What the system gives through MediaQuery: the 12 or 24 hour clock chosen in its settings
+        builder: use24Hour == null
+            ? null
+            : (context, child) =>
+                  MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: use24Hour), child: child!),
         localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
         supportedLocales: AppLocalizations.supportedLocales,
       ),
     );
     await tester.pumpAndSettle();
   }
+
+  group('date and time', () {
+    // 2026-03-04 14:05:09 in the time zone of the device
+    final start = DateTime(2026, 3, 4, 14, 5, 9);
+
+    Future<void> pumpWithGame(WidgetTester tester, {required bool use24Hour, String language = 'en'}) async {
+      await gamesRepository.saveGame(_game(1).copyWith(startTime: start));
+      await pumpScreen(tester, language: language, use24Hour: use24Hour);
+    }
+
+    testWidgets('the time follows the 24 hour clock of the system', (tester) async {
+      await pumpWithGame(tester, use24Hour: true);
+
+      expect(find.text('14:05:09'), findsOneWidget);
+      expect(find.text('Mar 4, 2026'), findsOneWidget);
+    });
+
+    testWidgets('the time follows the 12 hour clock of the system', (tester) async {
+      await pumpWithGame(tester, use24Hour: false);
+
+      expect(find.textContaining('2:05:09'), findsOneWidget);
+      expect(find.textContaining('PM'), findsOneWidget);
+    });
+
+    testWidgets('the date follows the language of the application', (tester) async {
+      await pumpWithGame(tester, use24Hour: true, language: 'fr');
+
+      expect(find.text('4 mars 2026'), findsOneWidget);
+      expect(find.text('14:05:09'), findsOneWidget);
+    });
+  });
 
   testWidgets('displays the games without error', (tester) async {
     await pumpScreen(tester);

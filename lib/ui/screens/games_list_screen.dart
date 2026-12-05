@@ -103,6 +103,9 @@ class GamesListScreen extends WatchingWidget {
     required VoidCallback onTap,
     required VoidCallback onLongPress,
   }) {
+    final locale = Localizations.localeOf(context).toString();
+    // The time follows the 12 or 24 hour clock chosen in the settings of the system
+    final timeFormat = MediaQuery.alwaysUse24HourFormatOf(context) ? DateFormat.Hms(locale) : DateFormat.jms(locale);
     return ListTile(
       selected: selected,
       selectedTileColor: Theme.of(context).colorScheme.secondaryContainer,
@@ -110,9 +113,9 @@ class GamesListScreen extends WatchingWidget {
       onLongPress: onLongPress,
       title: Row(
         children: [
-          Text(DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(game.getStartTime())),
+          Text(DateFormat.yMMMd(locale).format(game.getStartTime())),
           const SizedBox(width: 8),
-          Text(DateFormat.Hms().format(game.getStartTime())),
+          Text(timeFormat.format(game.getStartTime())),
         ],
       ),
       leading: game.getGameType().getIcon(),
