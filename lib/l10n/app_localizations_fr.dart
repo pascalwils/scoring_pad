@@ -156,15 +156,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get skModeEvenKeeled => 'Pas d\'impair';
 
   @override
-  String get skModeEvenKeeledSubTitle =>
-      'Deux tours de 2, 4, 6, 8 et 10 cartes par main';
+  String get skModeEvenKeeledSubTitle => 'Deux tours de 2, 4, 6, 8 et 10 cartes par main';
 
   @override
   String get skModeSkipBrawl => 'Prêt au combat';
 
   @override
-  String get skModeSkipBrawlSubTitle =>
-      'Un tour de 6, 7, 8, 9 et 10 cartes par main';
+  String get skModeSkipBrawlSubTitle => 'Un tour de 6, 7, 8, 9 et 10 cartes par main';
 
   @override
   String get skModeSwiftNSalty => 'Attaque éclair';
@@ -182,8 +180,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get skModeWhirpool => 'Tourbillon';
 
   @override
-  String get skModeWhirpoolSubTitle =>
-      'Deux tours de 9, 7, 5, 3, 1 cartes par main';
+  String get skModeWhirpoolSubTitle => 'Deux tours de 9, 7, 5, 3, 1 cartes par main';
 
   @override
   String get skLootCards => 'Cartes de butin';
@@ -288,8 +285,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous pouvez modifier les tours précédents en appuyant sur l\'icône de flèche arrière.';
 
   @override
-  String get disableNextRoundAlert =>
-      'Désactiver l\'alerte \"Passer au prochain tour\"';
+  String get disableNextRoundAlert => 'Désactiver l\'alerte \"Passer au prochain tour\"';
 
   @override
   String skEndMessage(String playerName) {
@@ -349,19 +345,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get playerDeleteDialogTitle => 'Suppression  impossible';
 
   @override
-  String get playerRenameContent =>
-      'Vous ne pouvez pas renommer un joueur pendant une partie.';
+  String get playerRenameContent => 'Vous ne pouvez pas renommer un joueur pendant une partie.';
 
   @override
-  String get playerDeleteContent =>
-      'Vous ne pouvez pas supprimer un joueur pendant une partie.';
+  String get playerDeleteContent => 'Vous ne pouvez pas supprimer un joueur pendant une partie.';
 
   @override
   String get about => 'A propos';
 
   @override
-  String get appDescriptionLine1 =>
-      'Cette application permet de comptabiliser les points de divers jeux.';
+  String get appDescriptionLine1 => 'Cette application permet de comptabiliser les points de divers jeux.';
 
   @override
   String get appDescriptionLine2 =>

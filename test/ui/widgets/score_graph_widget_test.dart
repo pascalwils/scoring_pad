@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
 import 'package:scoring_pad/l10n/app_localizations_en.dart';
+import 'package:scoring_pad/settings/graph_curve_shape.dart';
 import 'package:scoring_pad/settings/pref_keys.dart';
 import 'package:scoring_pad/ui/app_color_schemes.dart';
 import 'package:scoring_pad/ui/widgets/score_graph_widget.dart';

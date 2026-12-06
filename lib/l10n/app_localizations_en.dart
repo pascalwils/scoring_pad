@@ -156,15 +156,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skModeEvenKeeled => 'Even Keeled';
 
   @override
-  String get skModeEvenKeeledSubTitle =>
-      'Two rounds each of 2, 4, 6, 8 and 10 cards per hand';
+  String get skModeEvenKeeledSubTitle => 'Two rounds each of 2, 4, 6, 8 and 10 cards per hand';
 
   @override
   String get skModeSkipBrawl => 'Skip to the Brawl';
 
   @override
-  String get skModeSkipBrawlSubTitle =>
-      'One round each of 6, 7, 8, 9 and 10 cards per hand';
+  String get skModeSkipBrawlSubTitle => 'One round each of 6, 7, 8, 9 and 10 cards per hand';
 
   @override
   String get skModeSwiftNSalty => 'Swift-N-Salty Skirmish';
@@ -182,8 +180,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skModeWhirpool => 'Whirlpool';
 
   @override
-  String get skModeWhirpoolSubTitle =>
-      'Two rounds each of 9, 7, 5, 3, 1 cards per hand';
+  String get skModeWhirpoolSubTitle => 'Two rounds each of 9, 7, 5, 3, 1 cards per hand';
 
   @override
   String get skLootCards => 'Loot Cards';
@@ -284,8 +281,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startNextRoundTitle => 'Start Next Round';
 
   @override
-  String get startNextRoundText =>
-      'You can edit previous rounds by taping the backward arrow icon.';
+  String get startNextRoundText => 'You can edit previous rounds by taping the backward arrow icon.';
 
   @override
   String get disableNextRoundAlert => 'Disable \"Start Next Round\" alert';
@@ -348,19 +344,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playerDeleteDialogTitle => 'Can\'t delete player';
 
   @override
-  String get playerRenameContent =>
-      'You can not rename a player while a game is in progress.';
+  String get playerRenameContent => 'You can not rename a player while a game is in progress.';
 
   @override
-  String get playerDeleteContent =>
-      'You can not delete a player while a game is in progress.';
+  String get playerDeleteContent => 'You can not delete a player while a game is in progress.';
 
   @override
   String get about => 'About';
 
   @override
-  String get appDescriptionLine1 =>
-      'This application allows you to keep score of various games.';
+  String get appDescriptionLine1 => 'This application allows you to keep score of various games.';
 
   @override
   String get appDescriptionLine2 =>

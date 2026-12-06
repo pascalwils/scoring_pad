@@ -42,7 +42,7 @@ extension HexColor on Color {
   }
 }
 
-extension GameTypeTranslation on GameType {
+extension GameTypeIcon on GameType {
   Image getIcon() {
     String iconName = switch (this) {
       GameType.papayoo => "papayoo",

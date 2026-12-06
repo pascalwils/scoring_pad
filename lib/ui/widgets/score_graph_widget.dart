@@ -2,23 +2,11 @@ import 'dart:math';
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pref/pref.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../settings/pref_keys.dart';
+import '../../settings/graph_curve_shape.dart';
 import '../app_color_schemes.dart';
 import 'score_widget_state.dart';
-
-enum GraphCurveShape {
-  curved,
-  step,
-  straight;
-
-  static GraphCurveShape fromPreferences(BuildContext context) {
-    final name = PrefService.of(context).get(graphCurveShapePrefKey);
-    return GraphCurveShape.values.firstWhere((e) => e.name == name, orElse: () => GraphCurveShape.curved);
-  }
-}
 
 class ScoreGraphWidget extends StatelessWidget {
   static const gridDashes = [8, 4];
