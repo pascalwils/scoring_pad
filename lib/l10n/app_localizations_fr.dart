@@ -368,7 +368,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String aboutVersion(String version, String build) {
-    return 'Version $version, build n° $build';
+    return 'Version $version, build n°$build';
   }
 
   @override
