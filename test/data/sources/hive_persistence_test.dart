@@ -133,6 +133,14 @@ void main() {
     expect(read.parameters, game.parameters);
   });
 
+  test('a value that is not a game does not prevent from reading the games', () async {
+    final repository = GamesRepositoryImpl();
+    await repository.saveGame(newSkullKingGame(startTimeMillis: 1000));
+    await Hive.box(gamesBoxName).put('corrupted', 'not a game');
+
+    expect((await repository.getAll()).map((g) => g.getKey()), ['1000']);
+  });
+
   test('games are listed from the most recent, removed and restored', () async {
     final repository = GamesRepositoryImpl();
     for (final id in [3000, 1000, 2000]) {

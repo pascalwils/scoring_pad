@@ -31,6 +31,11 @@ class AppRouter {
 
   static final GoRouter _router = GoRouter(
     initialLocation: root,
+    // An unknown address (a malformed deep link, for instance) leads to the main screen
+    onException: (context, state, router) {
+      talker.warning("Unknown location ${state.uri}, going back to the main screen.");
+      router.go(root);
+    },
     routes: [
       GoRoute(
         path: root,
@@ -105,6 +110,7 @@ class AppRouter {
         GoRoute(path: FavoriteGamesScreen.path, pageBuilder: _createBuilder(const FavoriteGamesScreen())),
         GoRoute(
           path: '${GamesByCategoryScreen.path}/:category',
+          redirect: redirectIfInvalid,
           pageBuilder: (context, state) => NoTransitionPage<void>(
             key: state.pageKey,
             child: GamesByCategoryScreen(category: GameCategory.getFromString(state.pathParameters["category"])),
@@ -117,6 +123,7 @@ class AppRouter {
   static GoRoute createGameStartScreenRoute() {
     return GoRoute(
       path: '${GameStartScreen.path}/:gameType',
+      redirect: redirectIfInvalid,
       pageBuilder: (context, state) {
         final gameType = GameType.fromId(int.parse(state.pathParameters["gameType"]!));
         talker.debug("Going to start screen for $gameType");
@@ -128,6 +135,7 @@ class AppRouter {
       routes: [
         GoRoute(
           path: '${PlayersSelectionScreen.path}/:nbMin/:nbMax',
+          redirect: redirectIfInvalid,
           pageBuilder: (context, state) {
             final gameType = GameType.fromId(int.parse(state.pathParameters["gameType"]!));
             final nbMin = int.parse(state.pathParameters["nbMin"]!);
@@ -170,6 +178,7 @@ class AppRouter {
       routes: [
         GoRoute(
           path: '${SkullKingRoundEditScreen.path}/:roundIndex',
+          redirect: redirectIfInvalid,
           pageBuilder: (context, state) {
             final index = int.parse(state.pathParameters["roundIndex"]!);
             talker.debug("Going to skull king round #$index edit screen");
@@ -199,6 +208,7 @@ class AppRouter {
       routes: [
         GoRoute(
           path: '${StandardGameRoundEditScreen.path}/:roundIndex',
+          redirect: redirectIfInvalid,
           pageBuilder: (context, state) {
             final index = int.parse(state.pathParameters["roundIndex"]!);
             talker.debug("Going to standard game round #$index edit screen");
@@ -222,6 +232,24 @@ class AppRouter {
   }
 
   static GoRouter get router => _router;
+
+  /// Leads to the main screen when a parameter of the address is not valid: the pages read them without checking.
+  @visibleForTesting
+  static String? redirectIfInvalid(BuildContext context, GoRouterState state) {
+    final params = state.pathParameters;
+    final valid =
+        (!params.containsKey("gameType") || GameType.tryFromId(int.tryParse(params["gameType"]!)) != null) &&
+        (!params.containsKey("category") || GameCategory.tryFromString(params["category"]) != null) &&
+        ["nbMin", "nbMax", "roundIndex"].every((it) {
+          final value = params.containsKey(it) ? int.tryParse(params[it]!) : 0;
+          return value != null && value >= 0;
+        });
+    if (valid) {
+      return null;
+    }
+    talker.warning("Invalid parameters ${state.uri}, going back to the main screen.");
+    return root;
+  }
 
   static GoRouterPageBuilder _createBuilder(Widget widget) {
     return (context, state) => NoTransitionPage<void>(key: state.pageKey, child: widget);

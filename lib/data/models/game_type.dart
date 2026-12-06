@@ -8,9 +8,12 @@ enum GameType {
 
   const GameType(this.id);
 
-  final num id;
+  final int id;
 
   static GameType fromId(int id) {
     return GameType.values.firstWhere((e) => e.id == id);
   }
+
+  /// The game of this identifier, or null when there is none
+  static GameType? tryFromId(int? id) => GameType.values.where((e) => e.id == id).firstOrNull;
 }

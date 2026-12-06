@@ -32,7 +32,7 @@ class GameCatalog {
     _engines.putIfAbsent(GameType.free, () => FreeGameEngine());
   }
 
-  List<GameType> getGamesWithCategory(GameCategory category) => _entries[category]!;
+  List<GameType> getGamesWithCategory(GameCategory category) => _entries[category] ?? const [];
 
   GameEngine<Game>? getGameEngine(GameType type) => _engines[type];
 

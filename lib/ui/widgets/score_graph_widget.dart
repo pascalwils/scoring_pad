@@ -41,6 +41,11 @@ class ScoreGraphWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Nothing to draw without a score: the bounds of the chart would be undefined
+    if (!_hasPoints) {
+      return const SizedBox.shrink();
+    }
+    final (minY, maxY) = _getYBounds();
     return Padding(
       padding: const EdgeInsets.only(
         left: 8.0,
@@ -62,9 +67,9 @@ class ScoreGraphWidget extends StatelessWidget {
           ),
           lineTouchData: lineTouchData,
           minX: 0,
-          maxX: scores[0].scores.length.toDouble() - 1.0,
-          maxY: _getMaxScore().toDouble(),
-          minY: _getMinScore().toDouble(),
+          maxX: _getMaxX(),
+          maxY: maxY,
+          minY: minY,
         ),
       ),
     );
@@ -190,11 +195,22 @@ class ScoreGraphWidget extends StatelessWidget {
         .toList();
   }
 
-  int _getMaxScore() {
-    return scores.map((it) => it.scores.reduce(max)).reduce(max);
+  bool get _hasPoints => scores.any((it) => it.scores.isNotEmpty);
+
+  /// Last round of the longest curve. A single point still gets a width, so that the axis is not degenerate.
+  double _getMaxX() {
+    final nbPoints = scores.map((it) => it.scores.length).reduce(max);
+    return max(nbPoints - 1, 1).toDouble();
   }
 
-  int _getMinScore() {
-    return scores.map((it) => it.scores.reduce(min)).reduce(min);
+  /// Bounds of the vertical axis. When all the scores are equal, the axis gets a height, so it is not degenerate.
+  (double, double) _getYBounds() {
+    final all = scores.expand((it) => it.scores);
+    final lowest = all.reduce(min);
+    final highest = all.reduce(max);
+    if (lowest == highest) {
+      return (lowest - 1.0, highest + 1.0);
+    }
+    return (lowest.toDouble(), highest.toDouble());
   }
 }

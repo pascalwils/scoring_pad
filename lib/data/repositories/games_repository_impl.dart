@@ -18,9 +18,22 @@ class GamesRepositoryImpl extends GamesRepository {
     final box = Hive.box(gamesBoxName);
     final keys = box.keys.toList();
     talker.debug("Games keys : $keys");
-    final games = box.values.map((it) => it as Game).toList();
+    final games = _readGames(box);
     // Most recent games first
     games.sort((a, b) => b.compareTo(a));
+    return games;
+  }
+
+  /// The games of the box. A value that is not a game must not prevent from reading the others.
+  List<Game> _readGames(Box box) {
+    final games = <Game>[];
+    for (final value in box.values) {
+      if (value is Game) {
+        games.add(value);
+      } else {
+        talker.warning("Unexpected value of type ${value.runtimeType} ignored in the games.");
+      }
+    }
     return games;
   }
 
@@ -37,7 +50,7 @@ class GamesRepositoryImpl extends GamesRepository {
   Future<void> renamePlayer(Pair<Player> pairOfPlayers) async {
     List<Game> renamedGames = List.empty(growable: true);
     final box = Hive.box(gamesBoxName);
-    for (final Game game in box.values) {
+    for (final game in _readGames(box)) {
       if (game.getPlayers().contains(pairOfPlayers.first)) {
         Game newGame = game.renamePlayers(
           game
