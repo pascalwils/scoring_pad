@@ -142,5 +142,5 @@ extension ColorSchemeExtension on ColorScheme {
   GraphColorScheme get graphScheme => brightness == Brightness.light ? _lightGraphColorScheme : _darkGraphColorScheme;
 
   DismissibleColorScheme get dismissibleScheme =>
-      brightness == Brightness.light ? _darkDismissibleColorScheme : _lightDismissibleColorScheme;
+      brightness == Brightness.light ? _lightDismissibleColorScheme : _darkDismissibleColorScheme;
 }

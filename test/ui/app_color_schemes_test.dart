@@ -71,6 +71,14 @@ void main() {
     }
   });
 
+  test('the swipe to delete has the colors of the theme', () {
+    final light = ColorScheme.fromSeed(seedColor: Colors.blue);
+    final dark = ColorScheme.fromSeed(seedColor: Colors.blue, brightness: Brightness.dark);
+
+    expect(light.dismissibleScheme.enabledBackground, DismissibleColorScheme.light().enabledBackground);
+    expect(dark.dismissibleScheme.enabledBackground, DismissibleColorScheme.dark().enabledBackground);
+  });
+
   group('the colors are readable', () {
     for (int i = 0; i < baseColors.length; i++) {
       final base = baseColors[i];

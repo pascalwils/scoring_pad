@@ -367,6 +367,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aboutViewReadme => 'Ouvrir Readme';
 
   @override
+  String aboutVersion(String version, String build) {
+    return 'Version $version, build n° $build';
+  }
+
+  @override
   String get skRascalScoreMode => 'Score selon Rascal';
 
   @override

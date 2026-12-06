@@ -16,7 +16,8 @@ class PlayersSelectionStateNotifier extends ValueNotifier<PlayersSelectionState>
   }
 
   void deletePlayer(int index) {
-    final currentlySelectedPlayers = value.selectedPlayers;
+    // The lists of the previous state are not modified: they are copied first
+    final currentlySelectedPlayers = List<GamePlayer>.from(value.selectedPlayers);
     final GamePlayer player = currentlySelectedPlayers.removeAt(index);
     value = value.copyWith(
       selectedPlayers: currentlySelectedPlayers,
@@ -29,7 +30,7 @@ class PlayersSelectionStateNotifier extends ValueNotifier<PlayersSelectionState>
       newIndex -= 1;
     }
 
-    final currentlySelectedPlayers = value.selectedPlayers;
+    final currentlySelectedPlayers = List<GamePlayer>.from(value.selectedPlayers);
     final GamePlayer item = currentlySelectedPlayers.removeAt(oldIndex);
     currentlySelectedPlayers.insert(newIndex, item);
     value = value.copyWith(selectedPlayers: currentlySelectedPlayers);

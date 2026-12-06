@@ -173,6 +173,17 @@
   "appDescriptionLine2": "No need for paper, pencil or calculator, the application lets you count everything, every time.",
   "aboutOpenSourceLicenses": "Open source Licenses",
   "aboutViewReadme": "View Readme",
+  "aboutVersion": "Version {version}, build #{build}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
   "skRascalScoreMode": "Rascal's  Scoring",
   "skRascalCannonball": "Use grapeshot + cannonball",
   "skGrapeshot": "Grapeshot",

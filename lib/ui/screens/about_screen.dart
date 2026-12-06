@@ -29,13 +29,9 @@ class AboutScreen extends StatelessWidget {
           body: child,
         );
       },
-      values: {
-        'version': Pubspec.version,
-        'buildNumber': Pubspec.versionBuild.toString(),
-        'year': DateTime.now().year.toString(),
-      },
+      values: {'year': DateTime.now().year.toString()},
       title: Text(tr.about),
-      applicationVersion: 'Version {{ version }}, build #{{ buildNumber }}',
+      applicationVersion: tr.aboutVersion(Pubspec.version, Pubspec.versionBuild.toString()),
       applicationDescription: Column(
         children: [
           Text(tr.appDescriptionLine1, textAlign: TextAlign.justify),

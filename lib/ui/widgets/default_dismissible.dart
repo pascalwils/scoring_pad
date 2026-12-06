@@ -9,9 +9,8 @@ class DefaultDismissible extends WatchingWidget {
   final Function() onDismissed;
   final ConfirmDismissCallback? confirmDismiss;
   final Widget child;
-  late final ValueNotifier<bool> statusHolder = ValueNotifier(false);
 
-  DefaultDismissible({
+  const DefaultDismissible({
     required super.key,
     required this.icon,
     required this.onDismissed,
@@ -21,6 +20,9 @@ class DefaultDismissible extends WatchingWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Whether the swipe went far enough to dismiss. Kept (and disposed) with the element, not with this widget,
+    // which is recreated each time the list is rebuilt.
+    final statusHolder = createOnce(() => ValueNotifier(false), dispose: (notifier) => notifier.dispose());
     final enabled = watch(statusHolder).value;
     final scheme = Theme.of(context).colorScheme.dismissibleScheme;
     final background = enabled ? scheme.enabledBackground : scheme.disabledBackground;

@@ -38,13 +38,15 @@ class MainScreen extends WatchingWidget {
 
   List<ButtonsMenuItem> _createEntries(AppLocalizations tr, GameState? currentGame) {
     List<ButtonsMenuItem> entries = List.empty(growable: true);
-    if (currentGame != null) {
+    // The game can be continued only when the screen of its type is known
+    final continuePath = roundScreenPathRepository[currentGame?.gameType];
+    if (continuePath != null) {
       entries.add(
         ButtonsMenuItem(
           title: tr.continueGame,
           style: StyleEnum.filled,
           callback: (context) {
-            context.go(roundScreenPathRepository[currentGame.gameType]!);
+            context.go(continuePath);
           },
         ),
       );

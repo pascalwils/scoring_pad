@@ -1,6 +1,6 @@
 {
-    "name": "scoring_pad",
-    "short_name": "scoring_pad",
+    "name": "Scoring Pad",
+    "short_name": "Scoring Pad",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -108,6 +108,7 @@
   "appDescriptionLine2": "Plus besoin de feuille, crayon, calculatrice, l'application vous permet de tout compter, à tous moments.",
   "aboutOpenSourceLicenses": "Licences Open Source",
   "aboutViewReadme": "Ouvrir Readme",
+  "aboutVersion": "Version {version}, build n°{build}",
   "skRascalScoreMode": "Score selon Rascal",
   "skRascalCannonball": "Chevrotine + boulet de canon",
   "skGrapeshot": "Chevrotine",

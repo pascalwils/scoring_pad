@@ -740,6 +740,12 @@ abstract class AppLocalizations {
   /// **'View Readme'**
   String get aboutViewReadme;
 
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}, build #{build}'**
+  String aboutVersion(String version, String build);
+
   /// No description provided for @skRascalScoreMode.
   ///
   /// In en, this message translates to:
