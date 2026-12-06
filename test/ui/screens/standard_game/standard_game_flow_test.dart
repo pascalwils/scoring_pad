@@ -10,7 +10,6 @@ import 'package:scoring_pad/domain/use_cases/start_game.dart';
 import 'package:scoring_pad/ui/managers/current_game_manager.dart';
 import 'package:scoring_pad/ui/screens/standard_game/standard_game_round_ui_mapper.dart';
 import 'package:scoring_pad/ui/screens/standard_game/standard_game_round_view_model.dart';
-import 'package:scoring_pad/ui/screens/standard_game/standard_game_ui_tools.dart';
 
 import '../../../helpers/fakes.dart';
 
@@ -45,16 +44,16 @@ void main() {
 
     test('updateGameRound writes the current round, or the given one', () {
       var game = StandardGameUiMapper.addNewRound(_newGame(GameType.take5));
-      var data = StandardGameUiTools.computeRoundData(game, 1);
-      data = StandardGameUiTools.updateScore(game.parameters, data, 0, 5);
+      var data = StandardGameUiMapper.computeRoundData(game, 1);
+      data = StandardGameUiMapper.updateScore(game.parameters, data, 0, 5);
       game = StandardGameUiMapper.updateGameRound(game, data);
       expect(game.rounds, [
         [0, 5],
         [0, 0],
       ]);
 
-      var edited = StandardGameUiTools.computeRoundData(game, 0);
-      edited = StandardGameUiTools.updateScore(game.parameters, edited, 1, 7);
+      var edited = StandardGameUiMapper.computeRoundData(game, 0);
+      edited = StandardGameUiMapper.updateScore(game.parameters, edited, 1, 7);
       game = StandardGameUiMapper.updateGameRound(game, edited, roundIndex: 0);
       expect(game.rounds, [
         [0, 5],
@@ -70,7 +69,7 @@ void main() {
           [1, 2, 0],
         ],
       );
-      final data = StandardGameUiTools.computeRoundData(game, 1);
+      final data = StandardGameUiMapper.computeRoundData(game, 1);
       expect(data.total, 6);
       expect(data.players.map((p) => p.roundScore), [4, 2]);
       expect(data.players.map((p) => p.totalScore), [3, 1]);
@@ -87,7 +86,7 @@ void main() {
       expect(finished.finished, isTrue);
       expect(finished.currentRound, 1);
       expect(finished.rounds[0], [8]);
-      final toto = StandardGameUiTools.computeScoresFromGame(finished).scores
+      final toto = StandardGameUiMapper.computeScoresFromGame(finished).scores
           .firstWhere((s) => s.player.name == "toto");
       expect(toto.scores, [0, 8]);
     });
@@ -189,8 +188,8 @@ void main() {
       await viewModel.endGame.runAsync();
 
       final game = manager.currentGame.value!.game as StandardGame;
-      var data = StandardGameUiTools.computeRoundData(game, 0);
-      data = StandardGameUiTools.updateScore(game.parameters, data, 0, 9);
+      var data = StandardGameUiMapper.computeRoundData(game, 0);
+      data = StandardGameUiMapper.updateScore(game.parameters, data, 0, 9);
       await manager.saveCurrentGame(StandardGameUiMapper.updateGameRound(game, data, roundIndex: 0));
 
       final saved = (await gamesRepository.getAll()).single as StandardGame;

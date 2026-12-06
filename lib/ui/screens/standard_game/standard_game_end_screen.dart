@@ -11,6 +11,7 @@ import '../../screenshot_sharing.dart';
 import '../../winners.dart';
 import '../../widgets/score_widget.dart';
 import '../../widgets/score_widget_state.dart';
+import 'standard_game_round_ui_mapper.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameEndScreen extends WatchingWidget {
@@ -58,7 +59,7 @@ class StandardGameEndScreen extends WatchingWidget {
     if (gameState != null) {
       final game = gameState.game;
       if (game is StandardGame) {
-        return StandardGameUiTools.computeScoresFromGame(game);
+        return StandardGameUiMapper.computeScoresFromGame(game);
       }
     }
     return ScoreWidgetState(scores: []);

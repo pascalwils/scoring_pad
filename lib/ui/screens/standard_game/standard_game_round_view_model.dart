@@ -9,7 +9,6 @@ import '../../../data/models/standard/standard_game.dart';
 import '../../managers/current_game_manager.dart';
 import 'standard_game_round_ui_state.dart';
 import 'standard_game_round_ui_mapper.dart';
-import 'standard_game_ui_tools.dart';
 
 /// The current game (held by [CurrentGameManager]) is the single source of truth:
 /// every change is written into the game and persisted, and [uiState] is derived from it.
@@ -77,7 +76,7 @@ class StandardGameRoundViewModel {
       throw NoCurrentGameException();
     }
 
-    final newRoundData = StandardGameUiTools.updateScore(game.parameters, state.roundData, playerIndex, newScore);
+    final newRoundData = StandardGameUiMapper.updateScore(game.parameters, state.roundData, playerIndex, newScore);
     final updatedGame = StandardGameUiMapper.updateGameRound(game, newRoundData);
     // The manager updates the current game synchronously, so the UI state follows immediately
     unawaited(

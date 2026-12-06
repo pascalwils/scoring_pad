@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../managers/current_game_manager.dart';
 import '../../translation_support.dart';
 import 'standard_game_round_data.dart';
+import 'standard_game_round_ui_mapper.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameRoundEditScreen extends WatchingWidget {
@@ -57,7 +58,7 @@ class StandardGameRoundEditScreen extends WatchingWidget {
     if (gameState != null) {
       final game = gameState.game;
       if (game is StandardGame) {
-        return StandardGameUiTools.computeRoundData(game, roundIndex);
+        return StandardGameUiMapper.computeRoundData(game, roundIndex);
       }
     }
     return StandardGameRoundData(players: [], total: 0);
@@ -72,7 +73,7 @@ class StandardGameRoundEditScreen extends WatchingWidget {
     if (gameState != null) {
       final game = gameState.game;
       if (game is StandardGame) {
-        notifier.value = StandardGameUiTools.updateScore(game.parameters, notifier.value, playerIndex, newScore);
+        notifier.value = StandardGameUiMapper.updateScore(game.parameters, notifier.value, playerIndex, newScore);
       }
     }
   }
