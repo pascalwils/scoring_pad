@@ -13,4 +13,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+## [2.0.0] - 2026-12-06
+
+### Added
+
+- Skull King: scoreboard, round and end screens, with the rules since 2021 and the initial rules.
+- Skull King: the 2025 expansion pack (first mate, 7s, 8s, sea monsters and the seventh pirate).
+- Skull King: choice of the maximum number of cards dealt with more than six players.
+- Skull King: free adjustment of the score of a player.
+- Twenty colors for the players, easy to tell apart in the light and in the dark themes.
+- Tied winners are all named on the end screens.
+- Games history: open, resume and delete games, with undo.
+- Hilo and Take5 games.
+- The time of the games follows the 12 or 24 hour clock of the system.
+- The name of the application is translated on Android.
+
+### Changed
+
+- The texts of the players are always readable, and their dark tiles are lighter.
+- The interface is built with `material_ui`.
+- A single logger, disabled in the release builds.
+
+### Fixed
+
+- The flow of the standard games: scores kept between the rounds, end of the game saved in the history and the statistics.
+- Renaming a player now renames it in the games history.
+- Player names are trimmed, and `__` is reserved.
+- Confirmation dialog of a new game, with its message.
+- No more crash on an unknown address, an empty graph, a corrupted game or a missing file of rules.
+- The release builds of Android are signed with the release key.
+
 ## [1.1.1] - 2023-03-05
