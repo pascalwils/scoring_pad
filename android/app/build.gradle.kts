@@ -53,6 +53,13 @@ android {
         release {
             // Never sign a release with the debug key: it is public, anyone could sign an "update" of the app
             signingConfig = signingConfigs.findByName("release")
+
+            // R8 removes and renames the unused Java and Kotlin code, and shrinkResources the unused resources.
+            // The rules specific to the application are in proguard-rules.pro (those of Flutter and of the plugins
+            // come with them). The mapping file to read a stack trace is in build/app/outputs/mapping/release.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
