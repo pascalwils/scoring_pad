@@ -1,5 +1,5 @@
 import '../data/models/game.dart';
-import '../data/models/game_player.dart';
+import 'game_params.dart';
 import '../common/bounds.dart';
 import '../data/models/player.dart';
 
@@ -9,7 +9,9 @@ import '../data/models/player.dart';
 /// must use [totalScoresOf] and [isWinnerOf], which check the type of the game, instead of
 /// [getTotalScores] and [isWinner].
 abstract class GameEngine<G extends Game> {
-  G createGame(List<GamePlayer> players);
+  /// Creates a new game. The games that have more to choose than their players read it in a subclass of [GameParams],
+  /// and take what they propose when a plain [GameParams] is given.
+  G createGame(GameParams params);
 
   Bounds<int> getPlayerNumberBounds();
 

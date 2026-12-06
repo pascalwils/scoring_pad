@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scoring_pad/data/models/game_player.dart';
@@ -13,7 +14,7 @@ import '../../helpers/fakes.dart';
 const _players = [GamePlayer(name: "toto", colorIndex: 0), GamePlayer(name: "titi", colorIndex: 1)];
 
 StandardGame _game(int id, {bool finished = true}) => Take5GameEngine()
-    .createGame(_players)
+    .createGame(GameParams(players: _players))
     .copyWith(startTime: DateTime.fromMillisecondsSinceEpoch(id), finished: finished);
 
 void main() {
@@ -81,7 +82,7 @@ void main() {
     });
 
     Future<void> startGameInProgress() async {
-      await manager.startGame.runAsync(StartGameParams(GameType.take5, _players));
+      await manager.startGame.runAsync(StartGameParams(GameType.take5, GameParams(players: _players)));
     }
 
     test('viewing a finished game does not touch the current game slot', () async {

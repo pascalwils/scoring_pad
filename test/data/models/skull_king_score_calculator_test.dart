@@ -265,13 +265,5 @@ void main() {
       expect(calculator.getScore(game: game, playerIndex: 0, toRoundIndex: 1), 10);
       expect(calculator.getScore(game: game, playerIndex: 0, toRoundIndex: 2), 40);
     });
-
-    test('with 8 players the number of cards is limited to 9', () {
-      final players = List.generate(8, (i) => skullKingPlayers[0].copyWith(name: "p$i"));
-      final game = newSkullKingGame(players: players);
-      expect(game.nbCards(roundIndex: 8), 9);
-      expect(game.nbCards(roundIndex: 9), 9);
-      expect(newSkullKingGame().nbCards(roundIndex: 9), 10);
-    });
   });
 }

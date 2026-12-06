@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +25,7 @@ const _players = [
 
 /// A finished game of Take 5, where the lowest score wins
 StandardGame _game(List<int> scores) =>
-    Take5GameEngine().createGame(_players).copyWith(
+    Take5GameEngine().createGame(GameParams(players: _players)).copyWith(
       finished: true,
       currentRound: 1,
       rounds: [

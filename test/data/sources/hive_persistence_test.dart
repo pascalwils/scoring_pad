@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'dart:io';
 
@@ -111,7 +112,7 @@ void main() {
 
   test('a standard game survives a restart of the application', () async {
     final game =
-        Take5GameEngine().createGame(skullKingPlayers).copyWith(
+        Take5GameEngine().createGame(GameParams(players: skullKingPlayers)).copyWith(
           currentRound: 1,
           finished: true,
           rounds: [

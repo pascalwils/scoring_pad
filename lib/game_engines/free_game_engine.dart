@@ -1,6 +1,7 @@
 import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 
+import '../common/constants.dart';
 import 'standard_game_engine.dart';
 import '../common/bounds.dart';
 import '../settings/pref_keys.dart';
@@ -11,7 +12,7 @@ class FreeGameEngine extends StandardGameEngine {
   FreeGameEngine() : super(GameType.free);
 
   @override
-  Bounds<int> getPlayerNumberBounds() => const Bounds(min: 2, max: 20);
+  Bounds<int> getPlayerNumberBounds() => const Bounds(min: 2, max: nbMaxPlayers);
 
   @override
   StandardGameParameters getCreationParameters() {

@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -17,7 +18,7 @@ import '../../helpers/fakes.dart';
 const _players = [GamePlayer(name: "toto", colorIndex: 0), GamePlayer(name: "titi", colorIndex: 1)];
 
 StandardGame _game(int id) => Take5GameEngine()
-    .createGame(_players)
+    .createGame(GameParams(players: _players))
     .copyWith(startTime: DateTime.fromMillisecondsSinceEpoch(id), finished: true, currentRound: 1);
 
 void main() {

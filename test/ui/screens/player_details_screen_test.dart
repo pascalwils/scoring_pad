@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -30,10 +31,11 @@ void main() {
     }
     await games.saveGame(
       Take5GameEngine()
-          .createGame([
-                const GamePlayer(name: "John", colorIndex: 0),
-                const GamePlayer(name: "Jane", colorIndex: 1),
-              ])
+          .createGame(
+            const GameParams(
+              players: [GamePlayer(name: "John", colorIndex: 0), GamePlayer(name: "Jane", colorIndex: 1)],
+            ),
+          )
           .copyWith(finished: true, currentRound: 1),
     );
     di.registerSingleton<CurrentGameManager>(

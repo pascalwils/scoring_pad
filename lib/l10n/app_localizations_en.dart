@@ -391,6 +391,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freeGame => 'User-defined Game';
 
   @override
+  String get skMaxNbCards => 'Maximum number of cards';
+
+  @override
+  String get skMaxNbCardsMessage =>
+      'With so many players, the deck may not be enough for the last rounds. Choose the number of cards dealt to each player at most.';
+
+  @override
   String get sk2025ExpansionPack => '2025 Expansion Pack';
 
   @override

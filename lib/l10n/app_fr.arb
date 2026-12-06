@@ -114,6 +114,8 @@
   "skCannonball": "Boulet de canon",
   "noRulesForThisGame": "Pas de règles pour ce jeu.",
   "freeGame": "Jeu personnalisé",
+  "skMaxNbCards": "Nombre de cartes maximum",
+  "skMaxNbCardsMessage": "Avec autant de joueurs, le jeu peut ne pas suffire pour les derniers tours. Choisissez le nombre maximum de cartes distribuées à chaque joueur.",
   "sk2025ExpansionPack": "Extension 2025",
   "skFirstMateCaptured": "Second capturé",
   "skExpansion7sCaptured": "7 capturés",

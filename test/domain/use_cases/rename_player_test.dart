@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scoring_pad/common/pair.dart';
@@ -17,9 +18,9 @@ class FailingGamesRepository extends FakeGamesRepository {
 
 Game _game(int id, List<String> names) =>
     Take5GameEngine()
-        .createGame([
-              for (int i = 0; i < names.length; i++) GamePlayer(name: names[i], colorIndex: i),
-            ])
+        .createGame(
+          GameParams(players: [for (int i = 0; i < names.length; i++) GamePlayer(name: names[i], colorIndex: i)]),
+        )
         .copyWith(startTime: DateTime.fromMillisecondsSinceEpoch(id), finished: true);
 
 Matcher _invalidName(PlayerNameError error) =>

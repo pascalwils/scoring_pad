@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../common/constants.dart';
+import 'skull_king_game_mode.dart';
 import 'skull_king_game_parameters.dart';
 import 'skull_king_round_field.dart';
 import 'skull_king_rules.dart';
@@ -17,9 +19,7 @@ part 'skull_king_game.freezed.dart';
 @freezed
 abstract class SkullKingGame extends Game with _$SkullKingGame {
   static const nbMinPlayers = 2;
-  static const nbMaxPlayers = 8;
   static const nbMaxPlayersOldRules = 6;
-  static const nbMaxCardsFor8Players = 9;
 
   static const nbPirates = 6;
   static const nbPiratesWithExpansion = nbPirates + 1; // Mary Thorne, of the 2025 expansion pack
@@ -43,6 +43,21 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
     required List<SkullKingPlayerGame> playerGames,
   }) = _SkullKingGame;
 
+  /// Number of players from which the number of cards dealt can be limited (the deck is not big enough)
+  static const nbPlayersWithAllCards = 6;
+
+  /// True if the number of cards dealt to each player can be chosen: with the rules since 2021, as soon as there are
+  /// more than six players, except for the mode with five cards in every round
+  static bool canChooseMaxNbCards({
+    required SkullKingRules rules,
+    required SkullKingGameMode mode,
+    required int nbPlayers,
+  }) => rules == SkullKingRules.since2021 && mode != SkullKingGameMode.swiftNSalty && nbPlayers > nbPlayersWithAllCards;
+
+  /// The number of cards that is proposed when it can be chosen: nine with eight players or more
+  static int getDefaultMaxNbCards(int nbPlayers) =>
+      nbPlayers > nbMaxPlayersOldRules + 1 ? SkullKingGameParameters.nbMaxCards - 1 : SkullKingGameParameters.nbMaxCards;
+
   static int getNbMaxPlayers(SkullKingRules rules) => switch (rules) {
     SkullKingRules.initial => nbMaxPlayersOldRules,
     _ => nbMaxPlayers,
@@ -50,10 +65,7 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
 
   int nbCards({int? roundIndex}) {
     int result = parameters.mode.nbCards[roundIndex ?? currentRound];
-    if (players.length == nbMaxPlayers) {
-      result = min(result, nbMaxCardsFor8Players);
-    }
-    return result;
+    return min(result, parameters.maxNbCards);
   }
 
   int nbRounds() {

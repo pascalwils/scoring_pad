@@ -157,7 +157,7 @@ types:
         index: 5
   SkullKingGameParameters:
     typeId: 11
-    nextIndex: 8
+    nextIndex: 9
     fields:
       mode:
         index: 0
@@ -175,6 +175,8 @@ types:
         index: 6
       expansionPack2025:
         index: 7
+      maxNbCards:
+        index: 8
   SkullKingRules:
     typeId: 12
     nextIndex: 2

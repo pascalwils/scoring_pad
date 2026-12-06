@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:scoring_pad/game_engines/skull_king_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +14,7 @@ const _titi = Player(name: "titi");
 const _tata = Player(name: "tata");
 
 StandardGame _take5(List<int> scores, {bool finished = true}) => Take5GameEngine()
-    .createGame(skullKingPlayers)
+    .createGame(GameParams(players: skullKingPlayers))
     .copyWith(
       finished: finished,
       currentRound: 1,

@@ -68,6 +68,8 @@ void main() {
     expect(parameters.freeAdjustmentEnabled, isTrue);
     // A game saved before the expansion pack existed is played without it
     expect(parameters.expansionPack2025, isFalse);
+    // ... and without a limit of the number of cards
+    expect(parameters.maxNbCards, SkullKingGameParameters.nbMaxCards);
     expect(parameters.mode, SkullKingGameMode.regular);
     expect(parameters.rules, SkullKingRules.initial);
   });
@@ -83,6 +85,7 @@ void main() {
         rascalScore: true,
         rascalCannonball: true,
         expansionPack2025: true,
+        maxNbCards: 7,
       ),
     );
     final reader = BinaryReaderImpl(writer.toBytes(), Hive);
@@ -95,5 +98,6 @@ void main() {
     expect(fields[5], isTrue, reason: 'rascalScore');
     expect(fields[6], isTrue, reason: 'rascalCannonball');
     expect(fields[7], isTrue, reason: 'expansionPack2025');
+    expect(fields[8], 7, reason: 'maxNbCards');
   });
 }

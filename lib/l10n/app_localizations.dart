@@ -782,6 +782,18 @@ abstract class AppLocalizations {
   /// **'User-defined Game'**
   String get freeGame;
 
+  /// No description provided for @skMaxNbCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum number of cards'**
+  String get skMaxNbCards;
+
+  /// No description provided for @skMaxNbCardsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'With so many players, the deck may not be enough for the last rounds. Choose the number of cards dealt to each player at most.'**
+  String get skMaxNbCardsMessage;
+
   /// No description provided for @sk2025ExpansionPack.
   ///
   /// In en, this message translates to:

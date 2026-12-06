@@ -4,6 +4,7 @@ import 'package:watch_it/watch_it.dart';
 
 import '../../../common/logger.dart';
 import '../../../domain/use_cases/start_game.dart';
+import '../../../game_engines/game_params.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../data/models/game_player.dart';
 import '../../../data/models/game_type.dart';
@@ -57,10 +58,18 @@ class PlayersSelectionScreen extends WatchingWidget {
                 ? () async {
                     final startScreenPath = roundScreenPathRepository[gameType];
                     if (startScreenPath != null) {
+                      // Some games have something to choose once their players are known
+                      final asker = gameParamsAskerRepository[gameType];
+                      final gameParams = asker == null
+                          ? GameParams(players: state.selectedPlayers)
+                          : await asker(context, state.selectedPlayers);
+                      if (gameParams == null) {
+                        return;
+                      }
                       try {
                         // Wait for the game to exist before showing the round screen
                         await di.get<CurrentGameManager>().startGame.runAsync(
-                          StartGameParams(gameType, state.selectedPlayers),
+                          StartGameParams(gameType, gameParams),
                         );
                       } catch (e) {
                         talker.error("Unable to start the game $gameType", e);

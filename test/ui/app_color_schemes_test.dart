@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scoring_pad/data/models/skull_king/skull_king_game.dart';
+import 'package:scoring_pad/common/constants.dart';
 import 'package:scoring_pad/game_engines/free_game_engine.dart';
 import 'package:scoring_pad/game_engines/hilo_game_engine.dart';
 import 'package:scoring_pad/game_engines/papayoo_game_engine.dart';
@@ -36,7 +36,7 @@ double _closestPair(List<Color> colors, String appearance) {
 void main() {
   test('there is a color for every player of every game', () {
     final nbPlayersMax = [
-      SkullKingGame.nbMaxPlayers,
+      nbMaxPlayers,
       Take5GameEngine().getPlayerNumberBounds().max,
       PapayooGameEngine().getPlayerNumberBounds().max,
       HiloGameEngine().getPlayerNumberBounds().max,

@@ -3,8 +3,8 @@ import 'dart:math';
 import '../data/models/standard/standard_game.dart';
 import '../data/models/standard/standard_game_parameters.dart';
 import 'game_engine.dart';
+import 'game_params.dart';
 import '../data/models/player.dart';
-import '../data/models/game_player.dart';
 import '../data/models/game_type.dart';
 
 abstract class StandardGameEngine extends GameEngine<StandardGame> {
@@ -13,7 +13,8 @@ abstract class StandardGameEngine extends GameEngine<StandardGame> {
   StandardGameEngine(this.type);
 
   @override
-  StandardGame createGame(List<GamePlayer> players) {
+  StandardGame createGame(GameParams params) {
+    final players = params.players;
     return StandardGame(
       type: type,
       players: players,

@@ -1,3 +1,4 @@
+import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:scoring_pad/game_engines/hilo_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +17,7 @@ import '../../../helpers/fakes.dart';
 const _players = [GamePlayer(name: "toto", colorIndex: 0), GamePlayer(name: "titi", colorIndex: 1)];
 
 StandardGame _newGame(GameType type) =>
-    (type == GameType.hilo ? HiloGameEngine() : Take5GameEngine()).createGame(_players);
+    (type == GameType.hilo ? HiloGameEngine() : Take5GameEngine()).createGame(GameParams(players: _players));
 
 void main() {
   group('game creation', () {
@@ -123,7 +124,7 @@ void main() {
         StartGame(currentRepository),
         ResumeGame(currentRepository),
       );
-      await manager.startGame.runAsync(StartGameParams(GameType.take5, _players));
+      await manager.startGame.runAsync(StartGameParams(GameType.take5, GameParams(players: _players)));
     });
 
     test('scores are persisted at every change, then a new round starts', () async {
