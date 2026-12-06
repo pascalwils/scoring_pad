@@ -2,17 +2,36 @@ import 'package:material_ui/material_ui.dart';
 
 import 'graphic_tools.dart';
 
+/// The colors of the players, one per player: the free games have up to 20 players.
+///
+/// They are ordered so that the first ones are the most different from each other: a game with few
+/// players uses the colors that are the easiest to tell apart. The distance between two colors
+/// (CIEDE2000, 10 is clearly visible side by side) is at least 13 between the first 10, and 9.5
+/// between all of them, in the three ways a color is shown: as it is (graph, bullet) and as the
+/// background of the tile of a player in the dark and in the light theme.
+/// They also keep a text readable (4.5:1) on those backgrounds and a graph line visible (2:1)
+/// on both themes. See test/ui/app_color_schemes_test.dart, that checks all of this.
 const List<Color> baseColors = [
-  Color(0xffe6194B),
-  Color(0xff3cb44b),
-  Color(0xffffe119),
-  Color(0xff4363d8),
-  Color(0xfff58231),
-  Color(0xff911eb4),
-  Color(0xff42d4f4),
-  Color(0xfff032e6),
-  Color(0xffbfef45),
-  Color(0xfffabed4),
+  Color(0xffe61e1e), // red
+  Color(0xff44c19b), // mint
+  Color(0xff2c35e8), // indigo
+  Color(0xff977a20), // olive
+  Color(0xff05a8ff), // sky blue
+  Color(0xffff42ff), // magenta
+  Color(0xff00b81c), // green
+  Color(0xfff6764c), // salmon
+  Color(0xffff058f), // pink
+  Color(0xff00bdc7), // cyan
+  Color(0xffc75a00), // brown
+  Color(0xff93b83d), // lime
+  Color(0xff71b4d0), // light blue
+  Color(0xffc414ff), // violet
+  Color(0xff5b76c8), // slate blue
+  Color(0xffff8f05), // orange
+  Color(0xffff335c), // coral
+  Color(0xffc7a900), // mustard
+  Color(0xffc8a25b), // sand
+  Color(0xff2e8a6a), // pine
 ];
 
 class PlayerColorScheme {
