@@ -8,7 +8,6 @@ import '../../../data/models/skull_king/skull_king_round_field.dart';
 import '../../../data/models/skull_king/skull_king_rules.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../settings/pref_keys.dart';
-import '../../graphic_tools.dart';
 import '../../app_color_schemes.dart';
 import '../../widgets/expandable.dart';
 import '../../widgets/integer_field.dart';
@@ -38,7 +37,7 @@ class SkullKingPlayerTile extends StatelessWidget {
     _initFields(tr);
 
     final scheme = Theme.of(context).colorScheme.playerSchemes[state.colorIndex];
-    final normalTextStyle = TextStyle(color: computeColorForText(scheme.text), fontSize: 16);
+    final normalTextStyle = TextStyle(color: scheme.text, fontSize: 16);
     final boldTextStyle = normalTextStyle.copyWith(fontWeight: FontWeight.bold);
 
     return Padding(
@@ -138,7 +137,7 @@ class SkullKingPlayerTile extends StatelessWidget {
 
     final round = state.round;
     final initialRound = state.initialRound;
-    final oldTextStyle = TextStyle(color: computeDimmedColorForText(scheme.text), fontSize: 16);
+    final oldTextStyle = TextStyle(color: scheme.dimmedText, fontSize: 16);
     final bonusTextStyle = textStyle.copyWith(color: scheme.base, fontWeight: FontWeight.bold);
     final useEmoji = PrefService.of(context).get<bool>(skEmojiForBonusTypesPrefKey) ?? false;
 
@@ -149,9 +148,9 @@ class SkullKingPlayerTile extends StatelessWidget {
           child: SegmentedButton<bool>(
             style: SegmentedButton.styleFrom(
               backgroundColor: scheme.unselectedButtonBackground,
-              foregroundColor: computeColorForText(scheme.unselectedButtonBackground),
+              foregroundColor: scheme.unselectedButtonText,
               selectedBackgroundColor: scheme.buttonBackground,
-              selectedForegroundColor: computeColorForText(scheme.buttonBackground),
+              selectedForegroundColor: scheme.buttonText,
             ),
             showSelectedIcon: false,
             segments: [

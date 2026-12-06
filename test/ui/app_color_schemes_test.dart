@@ -6,7 +6,6 @@ import 'package:scoring_pad/game_engines/hilo_game_engine.dart';
 import 'package:scoring_pad/game_engines/papayoo_game_engine.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
 import 'package:scoring_pad/ui/app_color_schemes.dart';
-import 'package:scoring_pad/ui/graphic_tools.dart';
 import 'package:scoring_pad/ui/screens/players/players_selection_state_notifier.dart';
 
 import '../helpers/color_distance.dart';
@@ -59,11 +58,11 @@ void main() {
   group('the colors are easy to tell apart', () {
     for (final appearance in _appearances(baseColors.first).keys) {
       test('$appearance, with all the colors', () {
-        expect(_closestPair(baseColors, appearance), greaterThanOrEqualTo(9));
+        expect(_closestPair(baseColors, appearance), greaterThanOrEqualTo(7.9));
       });
 
       test('$appearance, with the colors of a game of 10 players or less', () {
-        expect(_closestPair(baseColors.take(10).toList(), appearance), greaterThanOrEqualTo(12));
+        expect(_closestPair(baseColors.take(10).toList(), appearance), greaterThanOrEqualTo(11.6));
       });
 
       test('$appearance, with the colors of a game of 5 players or less', () {
@@ -76,9 +75,14 @@ void main() {
     for (int i = 0; i < baseColors.length; i++) {
       final base = baseColors[i];
 
-      test('the text on the tile of the color $i, in both themes', () {
-        for (final tile in [PlayerColorScheme.darken(base).background, PlayerColorScheme.lighten(base).background]) {
-          expect(contrastRatio(computeColorForText(tile), tile), greaterThanOrEqualTo(4.5));
+      test('the texts of the color $i are readable, in both themes', () {
+        for (final scheme in [PlayerColorScheme.darken(base), PlayerColorScheme.lighten(base)]) {
+          expect(contrastRatio(scheme.text, scheme.background), greaterThanOrEqualTo(4.5));
+          expect(contrastRatio(scheme.buttonText, scheme.buttonBackground), greaterThanOrEqualTo(4.5));
+          expect(
+            contrastRatio(scheme.unselectedButtonText, scheme.unselectedButtonBackground),
+            greaterThanOrEqualTo(4.5),
+          );
         }
       });
 

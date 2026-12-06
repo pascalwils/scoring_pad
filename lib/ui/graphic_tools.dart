@@ -2,16 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models/game_type.dart';
 
+/// Luminance from which black text is more readable than white text: both have the same contrast there.
+/// (L + 0.05) / 0.05 = 1.05 / (L + 0.05), so L = sqrt(1.05 * 0.05) - 0.05
+const _blackTextMinLuminance = 0.179;
+
+/// Black or white, whichever is the most readable on [background]
 Color computeColorForText(Color background) {
-  return background.computeLuminance() > 0.5 ? Colors.black : Colors.white;
+  return background.computeLuminance() > _blackTextMinLuminance ? Colors.black : Colors.white;
 }
 
 Color computeDimmedColorForText(Color background) {
-  return background.computeLuminance() > 0.5 ? Colors.black38 : Colors.white38;
-}
-
-Color computeOnColor(Color background, [double amount = .1]) {
-  return background.computeLuminance() > 0.5 ? darken(background, amount) : lighten(background, amount);
+  return background.computeLuminance() > _blackTextMinLuminance ? Colors.black38 : Colors.white38;
 }
 
 Color darken(Color color, [double amount = .1]) {

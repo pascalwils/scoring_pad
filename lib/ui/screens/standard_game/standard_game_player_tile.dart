@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app_color_schemes.dart';
-import '../../graphic_tools.dart';
 import 'standard_game_player_round_state.dart';
 
 class StandardGamePlayerTile extends StatelessWidget {
@@ -16,7 +15,7 @@ class StandardGamePlayerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme.playerSchemes[state.colorIndex];
-    final normalTextStyle = TextStyle(color: computeColorForText(scheme.text), fontSize: 16);
+    final normalTextStyle = TextStyle(color: scheme.text, fontSize: 16);
     final boldTextStyle = normalTextStyle.copyWith(fontWeight: FontWeight.bold);
     final scoreTextStyle = normalTextStyle.copyWith(fontWeight: FontWeight.bold, fontSize: 32);
     final showRemainder = remainder != null;

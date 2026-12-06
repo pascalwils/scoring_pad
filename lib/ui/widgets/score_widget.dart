@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../graphic_tools.dart';
 import '../app_color_schemes.dart';
 import 'score_graph_widget.dart';
 import 'score_widget_state.dart';
@@ -41,7 +40,7 @@ class ScoreWidget extends StatelessWidget {
   }
 
   Widget _getScoreRow(BuildContext context, PlayerScore score, PlayerColorScheme scheme) {
-    final textStyle = TextStyle(color: computeColorForText(scheme.text), fontSize: 14);
+    final textStyle = TextStyle(color: scheme.text, fontSize: 14);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       child: Row(
