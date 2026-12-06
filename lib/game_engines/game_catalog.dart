@@ -23,7 +23,6 @@ class GameCatalog {
   GameCatalog._internal() {
     //_entries.putIfAbsent(GameCategory.dice, () => List<GameType>.empty());
     _entries.putIfAbsent(GameCategory.card, () => _createCardGames());
-    //_entries.putIfAbsent(GameCategory.board, () => _createBoardGames());
 
     _engines.putIfAbsent(GameType.papayoo, () => PapayooGameEngine());
     _engines.putIfAbsent(GameType.skullking, () => SkullKingGameEngine());

@@ -166,7 +166,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('END SCREEN'), findsOneWidget);
-    expect(di<CurrentGameManager>().currentGame.value!.game!.isFinished(), isTrue);
+    expect(di<CurrentGameManager>().currentGame.value!.game!.finished, isTrue);
     expect(currentRepository.state, isNull);
   });
 }

@@ -89,13 +89,13 @@ class CurrentGameManager {
   /// of the current game slot.
   Future<void> saveCurrentGame(Game game) async {
     final state = currentGame.value;
-    if (state == null || state.gameType != game.getGameType()) {
+    if (state == null || state.gameType != game.gameType) {
       throw BadCurrentGameException();
     }
     talker.debug("Update current game");
     final updated = state.copyWith(game: game);
     currentGame.value = updated;
-    if (game.isFinished()) {
+    if (game.finished) {
       await _gamesRepository.saveGame(game);
     } else {
       await _currentGameRepository.save(updated);
@@ -117,7 +117,7 @@ class CurrentGameManager {
   Future<void> _archiveInProgressGame({required Game except}) async {
     final state = currentGame.value ?? await _currentGameRepository.get();
     final game = state?.game;
-    if (state != null && game != null && state.isInProgress() && game != except) {
+    if (state != null && game != null && state.isInProgress && game != except) {
       await _gamesRepository.saveGame(game);
       await _currentGameRepository.clear();
     }
@@ -128,7 +128,7 @@ class CurrentGameManager {
   Future<void> finishGame(Game finished) async {
     talker.debug("Finish the current game");
     final state = currentGame.value;
-    if (state == null || state.gameType != finished.getGameType()) {
+    if (state == null || state.gameType != finished.gameType) {
       throw BadCurrentGameException();
     }
     currentGame.value = state.copyWith(game: finished);

@@ -22,10 +22,9 @@ class FakeGamesRepository extends GamesRepository {
   Future<void> renamePlayer(Pair<Player> pairOfPlayers) async {
     List<Game> renamedGames = List.empty(growable: true);
     for (final Game game in _games.values) {
-      if (game.getPlayers().contains(pairOfPlayers.first)) {
+      if (game.participants.contains(pairOfPlayers.first)) {
         Game newGame = game.renamePlayers(
-          game
-              .getPlayers()
+          game.participants
               .map((it) => it.name == pairOfPlayers.first.name ? Player(name: pairOfPlayers.second.name) : it)
               .toList(),
         );
@@ -34,18 +33,18 @@ class FakeGamesRepository extends GamesRepository {
     }
 
     for (final Game game in renamedGames) {
-      _games[game.getKey()] = game;
+      _games[game.key] = game;
     }
   }
 
   @override
-  Future<void> saveGame(Game game) async => _games[game.getKey()] = game;
+  Future<void> saveGame(Game game) async => _games[game.key] = game;
 
   @override
   Future<void> removeGames(List<Game> gamesToRemove, UndoStack<List<Game>> undoStack) async {
     List<Game> removedGames = List.empty(growable: true);
     for (Game g in gamesToRemove) {
-      if (_games.remove(g.getKey()) != null) {
+      if (_games.remove(g.key) != null) {
         removedGames.add(g);
       }
     }
@@ -59,7 +58,7 @@ class FakeGamesRepository extends GamesRepository {
     if (undoStack.isNotEmpty) {
       List<Game> removedGames = undoStack.pop();
       for (final Game game in removedGames) {
-        _games[game.getKey()] = game;
+        _games[game.key] = game;
       }
     }
   }

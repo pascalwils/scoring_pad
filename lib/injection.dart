@@ -25,7 +25,7 @@ Future<void> setupDependencies() async {
 
   // Register repositories
   registerFavoritesRepository();
-  registerGamesRepostory();
+  registerGamesRepository();
   registerPlayersRepository();
   registerCurrentGameRepository();
 

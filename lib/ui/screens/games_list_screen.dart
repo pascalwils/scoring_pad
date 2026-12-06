@@ -39,8 +39,8 @@ class GamesListScreen extends WatchingWidget {
 
     void toggleSelection(Game game) {
       final newSelection = Set<String>.of(selectedKeys);
-      if (!newSelection.remove(game.getKey())) {
-        newSelection.add(game.getKey());
+      if (!newSelection.remove(game.key)) {
+        newSelection.add(game.key);
       }
       selectionNotifier.value = newSelection;
     }
@@ -54,7 +54,7 @@ class GamesListScreen extends WatchingWidget {
                 IconButton(
                   icon: const Icon(Icons.delete),
                   onPressed: () {
-                    final selectedGames = games.where((it) => selectedKeys.contains(it.getKey())).toList();
+                    final selectedGames = games.where((it) => selectedKeys.contains(it.key)).toList();
                     selectionNotifier.value = {};
                     _onDeleteGames(context, tr, selectedGames);
                   },
@@ -74,15 +74,15 @@ class GamesListScreen extends WatchingWidget {
                 final tile = _getContent(
                   context,
                   game,
-                  selected: selectedKeys.contains(game.getKey()),
+                  selected: selectedKeys.contains(game.key),
                   onTap: selectionMode ? () => toggleSelection(game) : () => _openGame(context, game),
                   onLongPress: () => toggleSelection(game),
                 );
                 // Swiping is disabled while selecting games
                 return selectionMode
-                    ? KeyedSubtree(key: Key(game.getKey()), child: tile)
+                    ? KeyedSubtree(key: Key(game.key), child: tile)
                     : DefaultDismissible(
-                        key: Key(game.getKey()),
+                        key: Key(game.key),
                         icon: Icons.delete,
                         onDismissed: () => _onDeleteGames(context, tr, [game]),
                         child: tile,
@@ -114,34 +114,34 @@ class GamesListScreen extends WatchingWidget {
       onLongPress: onLongPress,
       title: Row(
         children: [
-          Text(DateFormat.yMMMd(locale).format(game.getStartTime())),
+          Text(DateFormat.yMMMd(locale).format(game.startTime)),
           const SizedBox(width: 8),
-          Text(timeFormat.format(game.getStartTime())),
+          Text(timeFormat.format(game.startTime)),
         ],
       ),
-      leading: game.getGameType().getIcon(),
-      subtitle: Text(_getStringFromPlayers(game.getPlayers())),
-      trailing: game.isFinished() ? const Icon(Icons.done) : null,
+      leading: game.gameType.getIcon(),
+      subtitle: Text(_getStringFromPlayers(game.participants)),
+      trailing: game.finished ? const Icon(Icons.done) : null,
     );
   }
 
   /// Shows the end screen of a finished game, or resumes a game that was not finished.
   Future<void> _openGame(BuildContext context, Game game) async {
-    final type = game.getGameType();
-    final path = game.isFinished() ? endScreenPathRepository[type] : roundScreenPathRepository[type];
+    final type = game.gameType;
+    final path = game.finished ? endScreenPathRepository[type] : roundScreenPathRepository[type];
     if (path == null) {
       talker.error("No screen to open a game of type $type");
       return;
     }
     final manager = di<CurrentGameManager>();
     try {
-      if (game.isFinished()) {
+      if (game.finished) {
         await manager.viewFinishedGame(game);
       } else {
         await manager.resumeGame.runAsync(game);
       }
     } catch (e) {
-      talker.error("Unable to open the game ${game.getKey()}", e);
+      talker.error("Unable to open the game ${game.key}", e);
       return;
     }
     if (context.mounted) {

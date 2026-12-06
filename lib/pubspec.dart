@@ -3,7 +3,7 @@
 // ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members, avoid_redundant_argument_values
 
 mixin Pubspec {
-  static final buildDate = DateTime.utc(2026, 11, 26, 21, 33, 20);
+  static final buildDate = DateTime.utc(2026, 12, 6, 20, 57, 5);
 
   static const name = 'scoring_pad';
 

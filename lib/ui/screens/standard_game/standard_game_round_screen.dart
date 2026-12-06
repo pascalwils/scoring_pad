@@ -14,7 +14,7 @@ import 'standard_game_round_ui_state.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameRoundScreen extends WatchingWidget {
-  static String path = "standard-round";
+  static const String path = "standard-round";
 
   const StandardGameRoundScreen({super.key});
 

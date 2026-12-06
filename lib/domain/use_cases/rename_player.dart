@@ -30,7 +30,7 @@ class RenamePlayer {
     // A deleted player can still be in the history: never end up with two players with the same name in a game
     final games = await _gamesRepository.getAll();
     final conflict = games.any((game) {
-      final names = game.getPlayers().map((it) => it.name);
+      final names = game.participants.map((it) => it.name);
       return names.contains(from.name) && names.contains(newPlayer.name);
     });
     if (conflict) {

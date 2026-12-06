@@ -35,7 +35,7 @@ abstract class StandardGameEngine extends GameEngine<StandardGame> {
   /// A player wins when nobody has a better score: the players that are tied are all winners
   @override
   bool isWinner(StandardGame game, Player player) {
-    if (!game.isFinished()) {
+    if (!game.finished) {
       return false;
     }
     final playerIndex = game.players.indexWhere((it) => it.name == player.name);

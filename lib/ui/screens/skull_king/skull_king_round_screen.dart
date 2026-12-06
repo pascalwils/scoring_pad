@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:scoring_pad/game_engines/skull_king_game_engine.dart';
+
+import '../../../game_engines/skull_king_game_engine.dart';
+
 import 'package:watch_it/watch_it.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -14,7 +16,7 @@ import 'skull_king_round_view_model.dart';
 import 'skull_king_ui_tools.dart';
 
 class SkullKingRoundScreen extends WatchingWidget {
-  static String path = "skull-king-round";
+  static const String path = "skull-king-round";
 
   const SkullKingRoundScreen({super.key});
 

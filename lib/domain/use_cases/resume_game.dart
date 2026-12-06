@@ -11,8 +11,8 @@ class ResumeGame {
   /// Builds the state of the given game, without saving it
   GameState buildState(Game game) {
     int colorIndex = 0;
-    final players = game.getPlayers().map((it) => GamePlayer(name: it.name, colorIndex: colorIndex++)).toList();
-    return GameState(gameType: game.getGameType(), players: players, game: game);
+    final players = game.participants.map((it) => GamePlayer(name: it.name, colorIndex: colorIndex++)).toList();
+    return GameState(gameType: game.gameType, players: players, game: game);
   }
 
   /// Makes the given game the current game

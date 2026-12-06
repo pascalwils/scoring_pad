@@ -14,8 +14,8 @@ class ComputePlayerStatistics {
     List<Game> games = await _repository.getAll();
     List<GameStatistics> result = List.empty(growable: true);
     for (Game game in games) {
-      if (game.isFinished() && game.getPlayers().contains(player)) {
-        final type = game.getGameType();
+      if (game.finished && game.participants.contains(player)) {
+        final type = game.gameType;
         final statIndex = result.indexWhere((it) => it.type == type);
         final stat = statIndex >= 0 ? result[statIndex] : GameStatistics(type);
         if (statIndex == -1) {
@@ -27,7 +27,7 @@ class ComputePlayerStatistics {
         final engine = GameCatalog().getGameEngine(type);
         final scores = engine?.totalScoresOf(game);
         if (engine != null && scores != null) {
-          final playerIndex = game.getPlayers().indexWhere((it) => it.name == player.name);
+          final playerIndex = game.participants.indexWhere((it) => it.name == player.name);
           final playerScore = playerIndex < scores.length ? scores[playerIndex] : 0;
           if (engine.isWinnerOf(game, player)) {
             stat.nbWon++;

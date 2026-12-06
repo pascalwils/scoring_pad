@@ -16,5 +16,5 @@ abstract class GameState with _$GameState {
 
   const factory GameState({GameType? gameType, required List<GamePlayer> players, Game? game}) = _GameState;
 
-  bool isInProgress() => players.isNotEmpty && game != null && !game!.isFinished();
+  bool get isInProgress => players.isNotEmpty && game != null && !game!.finished;
 }

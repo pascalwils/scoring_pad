@@ -50,10 +50,10 @@ void main() {
 
     expect(await playerNames(), unorderedEquals(["Johnny", "Jane", "Jim"]));
     final history = await games.getAll();
-    final renamed = history.firstWhere((g) => g.getKey() == '1') as StandardGame;
+    final renamed = history.firstWhere((g) => g.key == '1') as StandardGame;
     expect(renamed.players, [GamePlayer(name: "Johnny", colorIndex: 0), GamePlayer(name: "Jane", colorIndex: 1)]);
-    final untouched = history.firstWhere((g) => g.getKey() == '2');
-    expect(untouched.getPlayers().map((p) => p.name), ["Jane", "Jim"]);
+    final untouched = history.firstWhere((g) => g.key == '2');
+    expect(untouched.participants.map((p) => p.name), ["Jane", "Jim"]);
   });
 
   test('trims the new name', () async {
@@ -65,7 +65,7 @@ void main() {
     await games.saveGame(_game(1, ["John", "Jane"]));
     await renamePlayer.execute(Player(name: "John"), Player(name: "JOHN"));
     expect(await playerNames(), unorderedEquals(["JOHN", "Jane", "Jim"]));
-    expect((await games.getAll()).single.getPlayers().first.name, "JOHN");
+    expect((await games.getAll()).single.participants.first.name, "JOHN");
   });
 
   test('renaming to the same name does nothing', () async {
@@ -116,7 +116,7 @@ void main() {
       throwsA(_invalidName(PlayerNameError.duplicate)),
     );
     expect(await playerNames(), contains("John"));
-    expect((await games.getAll()).single.getPlayers().map((p) => p.name), ["John", "Alice"]);
+    expect((await games.getAll()).single.participants.map((p) => p.name), ["John", "Alice"]);
   });
 
   test('reverts the players list if the history cannot be updated', () async {

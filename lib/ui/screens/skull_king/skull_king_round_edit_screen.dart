@@ -13,7 +13,7 @@ import 'skull_king_ui_mapper.dart';
 import 'skull_king_ui_tools.dart';
 
 class SkullKingRoundEditScreen extends WatchingWidget {
-  static String path = "skull-king-round-edit";
+  static const String path = "skull-king-round-edit";
 
   final int roundIndex;
 

@@ -32,7 +32,7 @@ class MainScreen extends WatchingWidget {
         actions: [IconButton(icon: const Icon(Icons.info), onPressed: () => context.push('/${AboutScreen.path}'))],
       ),
       // A finished game is kept in the manager for the end screen, but cannot be continued
-      body: ButtonsMenu(_createEntries(tr, currentGame != null && currentGame.isInProgress() ? currentGame : null)),
+      body: ButtonsMenu(_createEntries(tr, currentGame != null && currentGame.isInProgress ? currentGame : null)),
     );
   }
 

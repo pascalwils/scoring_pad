@@ -63,7 +63,7 @@ class StandardGameRoundViewModel {
   void _onCurrentGameChanged() {
     final game = _currentGameManager.currentGame.value?.game;
     // A finished game has no current round anymore
-    if (game is StandardGame && !game.isFinished()) {
+    if (game is StandardGame && !game.finished) {
       _game = game;
       uiState.value = StandardGameUiMapper.fromGame(game);
     }

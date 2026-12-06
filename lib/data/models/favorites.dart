@@ -19,7 +19,7 @@ abstract class Favorites with _$Favorites {
     return entries.contains(game);
   }
 
-  bool isEmpty() => entries.isEmpty;
+  bool get isEmpty => entries.isEmpty;
 
-  int length() => entries.length;
+  int get length => entries.length;
 }

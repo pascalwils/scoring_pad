@@ -11,7 +11,7 @@ import 'standard_game_round_ui_state.dart';
 class StandardGameUiMapper {
   static StandardGameRoundUiState fromGame(StandardGame game) {
     final roundData = computeRoundData(game, game.currentRound);
-    final gameType = game.getGameType();
+    final gameType = game.gameType;
     final rulesFilename = GameCatalog().getGameEngine(gameType)?.getRulesFilename();
 
     return StandardGameRoundUiState(

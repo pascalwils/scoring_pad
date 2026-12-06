@@ -92,7 +92,7 @@ class SkullKingRoundViewModel {
   void _onCurrentGameChanged() {
     final game = _currentGameManager.currentGame.value?.game;
     // A finished game has no current round anymore
-    if (game is SkullKingGame && !game.isFinished()) {
+    if (game is SkullKingGame && !game.finished) {
       _game = game;
       uiState.value = SkullKingUiMapper.fromGame(game);
     }

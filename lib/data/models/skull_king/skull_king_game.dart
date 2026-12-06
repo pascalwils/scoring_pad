@@ -85,16 +85,10 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
   }
 
   @override
-  List<Player> getPlayers() => players.map((e) => Player(name: e.name)).toList();
+  List<Player> get participants => players.map((e) => Player(name: e.name)).toList();
 
   @override
-  DateTime getStartTime() => startTime;
-
-  @override
-  bool isFinished() => finished;
-
-  @override
-  GameType getGameType() => GameType.skullking;
+  GameType get gameType => GameType.skullking;
 
   @override
   Game renamePlayers(List<Player> newPlayers) {

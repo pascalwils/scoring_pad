@@ -12,7 +12,7 @@ import 'standard_game_round_ui_mapper.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameRoundEditScreen extends WatchingWidget {
-  static String path = "standard-round-edit";
+  static const String path = "standard-round-edit";
 
   final int roundIndex;
 

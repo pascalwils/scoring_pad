@@ -8,10 +8,8 @@ part 'skull_king_player_round.freezed.dart';
 abstract class SkullKingPlayerRound with _$SkullKingPlayerRound {
   const SkullKingPlayerRound._();
 
-  const factory SkullKingPlayerRound({
-    @Default({}) Map<SkullKingRoundField, int> fields,
-    @Default(null) bool? cannonball,
-  }) = _SkullKingPlayerRound;
+  const factory SkullKingPlayerRound({@Default({}) Map<SkullKingRoundField, int> fields, bool? cannonball}) =
+      _SkullKingPlayerRound;
 
   int getValue(SkullKingRoundField field) => fields[field] ?? 0;
 }

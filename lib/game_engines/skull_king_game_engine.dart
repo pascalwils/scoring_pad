@@ -40,7 +40,7 @@ class SkullKingGameEngine extends GameEngine<SkullKingGame> {
 
   @override
   bool isWinner(SkullKingGame game, Player player) {
-    if (game.isFinished()) {
+    if (game.finished) {
       final playerIndex = game.players.indexWhere((it) => it.name == player.name);
       if (playerIndex < 0) {
         return false;

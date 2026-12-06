@@ -35,10 +35,10 @@ void main() {
       final removal = manager.removeGames([_game(1), _game(2)]);
 
       // Synchronous: a swiped item must be gone in the same frame
-      expect(manager.games.map((g) => g.getStartTime().millisecondsSinceEpoch), [3]);
+      expect(manager.games.map((g) => g.startTime.millisecondsSinceEpoch), [3]);
 
       await removal;
-      expect((await repository.getAll()).map((g) => g.getKey()), ['3']);
+      expect((await repository.getAll()).map((g) => g.key), ['3']);
     });
 
     test('undo restores the last removal', () async {
@@ -47,10 +47,10 @@ void main() {
       expect(manager.canUndo, isTrue);
 
       await manager.undoRemove();
-      expect(manager.games.map((g) => g.getKey()).toSet(), {'2', '3'});
+      expect(manager.games.map((g) => g.key).toSet(), {'2', '3'});
 
       await manager.undoRemove();
-      expect(manager.games.map((g) => g.getKey()).toSet(), {'1', '2', '3'});
+      expect(manager.games.map((g) => g.key).toSet(), {'1', '2', '3'});
       expect(manager.canUndo, isFalse);
     });
 
@@ -91,7 +91,7 @@ void main() {
       await manager.viewFinishedGame(finished);
 
       expect(manager.currentGame.value!.game, finished);
-      expect(manager.currentGame.value!.isInProgress(), isFalse);
+      expect(manager.currentGame.value!.isInProgress, isFalse);
       expect(currentRepository.state, isNull);
     });
 
@@ -104,7 +104,7 @@ void main() {
       final saved = await gamesRepository.getAll();
       expect(saved, hasLength(1));
       expect(saved.single, inProgress);
-      expect(saved.single.isFinished(), isFalse);
+      expect(saved.single.finished, isFalse);
       expect(currentRepository.state, isNull);
     });
 

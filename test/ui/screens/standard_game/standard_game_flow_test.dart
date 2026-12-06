@@ -28,7 +28,7 @@ void main() {
     });
 
     test('Hilo games have the Hilo type', () {
-      expect(_newGame(GameType.hilo).getGameType(), GameType.hilo);
+      expect(_newGame(GameType.hilo).gameType, GameType.hilo);
     });
   });
 
@@ -159,14 +159,14 @@ void main() {
 
       final finished = await viewModel.endGame.runAsync();
 
-      expect(finished!.isFinished(), isTrue);
+      expect(finished!.finished, isTrue);
       final saved = await gamesRepository.getAll();
       expect(saved, hasLength(1));
-      expect(saved.first.isFinished(), isTrue);
+      expect(saved.first.finished, isTrue);
       expect((saved.first as StandardGame).currentRound, 1);
       expect(currentRepository.state, isNull);
       // The end screen can still read it, but it cannot be continued
-      expect(manager.currentGame.value!.isInProgress(), isFalse);
+      expect(manager.currentGame.value!.isInProgress, isFalse);
       viewModel.dispose();
     });
 

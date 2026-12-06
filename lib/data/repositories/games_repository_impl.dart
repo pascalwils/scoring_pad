@@ -40,7 +40,7 @@ class GamesRepositoryImpl extends GamesRepository {
   @override
   Future<void> saveGame(Game game) async {
     talker.debug("Save game");
-    final key = game.getKey();
+    final key = game.key;
     final box = Hive.box(gamesBoxName);
     await box.put(key, game);
     talker.debug("Game has been saved.");
@@ -51,10 +51,9 @@ class GamesRepositoryImpl extends GamesRepository {
     List<Game> renamedGames = List.empty(growable: true);
     final box = Hive.box(gamesBoxName);
     for (final game in _readGames(box)) {
-      if (game.getPlayers().contains(pairOfPlayers.first)) {
+      if (game.participants.contains(pairOfPlayers.first)) {
         Game newGame = game.renamePlayers(
-          game
-              .getPlayers()
+          game.participants
               .map((it) => it.name == pairOfPlayers.first.name ? Player(name: pairOfPlayers.second.name) : it)
               .toList(),
         );
@@ -63,7 +62,7 @@ class GamesRepositoryImpl extends GamesRepository {
     }
 
     for (final Game game in renamedGames) {
-      await box.put(game.getKey(), game);
+      await box.put(game.key, game);
     }
   }
 
@@ -73,10 +72,10 @@ class GamesRepositoryImpl extends GamesRepository {
     final box = Hive.box(gamesBoxName);
     for (Game g in gamesToRemove) {
       try {
-        await box.delete(g.getKey());
+        await box.delete(g.key);
         removedGames.add(g);
       } catch (e) {
-        talker.error("Unable to remove game ${g.getKey()} of type ${g.getGameType()} from database", e);
+        talker.error("Unable to remove game ${g.key} of type ${g.gameType} from database", e);
       }
     }
     if (removedGames.isNotEmpty) {
@@ -94,13 +93,13 @@ class GamesRepositoryImpl extends GamesRepository {
     if (removedGames.isNotEmpty) {
       final box = Hive.box(gamesBoxName);
       for (Game g in removedGames) {
-        await box.put(g.getKey(), g);
+        await box.put(g.key, g);
       }
       talker.debug("${removedGames.length} game(s) has(ve) been restored");
     }
   }
 }
 
-void registerGamesRepostory() {
+void registerGamesRepository() {
   di.registerSingleton<GamesRepository>(GamesRepositoryImpl());
 }

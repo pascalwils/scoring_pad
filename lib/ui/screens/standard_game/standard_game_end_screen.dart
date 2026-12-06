@@ -15,7 +15,7 @@ import 'standard_game_round_ui_mapper.dart';
 import 'standard_game_ui_tools.dart';
 
 class StandardGameEndScreen extends WatchingWidget {
-  static String path = "standard-end";
+  static const String path = "standard-end";
 
   const StandardGameEndScreen({super.key});
 

@@ -91,7 +91,7 @@ void main() {
     expect(find.text("Johnny"), findsOneWidget);
     expect(find.text("John"), findsNothing);
     expect((await players.getAll()).map((p) => p.name), unorderedEquals(["Johnny", "Jane"]));
-    expect((await games.getAll()).single.getPlayers().map((p) => p.name), ["Johnny", "Jane"]);
+    expect((await games.getAll()).single.participants.map((p) => p.name), ["Johnny", "Jane"]);
     // The statistics are still found with the new name
     expect(find.text("Take5!"), findsOneWidget);
     expect(find.text("This player has not played a game yet."), findsNothing);

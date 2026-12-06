@@ -9,7 +9,7 @@ import 'standard_game_parameters.dart';
 part 'standard_game.freezed.dart';
 
 @freezed
-sealed class StandardGame extends Game with _$StandardGame {
+abstract class StandardGame extends Game with _$StandardGame {
   const StandardGame._();
 
   const factory StandardGame({
@@ -23,16 +23,10 @@ sealed class StandardGame extends Game with _$StandardGame {
   }) = _StandardGame;
 
   @override
-  List<Player> getPlayers() => players.map((e) => Player(name: e.name)).toList();
+  List<Player> get participants => players.map((e) => Player(name: e.name)).toList();
 
   @override
-  DateTime getStartTime() => startTime;
-
-  @override
-  bool isFinished() => finished;
-
-  @override
-  GameType getGameType() => type;
+  GameType get gameType => type;
 
   @override
   Game renamePlayers(List<Player> newPlayers) {

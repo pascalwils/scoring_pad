@@ -145,7 +145,7 @@ void main() {
     await repository.saveGame(newSkullKingGame(startTimeMillis: 1000));
     await Hive.box(gamesBoxName).put('corrupted', 'not a game');
 
-    expect((await repository.getAll()).map((g) => g.getKey()), ['1000']);
+    expect((await repository.getAll()).map((g) => g.key), ['1000']);
   });
 
   test('games are listed from the most recent, removed and restored', () async {
@@ -153,14 +153,14 @@ void main() {
     for (final id in [3000, 1000, 2000]) {
       await repository.saveGame(newSkullKingGame(startTimeMillis: id));
     }
-    expect((await repository.getAll()).map((g) => g.getKey()), ['3000', '2000', '1000']);
+    expect((await repository.getAll()).map((g) => g.key), ['3000', '2000', '1000']);
 
     final undoStack = UndoStack<List<Game>>();
     await repository.removeGames([newSkullKingGame(startTimeMillis: 2000)], undoStack);
-    expect((await repository.getAll()).map((g) => g.getKey()), ['3000', '1000']);
+    expect((await repository.getAll()).map((g) => g.key), ['3000', '1000']);
 
     await repository.undoRemove(undoStack, null);
-    expect((await repository.getAll()).map((g) => g.getKey()), ['3000', '2000', '1000']);
+    expect((await repository.getAll()).map((g) => g.key), ['3000', '2000', '1000']);
   });
 
   test('the favorites survive a restart of the application', () async {

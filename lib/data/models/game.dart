@@ -7,29 +7,26 @@ abstract class Game {
   /// Default constructor
   const Game();
 
-  /// Returns the list of players of this game
-  List<Player> getPlayers();
+  /// The players of this game, without their colors
+  List<Player> get participants;
 
   /// Renames the players and returns a new game with renamed players
   Game renamePlayers(List<Player> newPlayers);
 
-  /// Returns the start time of this game
-  DateTime getStartTime();
+  /// The start time of this game
+  DateTime get startTime;
 
-  /// Returns true if this game is finished, false otherwise
-  bool isFinished();
+  /// True if this game is finished, false otherwise
+  bool get finished;
 
-  /// Returns the type of this game
-  GameType getGameType();
+  /// The type of this game
+  GameType get gameType;
 
-  /// Returns the key that uniquely identifies this game
-  String getKey() {
-    return getStartTime().millisecondsSinceEpoch.toString();
-  }
+  /// The key that uniquely identifies this game
+  String get key => startTime.millisecondsSinceEpoch.toString();
 
   /// Compare this game to another by their start dates
-  int compareTo(Game other) =>
-      getStartTime().millisecondsSinceEpoch.compareTo(other.getStartTime().millisecondsSinceEpoch);
+  int compareTo(Game other) => startTime.millisecondsSinceEpoch.compareTo(other.startTime.millisecondsSinceEpoch);
 
   /// Returns true if the given game is the same as this game, false otherwise
   @override
@@ -38,7 +35,7 @@ abstract class Game {
 
   /// Returns a hashcode for this game
   @override
-  int get hashCode => getStartTime().millisecondsSinceEpoch.hashCode;
+  int get hashCode => startTime.millisecondsSinceEpoch.hashCode;
 }
 
 /// Returns a list of renamed players

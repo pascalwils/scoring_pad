@@ -27,7 +27,7 @@ class FavoriteGamesScreen extends WatchingWidget {
         title: Text(tr.favoriteGames),
         leading: TextButton(onPressed: () => context.pop(), child: const Icon(Icons.arrow_back)),
       ),
-      body: favorites.isEmpty()
+      body: favorites.isEmpty
           ? Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -36,7 +36,7 @@ class FavoriteGamesScreen extends WatchingWidget {
             )
           : ListView.separated(
               padding: const EdgeInsets.all(8),
-              itemCount: favorites.length(),
+              itemCount: favorites.length,
               itemBuilder: (BuildContext context, int index) {
                 var entry = favorites.getFavorite(index);
                 return GameListTile(entry: entry);

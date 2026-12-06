@@ -15,7 +15,7 @@ import 'skull_king_ui_mapper.dart';
 import 'skull_king_ui_tools.dart';
 
 class SkullKingEndScreen extends WatchingWidget {
-  static String path = "skull-king-end";
+  static const String path = "skull-king-end";
 
   const SkullKingEndScreen({super.key});
 

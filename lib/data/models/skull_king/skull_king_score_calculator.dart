@@ -1,4 +1,4 @@
-import 'package:scoring_pad/data/models/skull_king/skull_king_game_parameters.dart';
+import 'skull_king_game_parameters.dart';
 
 import 'skull_king_game.dart';
 import 'skull_king_player_round.dart';

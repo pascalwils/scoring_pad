@@ -193,12 +193,12 @@ void main() {
 
       final finished = await viewModel.endGame.runAsync();
 
-      expect(finished!.isFinished(), isTrue);
+      expect(finished!.finished, isTrue);
       final saved = (await gamesRepository.getAll()).single as SkullKingGame;
       expect(saved.finished, isTrue);
       expect(saved.currentRound, 1);
       expect(currentRepository.state, isNull);
-      expect(manager.currentGame.value!.isInProgress(), isFalse);
+      expect(manager.currentGame.value!.isInProgress, isFalse);
     });
 
     test('ending the game before the last round is possible', () async {

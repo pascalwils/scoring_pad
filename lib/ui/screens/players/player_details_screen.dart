@@ -17,7 +17,7 @@ import 'player_error_displayer.dart';
 import 'players_list_screen.dart';
 
 class PlayerDetailsScreen extends WatchingWidget {
-  static String path = "player-details";
+  static const String path = "player-details";
 
   final String playerName;
 
