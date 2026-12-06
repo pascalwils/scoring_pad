@@ -36,24 +36,12 @@ class ScoreWidget extends StatelessWidget {
     );
   }
 
-  List<Widget> _getScoreRows(
-    BuildContext context,
-    List<PlayerColorScheme> schemes,
-  ) {
-    return state.scores
-        .map((it) => _getScoreRow(context, it, schemes[it.player.colorIndex]))
-        .toList();
+  List<Widget> _getScoreRows(BuildContext context, List<PlayerColorScheme> schemes) {
+    return state.scores.map((it) => _getScoreRow(context, it, schemes[it.player.colorIndex])).toList();
   }
 
-  Widget _getScoreRow(
-    BuildContext context,
-    PlayerScore score,
-    PlayerColorScheme scheme,
-  ) {
-    final textStyle = TextStyle(
-      color: computeColorForText(scheme.text),
-      fontSize: 14,
-    );
+  Widget _getScoreRow(BuildContext context, PlayerScore score, PlayerColorScheme scheme) {
+    final textStyle = TextStyle(color: computeColorForText(scheme.text), fontSize: 14);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       child: Row(

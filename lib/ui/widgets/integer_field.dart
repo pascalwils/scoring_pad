@@ -30,9 +30,7 @@ class IntegerField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: 4),
-      child: Row(
-        children: _buildRow(),
-      ),
+      child: Row(children: _buildRow()),
     );
   }
 

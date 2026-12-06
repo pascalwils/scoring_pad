@@ -78,8 +78,7 @@ void main() {
         GoRoute(path: '/standard-round', builder: (_, _) => const Text('ROUND')),
         GoRoute(
           path: '/select',
-          builder: (_, _) =>
-              PlayersSelectionScreen(gameType: gameType, minPlayers: 2, maxPlayers: 20),
+          builder: (_, _) => PlayersSelectionScreen(gameType: gameType, minPlayers: 2, maxPlayers: 20),
         ),
       ],
     );

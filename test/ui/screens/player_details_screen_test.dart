@@ -33,7 +33,10 @@ void main() {
       Take5GameEngine()
           .createGame(
             const GameParams(
-              players: [GamePlayer(name: "John", colorIndex: 0), GamePlayer(name: "Jane", colorIndex: 1)],
+              players: [
+                GamePlayer(name: "John", colorIndex: 0),
+                GamePlayer(name: "Jane", colorIndex: 1),
+              ],
             ),
           )
           .copyWith(finished: true, currentRound: 1),
@@ -99,10 +102,9 @@ void main() {
 
     await rename(tester, "jane");
 
-    final updateButton = tester.widget<ButtonStyleButton>(find.ancestor(
-      of: find.text("Update"),
-      matching: find.bySubtype<ButtonStyleButton>(),
-    ));
+    final updateButton = tester.widget<ButtonStyleButton>(
+      find.ancestor(of: find.text("Update"), matching: find.bySubtype<ButtonStyleButton>()),
+    );
     expect(updateButton.onPressed, isNull);
   });
 

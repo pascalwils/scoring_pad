@@ -6,10 +6,7 @@ import 'package:scoring_pad/common/logger.dart';
 /// Runs [body], and returns what it printed
 List<String> capturePrint(void Function() body) {
   final printed = <String>[];
-  runZoned(
-    body,
-    zoneSpecification: ZoneSpecification(print: (self, parent, zone, line) => printed.add(line)),
-  );
+  runZoned(body, zoneSpecification: ZoneSpecification(print: (self, parent, zone, line) => printed.add(line)));
   return printed;
 }
 

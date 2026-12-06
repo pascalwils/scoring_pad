@@ -77,24 +77,29 @@ void main() {
     });
 
     test('finishGame keeps the played current round', () {
-      var game = _newGame(GameType.take5).copyWith(rounds: [
-        [8],
-        [0],
-      ]);
+      var game = _newGame(GameType.take5).copyWith(
+        rounds: [
+          [8],
+          [0],
+        ],
+      );
       final finished = StandardGameUiMapper.finishGame(game, canEndCurrentRound: true)!;
       expect(finished.finished, isTrue);
       expect(finished.currentRound, 1);
       expect(finished.rounds[0], [8]);
-      final toto = StandardGameUiTools.computeScoresFromGame(finished).scores.firstWhere((s) => s.player.name == "toto");
+      final toto = StandardGameUiTools.computeScoresFromGame(finished).scores
+          .firstWhere((s) => s.player.name == "toto");
       expect(toto.scores, [0, 8]);
     });
 
     test('finishGame drops an empty round that has just been started', () {
       final game = StandardGameUiMapper.addNewRound(
-        _newGame(GameType.take5).copyWith(rounds: [
-          [8],
-          [2],
-        ]),
+        _newGame(GameType.take5).copyWith(
+          rounds: [
+            [8],
+            [2],
+          ],
+        ),
       );
       final finished = StandardGameUiMapper.finishGame(game, canEndCurrentRound: true)!;
       expect(finished.finished, isTrue);

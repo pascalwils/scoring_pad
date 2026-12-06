@@ -1,4 +1,3 @@
-
 import '../../data/models/favorites.dart';
 import '../../data/models/game_type.dart';
 

@@ -37,26 +37,34 @@ void main() {
   group('options of a new game', () {
     test('the expansion pack is off by default', () async {
       await setPreferences({});
-      expect(SkullKingGameEngine().createGame(const GameParams(players: skullKingPlayers)).parameters.expansionPack2025, isFalse);
+      expect(
+        SkullKingGameEngine().createGame(const GameParams(players: skullKingPlayers)).parameters.expansionPack2025,
+        isFalse,
+      );
     });
 
     test('the expansion pack is taken from the settings with the rules since 2021', () async {
       await setPreferences({sk2025ExpansionPackPrefKey: true});
-      expect(SkullKingGameEngine().createGame(const GameParams(players: skullKingPlayers)).parameters.expansionPack2025, isTrue);
+      expect(
+        SkullKingGameEngine().createGame(const GameParams(players: skullKingPlayers)).parameters.expansionPack2025,
+        isTrue,
+      );
     });
 
     test('the expansion pack does not apply to the initial rules, even if its setting is still on', () async {
       await setPreferences({sk2025ExpansionPackPrefKey: true, skRulesPrefKey: SkullKingRules.initial.name});
-      expect(SkullKingGameEngine().createGame(const GameParams(players: skullKingPlayers)).parameters.expansionPack2025, isFalse);
+      expect(
+        SkullKingGameEngine().createGame(const GameParams(players: skullKingPlayers)).parameters.expansionPack2025,
+        isFalse,
+      );
     });
   });
   group('maximum number of cards of a new game', () {
     List<GamePlayer> players(int nb) => [for (int i = 0; i < nb; i++) GamePlayer(name: 'p$i', colorIndex: i)];
-    int maxNbCards(int nbPlayers, {int? chosen}) =>
-        SkullKingGameEngine()
-            .createGame(SkullKingGameParams(players: players(nbPlayers), maxNbCards: chosen))
-            .parameters
-            .maxNbCards;
+    int maxNbCards(int nbPlayers, {int? chosen}) => SkullKingGameEngine()
+        .createGame(SkullKingGameParams(players: players(nbPlayers), maxNbCards: chosen))
+        .parameters
+        .maxNbCards;
 
     test('is chosen with more than six players', () async {
       await setPreferences({});

@@ -133,10 +133,7 @@ void main() {
       expect(calculator.getScoreForRound(skullKingRound(bids: 2, won: 3, others: adjustment), 4), 20 + 30);
       expect(calculator.getScoreForRound(skullKingRound(bids: 2, won: 4, others: adjustment), 4), 0 + 30);
       // The cannonball: nothing but a direct hit, but the adjustment stays
-      expect(
-        calculator.getScoreForRound(skullKingRound(bids: 2, won: 3, cannonball: true, others: adjustment), 4),
-        30,
-      );
+      expect(calculator.getScoreForRound(skullKingRound(bids: 2, won: 3, cannonball: true, others: adjustment), 4), 30);
       expect(
         calculator.getScoreForRound(skullKingRound(bids: 2, won: 2, cannonball: true, others: adjustment), 4),
         60 + 30,
@@ -146,7 +143,10 @@ void main() {
     test("with the Rascal's scoring it can remove points on a missed round", () {
       final calculator = Since2021RascalSkullKingScoreCalculator(cannonballEnabled: false);
       expect(calculator.getScoreForRound(skullKingRound(bids: 2, won: 4, others: {F.adjustment: -20}), 4), -20);
-      expect(calculator.getScoreForRound(skullKingRound(bids: 2, won: 4, others: {F.adjustment: -20, F.rascalBid: 10}), 4), -30);
+      expect(
+        calculator.getScoreForRound(skullKingRound(bids: 2, won: 4, others: {F.adjustment: -20, F.rascalBid: 10}), 4),
+        -30,
+      );
     });
   });
 

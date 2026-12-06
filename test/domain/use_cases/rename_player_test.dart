@@ -16,15 +16,15 @@ class FailingGamesRepository extends FakeGamesRepository {
   Future<void> renamePlayer(Pair<Player> pairOfPlayers) async => throw StateError('disk full');
 }
 
-Game _game(int id, List<String> names) =>
-    Take5GameEngine()
-        .createGame(
-          GameParams(players: [for (int i = 0; i < names.length; i++) GamePlayer(name: names[i], colorIndex: i)]),
-        )
-        .copyWith(startTime: DateTime.fromMillisecondsSinceEpoch(id), finished: true);
+Game _game(int id, List<String> names) => Take5GameEngine()
+    .createGame(
+      GameParams(
+        players: [for (int i = 0; i < names.length; i++) GamePlayer(name: names[i], colorIndex: i)],
+      ),
+    )
+    .copyWith(startTime: DateTime.fromMillisecondsSinceEpoch(id), finished: true);
 
-Matcher _invalidName(PlayerNameError error) =>
-    isA<InvalidPlayerNameException>().having((e) => e.error, 'error', error);
+Matcher _invalidName(PlayerNameError error) => isA<InvalidPlayerNameException>().having((e) => e.error, 'error', error);
 
 void main() {
   late FakePlayersRepository players;

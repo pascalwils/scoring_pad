@@ -26,7 +26,11 @@ void main() {
   test('load empty players', () async {
     final repository = MockPlayersRepository();
     when(repository.getAll()).thenAnswer((_) async => []);
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     final result = await manager.loadAll.runAsync();
     expect(result, isEmpty);
   });
@@ -34,7 +38,11 @@ void main() {
   test('load all players', () async {
     final repository = MockPlayersRepository();
     when(repository.getAll()).thenAnswer((_) async => [Player(name: "John")]);
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     final result = await manager.loadAll.runAsync();
     expect(result, hasLength(1));
     expect(result.first.name, "John");
@@ -43,7 +51,11 @@ void main() {
 
   test('add a player', () async {
     final repository = FakePlayersRepository();
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     expect(manager.players.value, isEmpty);
     await manager.add.runAsync(Player(name: "Jane"));
     expect(manager.players.value, hasLength(1));
@@ -53,7 +65,11 @@ void main() {
   test('remove an unknon player', () async {
     final repository = FakePlayersRepository();
     await repository.add(Player(name: "John"));
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     await manager.remove.runAsync(Player(name: "Jane"));
     expect(manager.players.value, hasLength(1));
     expect(manager.players.value.first.name, "John");
@@ -62,7 +78,11 @@ void main() {
   test('remove a player', () async {
     final repository = FakePlayersRepository();
     await repository.add(Player(name: "John"));
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     await manager.remove.runAsync(Player(name: "John"));
     expect(manager.players.value, isEmpty);
   });
@@ -70,7 +90,11 @@ void main() {
   test('rename a player', () async {
     final repository = FakePlayersRepository();
     await repository.add(Player(name: "John"));
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     await manager.rename.runAsync(Pair(Player(name: "John"), Player(name: "Jane")));
     expect(manager.players.value, hasLength(1));
     expect(manager.players.value.first.name, "Jane");
@@ -78,7 +102,11 @@ void main() {
 
   test('add a player trims its name', () async {
     final repository = FakePlayersRepository();
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     await manager.add.runAsync(Player(name: "  Jane "));
     expect(manager.players.value.single.name, "Jane");
   });
@@ -86,7 +114,11 @@ void main() {
   test('add a player with an existing name is refused', () async {
     final repository = FakePlayersRepository();
     await repository.add(Player(name: "John"));
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     // Like the screens do: a local error handler must exist
     manager.add.errors.listen((error, _) {});
     await expectLater(
@@ -98,7 +130,11 @@ void main() {
 
   test('add a player with the reserved name is refused', () async {
     final repository = FakePlayersRepository();
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     manager.add.errors.listen((error, _) {});
     await expectLater(
       manager.add.runAsync(Player(name: "__")),
@@ -111,7 +147,11 @@ void main() {
     final repository = FakePlayersRepository();
     await repository.add(Player(name: "john"));
     await repository.add(Player(name: "Jane"));
-    final manager = PlayerManager(repository, MockComputePlayerStatistics(), RenamePlayer(repository, FakeGamesRepository()));
+    final manager = PlayerManager(
+      repository,
+      MockComputePlayerStatistics(),
+      RenamePlayer(repository, FakeGamesRepository()),
+    );
     await manager.loadAll.runAsync();
 
     expect(manager.validateName("John", renaming: Player(name: "john")), isNull);

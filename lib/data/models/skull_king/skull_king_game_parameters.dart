@@ -19,6 +19,7 @@ abstract class SkullKingGameParameters with _$SkullKingGameParameters {
     @Default(false) bool rascalScore,
     @Default(false) bool rascalCannonball,
     @Default(false) bool expansionPack2025,
+
     /// Number of cards that can be dealt to a player at most: the rounds of more cards are played with this number
     @Default(SkullKingGameParameters.nbMaxCards) int maxNbCards,
   }) = _SkullKingGameParameters;

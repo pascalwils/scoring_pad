@@ -88,11 +88,7 @@ class SkullKingUiMapper {
     int newValue,
   ) {
     final round = roundData.players[playerIndex].round;
-    return _withPlayerRound(
-      roundData,
-      playerIndex,
-      round.copyWith(fields: {...round.fields, field: newValue}),
-    );
+    return _withPlayerRound(roundData, playerIndex, round.copyWith(fields: {...round.fields, field: newValue}));
   }
 
   static SkullKingRoundData updateCannonBall(SkullKingRoundData roundData, int playerIndex, bool newValue) {
@@ -101,7 +97,11 @@ class SkullKingUiMapper {
   }
 
   /// Replaces the round of a player, and computes again the score of the round and the number of tricks won
-  static SkullKingRoundData _withPlayerRound(SkullKingRoundData roundData, int playerIndex, SkullKingPlayerRound round) {
+  static SkullKingRoundData _withPlayerRound(
+    SkullKingRoundData roundData,
+    int playerIndex,
+    SkullKingPlayerRound round,
+  ) {
     final calculator = getSkullKingScoreCalculator(roundData.parameters);
     final players = List<SkullKingPlayerRoundState>.from(roundData.players);
     players[playerIndex] = players[playerIndex].copyWith(

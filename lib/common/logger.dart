@@ -6,7 +6,9 @@ import 'package:talker/talker.dart';
 /// A disabled logger writes nothing: no console output (the logs contain names of players, and the console
 /// of a device can be read), and nothing kept in memory.
 Talker createTalker({required bool enabled}) {
-  return Talker(settings: TalkerSettings(enabled: enabled, useConsoleLogs: enabled, useHistory: enabled));
+  return Talker(
+    settings: TalkerSettings(enabled: enabled, useConsoleLogs: enabled, useHistory: enabled),
+  );
 }
 
 /// The logger of the application: a single instance, shared by all the code.

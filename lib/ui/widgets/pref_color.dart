@@ -10,14 +10,7 @@ class PrefColor extends StatelessWidget {
   static const int defaultColor = 0xffffffff;
   static const double circleDiameter = 32;
 
-  const PrefColor({
-    super.key,
-    this.title,
-    required this.pref,
-    this.subtitle,
-    this.onChange,
-    this.disabled,
-  });
+  const PrefColor({super.key, this.title, required this.pref, this.subtitle, this.onChange, this.disabled});
 
   final Widget? title;
 
@@ -35,18 +28,13 @@ class PrefColor extends StatelessWidget {
       pref: pref,
       title: title,
       subtitle: subtitle,
-      onChange: onChange == null
-          ? null
-          : (v) => onChange!(Color(v ?? defaultColor)),
+      onChange: onChange == null ? null : (v) => onChange!(Color(v ?? defaultColor)),
       disabled: disabled,
       onTap: _tap,
       builder: (c, v) => Container(
         width: circleDiameter,
         height: circleDiameter,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(v ?? defaultColor),
-        ),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: Color(v ?? defaultColor)),
       ),
     );
   }

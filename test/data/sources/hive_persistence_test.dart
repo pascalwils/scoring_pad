@@ -1,5 +1,6 @@
 import 'package:scoring_pad/game_engines/game_params.dart';
 import 'package:scoring_pad/game_engines/take5_game_engine.dart';
+
 import 'dart:io';
 
 import 'package:command_it/command_it.dart';
@@ -63,7 +64,12 @@ void main() {
         rascalCannonball: true,
       ),
     );
-    game = withRound(game, 0, 0, skullKingRound(bids: 2, won: 2, cannonball: true, others: {F.skullKing: 1, F.adjustment: -20}));
+    game = withRound(
+      game,
+      0,
+      0,
+      skullKingRound(bids: 2, won: 2, cannonball: true, others: {F.skullKing: 1, F.adjustment: -20}),
+    );
     game = withRound(game, 1, 1, skullKingRound(bids: 1, won: 3, cannonball: false, others: {F.rascalBid: 10}));
     return game.copyWith(currentRound: 2);
   }
@@ -111,8 +117,9 @@ void main() {
   });
 
   test('a standard game survives a restart of the application', () async {
-    final game =
-        Take5GameEngine().createGame(GameParams(players: skullKingPlayers)).copyWith(
+    final game = Take5GameEngine()
+        .createGame(GameParams(players: skullKingPlayers))
+        .copyWith(
           currentRound: 1,
           finished: true,
           rounds: [

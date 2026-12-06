@@ -41,12 +41,7 @@ class StandardGameEndScreen extends WatchingWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
-                  getWinnersMessage(
-                    getWinnerNames(state),
-                    tr,
-                    winner: tr.winnerMessage,
-                    tied: tr.tiedWinnersMessage,
-                  ),
+                  getWinnersMessage(getWinnerNames(state), tr, winner: tr.winnerMessage, tied: tr.tiedWinnersMessage),
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
@@ -101,5 +96,4 @@ class StandardGameEndScreen extends WatchingWidget {
 
     return result;
   }
-
 }

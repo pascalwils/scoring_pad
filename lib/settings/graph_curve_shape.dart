@@ -10,9 +10,6 @@ enum GraphCurveShape {
 
   static GraphCurveShape fromPreferences(BuildContext context) {
     final name = PrefService.of(context).get(graphCurveShapePrefKey);
-    return GraphCurveShape.values.firstWhere(
-      (e) => e.name == name,
-      orElse: () => GraphCurveShape.curved,
-    );
+    return GraphCurveShape.values.firstWhere((e) => e.name == name, orElse: () => GraphCurveShape.curved);
   }
 }

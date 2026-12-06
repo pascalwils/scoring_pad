@@ -8,9 +8,7 @@ part 'skull_king_player_game.freezed.dart';
 abstract class SkullKingPlayerGame with _$SkullKingPlayerGame {
   const SkullKingPlayerGame._();
 
-  const factory SkullKingPlayerGame({
-    required List<SkullKingPlayerRound> rounds,
-  }) = _SkullKingPlayerGame;
+  const factory SkullKingPlayerGame({required List<SkullKingPlayerRound> rounds}) = _SkullKingPlayerGame;
 
   SkullKingPlayerRound getRound(int index) => rounds[index];
 }

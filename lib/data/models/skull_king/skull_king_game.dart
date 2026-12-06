@@ -55,8 +55,9 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
   }) => rules == SkullKingRules.since2021 && mode != SkullKingGameMode.swiftNSalty && nbPlayers > nbPlayersWithAllCards;
 
   /// The number of cards that is proposed when it can be chosen: nine with eight players or more
-  static int getDefaultMaxNbCards(int nbPlayers) =>
-      nbPlayers > nbMaxPlayersOldRules + 1 ? SkullKingGameParameters.nbMaxCards - 1 : SkullKingGameParameters.nbMaxCards;
+  static int getDefaultMaxNbCards(int nbPlayers) => nbPlayers > nbMaxPlayersOldRules + 1
+      ? SkullKingGameParameters.nbMaxCards - 1
+      : SkullKingGameParameters.nbMaxCards;
 
   static int getNbMaxPlayers(SkullKingRules rules) => switch (rules) {
     SkullKingRules.initial => nbMaxPlayersOldRules,
@@ -73,11 +74,11 @@ abstract class SkullKingGame extends Game with _$SkullKingGame {
   }
 
   int nbWon(int roundIndex) {
-    if(roundIndex < 0 || roundIndex >= playerGames[0].rounds.length) {
+    if (roundIndex < 0 || roundIndex >= playerGames[0].rounds.length) {
       return 0;
     }
     int result = 0;
-    for(var game in playerGames) {
+    for (var game in playerGames) {
       result += game.rounds[roundIndex].getValue(SkullKingRoundField.won);
     }
     return result;

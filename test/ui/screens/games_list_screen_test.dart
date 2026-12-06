@@ -34,7 +34,12 @@ void main() {
     }
     di.registerSingleton<GamesManager>(GamesManager(gamesRepository));
     di.registerSingleton<CurrentGameManager>(
-      CurrentGameManager(currentRepository, gamesRepository, StartGame(currentRepository), ResumeGame(currentRepository)),
+      CurrentGameManager(
+        currentRepository,
+        gamesRepository,
+        StartGame(currentRepository),
+        ResumeGame(currentRepository),
+      ),
     );
   });
 
@@ -54,8 +59,10 @@ void main() {
         // What the system gives through MediaQuery: the 12 or 24 hour clock chosen in its settings
         builder: use24Hour == null
             ? null
-            : (context, child) =>
-                  MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: use24Hour), child: child!),
+            : (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: use24Hour),
+                child: child!,
+              ),
         localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
         supportedLocales: AppLocalizations.supportedLocales,
       ),

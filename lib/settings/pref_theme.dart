@@ -10,9 +10,6 @@ enum PrefTheme {
 
   static PrefTheme fromPreferences(BuildContext context) {
     final name = PrefService.of(context).get(uiThemePrefKey);
-    return PrefTheme.values.firstWhere(
-          (e) => e.name == name,
-      orElse: () => PrefTheme.system,
-    );
+    return PrefTheme.values.firstWhere((e) => e.name == name, orElse: () => PrefTheme.system);
   }
 }

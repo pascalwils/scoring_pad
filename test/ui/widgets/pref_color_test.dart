@@ -23,7 +23,9 @@ void main() {
           localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: PrefPage(children: [PrefColor(title: const Text('Theme color'), pref: prefKey)]),
+            body: PrefPage(
+              children: [PrefColor(title: const Text('Theme color'), pref: prefKey)],
+            ),
           ),
         ),
       ),

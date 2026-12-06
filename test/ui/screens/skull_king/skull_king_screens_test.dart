@@ -225,10 +225,7 @@ void main() {
         expect(find.text(text), findsNothing, reason: text);
       }
 
-      await startGame(
-        tester,
-        newSkullKingGame(parameters: _rules2021.copyWith(expansionPack2025: true)),
-      );
+      await startGame(tester, newSkullKingGame(parameters: _rules2021.copyWith(expansionPack2025: true)));
       await tester.tap(find.text(tr.skBonusPoints).first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

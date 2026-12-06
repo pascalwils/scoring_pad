@@ -23,9 +23,7 @@ class DefaultDismissible extends WatchingWidget {
   Widget build(BuildContext context) {
     final enabled = watch(statusHolder).value;
     final scheme = Theme.of(context).colorScheme.dismissibleScheme;
-    final background = enabled
-        ? scheme.enabledBackground
-        : scheme.disabledBackground;
+    final background = enabled ? scheme.enabledBackground : scheme.disabledBackground;
     final iconColor = computeColorForText(background);
 
     return Dismissible(

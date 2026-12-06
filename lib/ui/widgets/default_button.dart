@@ -108,99 +108,39 @@ class DefaultButton extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (styleEnum) {
       case StyleEnum.elevated:
-        final style = ElevatedButton.styleFrom(
-          elevation: 0,
-          padding: padding,
-        );
+        final style = ElevatedButton.styleFrom(elevation: 0, padding: padding);
         if (icon != null) {
-          return ElevatedButton.icon(
-            style: style,
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          );
+          return ElevatedButton.icon(style: style, onPressed: onPressed, icon: Icon(icon), label: Text(label));
         }
-        return ElevatedButton(
-          style: style,
-          onPressed: onPressed,
-          child: Text(label),
-        );
+        return ElevatedButton(style: style, onPressed: onPressed, child: Text(label));
 
       case StyleEnum.filled:
-        final style = FilledButton.styleFrom(
-          elevation: 0,
-          padding: padding,
-        );
+        final style = FilledButton.styleFrom(elevation: 0, padding: padding);
         if (icon != null) {
-          return FilledButton.icon(
-            style: style,
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          );
+          return FilledButton.icon(style: style, onPressed: onPressed, icon: Icon(icon), label: Text(label));
         }
-        return FilledButton(
-          style: style,
-          onPressed: onPressed,
-          child: Text(label),
-        );
+        return FilledButton(style: style, onPressed: onPressed, child: Text(label));
 
       case StyleEnum.filledTonal:
-        final style = FilledButton.styleFrom(
-          elevation: 0,
-          padding: padding,
-        );
+        final style = FilledButton.styleFrom(elevation: 0, padding: padding);
         if (icon != null) {
-          return FilledButton.tonalIcon(
-            style: style,
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          );
+          return FilledButton.tonalIcon(style: style, onPressed: onPressed, icon: Icon(icon), label: Text(label));
         }
-        return FilledButton.tonal(
-          style: style,
-          onPressed: onPressed,
-          child: Text(label),
-        );
+        return FilledButton.tonal(style: style, onPressed: onPressed, child: Text(label));
 
       case StyleEnum.outlined:
-        final style = OutlinedButton.styleFrom(
-          elevation: 0,
-          padding: padding,
-        );
+        final style = OutlinedButton.styleFrom(elevation: 0, padding: padding);
         if (icon != null) {
-          return OutlinedButton.icon(
-            style: style,
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          );
+          return OutlinedButton.icon(style: style, onPressed: onPressed, icon: Icon(icon), label: Text(label));
         }
-        return OutlinedButton(
-          style: style,
-          onPressed: onPressed,
-          child: Text(label),
-        );
+        return OutlinedButton(style: style, onPressed: onPressed, child: Text(label));
 
       case StyleEnum.text:
-        final style = TextButton.styleFrom(
-          elevation: 0,
-          padding: padding,
-        );
+        final style = TextButton.styleFrom(elevation: 0, padding: padding);
         if (icon != null) {
-          return TextButton.icon(
-            style: style,
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          );
+          return TextButton.icon(style: style, onPressed: onPressed, icon: Icon(icon), label: Text(label));
         }
-        return TextButton(
-          style: style,
-          onPressed: onPressed,
-          child: Text(label),
-        );
+        return TextButton(style: style, onPressed: onPressed, child: Text(label));
     }
   }
 }

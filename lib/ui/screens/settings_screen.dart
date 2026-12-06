@@ -34,24 +34,14 @@ class SettingsScreen extends WatchingWidget {
           PrefTitle(title: Text(tr.prefTitleAppearance)),
           PrefDialogButton(
             title: Text(tr.prefLanguage),
-            subtitle: Text(
-              PrefLocale.fromPreferences(context).getTranslation(tr),
-            ),
+            subtitle: Text(PrefLocale.fromPreferences(context).getTranslation(tr)),
             dialog: PrefDialog(
               title: Text(tr.prefLanguage),
               cancel: Text(tr.cancel),
               submit: Text(tr.ok),
               children: [
-                PrefRadio(
-                  title: Text(tr.languageEnglish),
-                  value: PrefLocale.english.getId(),
-                  pref: localePrefKey,
-                ),
-                PrefRadio(
-                  title: Text(tr.languageFrench),
-                  value: PrefLocale.french.getId(),
-                  pref: localePrefKey,
-                ),
+                PrefRadio(title: Text(tr.languageEnglish), value: PrefLocale.english.getId(), pref: localePrefKey),
+                PrefRadio(title: Text(tr.languageFrench), value: PrefLocale.french.getId(), pref: localePrefKey),
               ],
             ),
           ),
@@ -63,21 +53,9 @@ class SettingsScreen extends WatchingWidget {
               cancel: Text(tr.cancel),
               submit: Text(tr.ok),
               children: [
-                PrefRadio(
-                  title: Text(tr.systemTheme),
-                  value: PrefTheme.system.name,
-                  pref: uiThemePrefKey,
-                ),
-                PrefRadio(
-                  title: Text(tr.lightTheme),
-                  value: PrefTheme.light.name,
-                  pref: uiThemePrefKey,
-                ),
-                PrefRadio(
-                  title: Text(tr.darkTheme),
-                  value: PrefTheme.dark.name,
-                  pref: uiThemePrefKey,
-                ),
+                PrefRadio(title: Text(tr.systemTheme), value: PrefTheme.system.name, pref: uiThemePrefKey),
+                PrefRadio(title: Text(tr.lightTheme), value: PrefTheme.light.name, pref: uiThemePrefKey),
+                PrefRadio(title: Text(tr.darkTheme), value: PrefTheme.dark.name, pref: uiThemePrefKey),
               ],
             ),
           ),
@@ -85,9 +63,7 @@ class SettingsScreen extends WatchingWidget {
           PrefTitle(title: Text(tr.prefTitleGraph)),
           PrefDialogButton(
             title: Text(tr.graphCurveShape),
-            subtitle: Text(
-              GraphCurveShape.fromPreferences(context).getName(tr),
-            ),
+            subtitle: Text(GraphCurveShape.fromPreferences(context).getName(tr)),
             dialog: PrefDialog(
               title: Text(tr.graphCurveShape),
               cancel: Text(tr.cancel),

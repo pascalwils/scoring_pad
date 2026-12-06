@@ -16,10 +16,7 @@ enum GraphCurveShape {
 
   static GraphCurveShape fromPreferences(BuildContext context) {
     final name = PrefService.of(context).get(graphCurveShapePrefKey);
-    return GraphCurveShape.values.firstWhere(
-      (e) => e.name == name,
-      orElse: () => GraphCurveShape.curved,
-    );
+    return GraphCurveShape.values.firstWhere((e) => e.name == name, orElse: () => GraphCurveShape.curved);
   }
 }
 
@@ -47,12 +44,7 @@ class ScoreGraphWidget extends StatelessWidget {
     }
     final (minY, maxY) = _getYBounds();
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 8.0,
-        right: 24.0,
-        top: 24.0,
-        bottom: 16.0,
-      ),
+      padding: const EdgeInsets.only(left: 8.0, right: 24.0, top: 24.0, bottom: 16.0),
       child: LineChart(
         LineChartData(
           gridData: FlGridData(
@@ -62,9 +54,7 @@ class ScoreGraphWidget extends StatelessWidget {
           ),
           titlesData: _getTitlesData(),
           borderData: _getBorderData(),
-          lineBarsData: _getLineBarsData(
-            GraphCurveShape.fromPreferences(context),
-          ),
+          lineBarsData: _getLineBarsData(GraphCurveShape.fromPreferences(context)),
           lineTouchData: lineTouchData,
           minX: 0,
           maxX: _getMaxX(),
@@ -86,11 +76,7 @@ class ScoreGraphWidget extends StatelessWidget {
       width = 2.0;
       dashes = null;
     }
-    return FlLine(
-      color: graphScheme.gridColor,
-      strokeWidth: width,
-      dashArray: dashes,
-    );
+    return FlLine(color: graphScheme.gridColor, strokeWidth: width, dashArray: dashes);
   }
 
   FlTitlesData _getTitlesData() {
@@ -99,11 +85,7 @@ class ScoreGraphWidget extends StatelessWidget {
       rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
       topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
       leftTitles: AxisTitles(
-        sideTitles: SideTitles(
-          getTitlesWidget: _leftTitleWidgets,
-          showTitles: true,
-          reservedSize: 40,
-        ),
+        sideTitles: SideTitles(getTitlesWidget: _leftTitleWidgets, showTitles: true, reservedSize: 40),
       ),
     );
   }
@@ -128,12 +110,8 @@ class ScoreGraphWidget extends StatelessWidget {
     );
   }
 
-  SideTitles get bottomTitles => SideTitles(
-    showTitles: true,
-    reservedSize: 20,
-    interval: 1,
-    getTitlesWidget: _bottomTitleWidgets,
-  );
+  SideTitles get bottomTitles =>
+      SideTitles(showTitles: true, reservedSize: 20, interval: 1, getTitlesWidget: _bottomTitleWidgets);
 
   FlBorderData _getBorderData() => FlBorderData(
     show: true,
@@ -179,20 +157,12 @@ class ScoreGraphWidget extends StatelessWidget {
 
   LineTooltipItem? _getTooltipItem(LineBarSpot touchedSpot) {
     final val = touchedSpot.y.toInt();
-    final style = TextStyle(
-      fontWeight: FontWeight.bold,
-      fontSize: 12,
-      color: touchedSpot.bar.color ?? Colors.white,
-    );
+    final style = TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: touchedSpot.bar.color ?? Colors.white);
     return LineTooltipItem("$val", style);
   }
 
   List<FlSpot> _getSpots(List<int> scores) {
-    return scores
-        .asMap()
-        .entries
-        .map((it) => FlSpot(it.key.toDouble(), it.value.toDouble()))
-        .toList();
+    return scores.asMap().entries.map((it) => FlSpot(it.key.toDouble(), it.value.toDouble())).toList();
   }
 
   bool get _hasPoints => scores.any((it) => it.scores.isNotEmpty);

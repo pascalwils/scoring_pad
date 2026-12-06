@@ -52,12 +52,7 @@ class SkullKingEndScreen extends WatchingWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
-                  getWinnersMessage(
-                    getWinnerNames(state),
-                    tr,
-                    winner: tr.skEndMessage,
-                    tied: tr.skTiedEndMessage,
-                  ),
+                  getWinnersMessage(getWinnerNames(state), tr, winner: tr.skEndMessage, tied: tr.skTiedEndMessage),
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),

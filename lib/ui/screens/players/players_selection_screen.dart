@@ -68,9 +68,7 @@ class PlayersSelectionScreen extends WatchingWidget {
                       }
                       try {
                         // Wait for the game to exist before showing the round screen
-                        await di.get<CurrentGameManager>().startGame.runAsync(
-                          StartGameParams(gameType, gameParams),
-                        );
+                        await di.get<CurrentGameManager>().startGame.runAsync(StartGameParams(gameType, gameParams));
                       } catch (e) {
                         talker.error("Unable to start the game $gameType", e);
                         return;

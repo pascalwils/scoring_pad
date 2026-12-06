@@ -32,11 +32,7 @@ void main() {
     await tester.pumpWidget(
       PrefService(
         service: PrefServiceCache(
-          defaults: {
-            uiThemePrefKey: 'dark',
-            uiColorPrefKey: 0xff2196f3,
-            localePrefKey: language.getId(),
-          },
+          defaults: {uiThemePrefKey: 'dark', uiColorPrefKey: 0xff2196f3, localePrefKey: language.getId()},
         ),
         child: const MyApp(),
       ),

@@ -35,9 +35,12 @@ class StandardGameUiMapper {
 
   /// Starts a new round: every player gets a new score slot set to 0.
   static StandardGame addNewRound(StandardGame game) {
-    return game.copyWith(currentRound: game.currentRound + 1, rounds: [
-      for (final playerRounds in game.rounds) [...playerRounds, 0],
-    ]);
+    return game.copyWith(
+      currentRound: game.currentRound + 1,
+      rounds: [
+        for (final playerRounds in game.rounds) [...playerRounds, 0],
+      ],
+    );
   }
 
   /// Returns true if nobody scored anything in the current round.
@@ -58,9 +61,7 @@ class StandardGameUiMapper {
       // Drop the round that has just been started but never played
       return game.copyWith(
         finished: true,
-        rounds: [
-          for (final playerRounds in game.rounds) playerRounds.sublist(0, playerRounds.length - 1),
-        ],
+        rounds: [for (final playerRounds in game.rounds) playerRounds.sublist(0, playerRounds.length - 1)],
       );
     }
     return game.copyWith(finished: true, currentRound: game.currentRound + 1);

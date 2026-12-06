@@ -17,11 +17,7 @@ SkullKingPlayerRound skullKingRound({
   Map<SkullKingRoundField, int> others = const {},
   bool? cannonball,
 }) => SkullKingPlayerRound(
-  fields: {
-    if (bids != 0) SkullKingRoundField.bids: bids,
-    if (won != 0) SkullKingRoundField.won: won,
-    ...others,
-  },
+  fields: {if (bids != 0) SkullKingRoundField.bids: bids, if (won != 0) SkullKingRoundField.won: won, ...others},
   cannonball: cannonball,
 );
 

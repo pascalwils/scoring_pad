@@ -27,17 +27,11 @@ mixin Pubspec {
 
   static const versionIsPreRelease = false;
 
-  static const environment = <dynamic, dynamic>{
-    'sdk': '^3.13.0',
-  };
+  static const environment = <dynamic, dynamic>{'sdk': '^3.13.0'};
 
   static const dependencies = <dynamic, dynamic>{
-    'flutter': <dynamic, dynamic>{
-      'sdk': 'flutter',
-    },
-    'flutter_localizations': <dynamic, dynamic>{
-      'sdk': 'flutter',
-    },
+    'flutter': <dynamic, dynamic>{'sdk': 'flutter'},
+    'flutter_localizations': <dynamic, dynamic>{'sdk': 'flutter'},
     'material_ui': '^1.11.1',
     'watch_it': '^2.2.0',
     'get_it': '^9.0.5',
@@ -79,9 +73,7 @@ mixin Pubspec {
   };
 
   static const dev_dependencies = <dynamic, dynamic>{
-    'flutter_test': <dynamic, dynamic>{
-      'sdk': 'flutter',
-    },
+    'flutter_test': <dynamic, dynamic>{'sdk': 'flutter'},
     'flutter_lints': '^6.0.0',
     'flutter_launcher_icons': '^0.14.4',
     'pubspec_extract': '^2.0.5',
@@ -96,21 +88,12 @@ mixin Pubspec {
     'image_path': 'dev_assets/launcher_icon.png',
     'adaptive_icon_foreground': 'dev_assets/adaptive_launcher_icon.png',
     'adaptive_icon_background': '#DBDBDB',
-    'macos': <dynamic, dynamic>{
-      'generate': true,
-      'image_path': 'dev_assets/launcher_icon.png',
-    },
+    'macos': <dynamic, dynamic>{'generate': true, 'image_path': 'dev_assets/launcher_icon.png'},
   };
 
   static const flutter = <dynamic, dynamic>{
     'generate': true,
     'uses-material-design': true,
-    'assets': <dynamic>[
-      'assets/icons/',
-      'assets/game-icons/',
-      'assets/rules/',
-      'README.md',
-      'README.fr.md',
-    ],
+    'assets': <dynamic>['assets/icons/', 'assets/game-icons/', 'assets/rules/', 'README.md', 'README.fr.md'],
   };
 }

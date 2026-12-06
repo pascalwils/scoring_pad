@@ -17,9 +17,12 @@ class ButtonsMenu extends StatelessWidget {
   final double buttonSpacing;
   final double buttonWidth;
 
-  const ButtonsMenu(List<ButtonsMenuItem> entries,
-      {super.key, this.buttonWidth = defaultButtonWidth, this.buttonSpacing = defaultButtonSpacing})
-      : _entries = entries;
+  const ButtonsMenu(
+    List<ButtonsMenuItem> entries, {
+    super.key,
+    this.buttonWidth = defaultButtonWidth,
+    this.buttonSpacing = defaultButtonSpacing,
+  }) : _entries = entries;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class ButtonsMenu extends StatelessWidget {
                 label: entry.title,
                 styleEnum: entry.style,
               ),
-            )
+            ),
         ],
       ),
     );

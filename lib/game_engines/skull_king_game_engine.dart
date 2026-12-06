@@ -77,7 +77,10 @@ class SkullKingGameEngine extends GameEngine<SkullKingGame> {
       rascalCannonball: rascalScore && pref.get(skRascalCannonballPrefKey),
       expansionPack2025: since2021 && pref.get(sk2025ExpansionPackPrefKey),
       maxNbCards: cardsCanBeLimited
-          ? (maxNbCards ?? SkullKingGame.getDefaultMaxNbCards(players.length)).clamp(1, SkullKingGameParameters.nbMaxCards)
+          ? (maxNbCards ?? SkullKingGame.getDefaultMaxNbCards(players.length)).clamp(
+              1,
+              SkullKingGameParameters.nbMaxCards,
+            )
           : SkullKingGameParameters.nbMaxCards,
     );
     int nbRounds = parameters.mode.nbCards.length;

@@ -60,9 +60,7 @@ class PlayerPalette extends StatelessWidget {
           width: double.infinity,
           height: rowHeight,
           alignment: Alignment.center,
-          child: isAddButton
-              ? _buildIconAndText(context, foreground)
-              : _buildText(item.name, foreground),
+          child: isAddButton ? _buildIconAndText(context, foreground) : _buildText(item.name, foreground),
         ),
       ),
     );
