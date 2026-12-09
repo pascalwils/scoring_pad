@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../common/logger.dart';
 import '../../data/models/game_state.dart';
 import '../../l10n/app_localizations.dart';
+import '../error_report_prompt.dart';
 import '../game_catalog_ui_repositories.dart';
 import '../managers/current_game_manager.dart';
 import '../widgets/buttons_menu.dart';
@@ -23,6 +28,14 @@ class MainScreen extends WatchingWidget {
     AppLocalizations tr = AppLocalizations.of(context);
 
     callOnce((_) => di<CurrentGameManager>().resumeCurrentGame());
+    // After an error in a previous use, offer to report it, once the screen is shown
+    callOnce((context) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
+          unawaited(offerErrorReport(context, log: errorLog, prefs: di<PrefServiceShared>()));
+        }
+      });
+    });
 
     final currentGame = watchValue((CurrentGameManager m) => m.currentGame);
 

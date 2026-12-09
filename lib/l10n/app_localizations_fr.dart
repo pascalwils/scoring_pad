@@ -367,6 +367,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aboutViewReadme => 'Ouvrir Readme';
 
   @override
+  String get aboutErrorReport => 'Rapport d\'erreurs';
+
+  @override
+  String get aboutErrorReportNone => 'Aucune erreur enregistrée';
+
+  @override
+  String aboutErrorReportCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count erreurs enregistrées, appuyer pour les partager',
+      one: '1 erreur enregistrée, appuyer pour la partager',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aboutErrorReportDelete => 'Supprimer le rapport d\'erreurs';
+
+  @override
+  String get aboutErrorReportDeleteMessage =>
+      'Voulez-vous vraiment supprimer les erreurs enregistrées ? Cette opération est irréversible.';
+
+  @override
+  String get errorReportPromptTitle => 'Un problème a été détecté';
+
+  @override
+  String get errorReportPromptMessage =>
+      'L\'application a rencontré une erreur depuis votre dernier rapport. Voulez-vous envoyer le rapport par mail pour aider à la corriger ?';
+
+  @override
+  String get errorReportPromptLater => 'Plus tard';
+
+  @override
+  String get errorReportPromptSend => 'Envoyer';
+
+  @override
   String aboutVersion(String version, String build) {
     return 'Version $version, build n°$build';
   }

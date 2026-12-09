@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Error report: in release builds, unhandled errors are recorded in a local file (nothing is sent automatically). The about screen shares or deletes it, and the application offers to send it by email at the next start after an error.
+
 ### Changed
 
 ### Removed

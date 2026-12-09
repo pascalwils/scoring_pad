@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 
 import 'app_router.dart';
+import 'common/error_log.dart';
+import 'common/logger.dart';
 import 'injection.dart';
 import 'l10n/app_localizations.dart';
 import 'settings/pref_keys.dart';
@@ -11,6 +14,10 @@ import 'settings/pref_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kReleaseMode) {
+    // Before anything else, to keep the errors of the start of the application too
+    installErrorReporting(errorLog);
+  }
 
   await setupDependencies();
 

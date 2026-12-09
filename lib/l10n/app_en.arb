@@ -173,6 +173,22 @@
   "appDescriptionLine2": "No need for paper, pencil or calculator, the application lets you count everything, every time.",
   "aboutOpenSourceLicenses": "Open source Licenses",
   "aboutViewReadme": "View Readme",
+  "aboutErrorReport": "Error report",
+  "aboutErrorReportNone": "No error recorded",
+  "aboutErrorReportCount": "{count, plural, one{1 error recorded, tap to share it} other{{count} errors recorded, tap to share them}}",
+  "@aboutErrorReportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutErrorReportDelete": "Delete the error report",
+  "aboutErrorReportDeleteMessage": "Do you really want to delete the recorded errors? This action is irreversible.",
+  "errorReportPromptTitle": "A problem was detected",
+  "errorReportPromptMessage": "The application met an error since your last report. Do you want to send the report by email to help fix it?",
+  "errorReportPromptLater": "Later",
+  "errorReportPromptSend": "Send",
   "aboutVersion": "Version {version}, build #{build}",
   "@aboutVersion": {
     "placeholders": {

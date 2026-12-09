@@ -52,6 +52,7 @@ dependencies:
   cupertino_icons: ^2.0.0
   listen_it: ^6.0.0
   path_provider: ^2.1.6
+  flutter_email_sender: ^11.2.0
 
 dev_dependencies:
   flutter_test:

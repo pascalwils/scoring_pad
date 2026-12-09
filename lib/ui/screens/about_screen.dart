@@ -2,7 +2,10 @@ import 'package:about/about.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../common/logger.dart';
 import '../../pubspec.dart';
+import '../error_report_sharing.dart';
+import '../widgets/error_report_tile.dart';
 import '../../l10n/app_localizations.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -52,6 +55,10 @@ class AboutScreen extends StatelessWidget {
           icon: const Icon(Icons.all_inclusive),
         ),
         LicensesPageListTile(title: Text(tr.aboutOpenSourceLicenses), icon: const Icon(Icons.favorite)),
+        ErrorReportTile(
+          log: errorLog,
+          share: (errors, subject) => sendErrorReport(errors, subject: subject),
+        ),
       ],
     );
   }

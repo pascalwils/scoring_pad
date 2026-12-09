@@ -5,6 +5,9 @@ const String uiColorPrefKey = "ui_color";
 const String graphCurveShapePrefKey = "graph_curve_shape";
 const String localePrefKey = "locale";
 
+/// Time of the most recent error that the user was already asked to report (an ISO 8601 text, empty at first)
+const String errorReportAcknowledgedPrefKey = "error_report_acknowledged";
+
 // Skullking
 
 const String skModePrefKey = "sk_mode";

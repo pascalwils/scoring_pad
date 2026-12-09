@@ -740,6 +740,60 @@ abstract class AppLocalizations {
   /// **'View Readme'**
   String get aboutViewReadme;
 
+  /// No description provided for @aboutErrorReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Error report'**
+  String get aboutErrorReport;
+
+  /// No description provided for @aboutErrorReportNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No error recorded'**
+  String get aboutErrorReportNone;
+
+  /// No description provided for @aboutErrorReportCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 error recorded, tap to share it} other{{count} errors recorded, tap to share them}}'**
+  String aboutErrorReportCount(int count);
+
+  /// No description provided for @aboutErrorReportDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the error report'**
+  String get aboutErrorReportDelete;
+
+  /// No description provided for @aboutErrorReportDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you really want to delete the recorded errors? This action is irreversible.'**
+  String get aboutErrorReportDeleteMessage;
+
+  /// No description provided for @errorReportPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A problem was detected'**
+  String get errorReportPromptTitle;
+
+  /// No description provided for @errorReportPromptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The application met an error since your last report. Do you want to send the report by email to help fix it?'**
+  String get errorReportPromptMessage;
+
+  /// No description provided for @errorReportPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get errorReportPromptLater;
+
+  /// No description provided for @errorReportPromptSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get errorReportPromptSend;
+
   /// No description provided for @aboutVersion.
   ///
   /// In en, this message translates to:

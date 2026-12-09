@@ -16,6 +16,7 @@ Future<PrefServiceShared> prefServiceInit() async {
       uiColorPrefKey: Colors.blue.toARGB32(),
       graphCurveShapePrefKey: GraphCurveShape.curved.name,
       localePrefKey: PrefLocale.fromCurrentLocale().getId(),
+      errorReportAcknowledgedPrefKey: '',
       // skullking
       skModePrefKey: SkullKingGameMode.regular.name,
       skRulesPrefKey: SkullKingRules.initial.name,
