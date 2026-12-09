@@ -3,21 +3,21 @@
 // ignore_for_file: public_member_api_docs, constant_identifier_names, avoid_classes_with_only_static_members, avoid_redundant_argument_values
 
 mixin Pubspec {
-  static final buildDate = DateTime.utc(2026, 12, 6, 21, 8, 37);
+  static final buildDate = DateTime.utc(2026, 12, 9, 20, 59, 41);
 
   static const name = 'scoring_pad';
 
   static const publish_to = 'none';
 
-  static const versionFull = '2.0.0';
+  static const versionFull = '2.1.0';
 
-  static const version = '2.0.0';
+  static const version = '2.1.0';
 
-  static const versionSmall = '2.0';
+  static const versionSmall = '2.1';
 
   static const versionMajor = 2;
 
-  static const versionMinor = 0;
+  static const versionMinor = 1;
 
   static const versionPatch = 0;
 
@@ -70,6 +70,7 @@ mixin Pubspec {
     'cupertino_icons': '^2.0.0',
     'listen_it': '^6.0.0',
     'path_provider': '^2.1.6',
+    'flutter_email_sender': '^11.2.0',
   };
 
   static const dev_dependencies = <dynamic, dynamic>{

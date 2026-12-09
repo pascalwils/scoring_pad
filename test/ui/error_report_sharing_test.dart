@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:scoring_pad/pubspec.dart';
 import 'package:scoring_pad/ui/error_report_sharing.dart';
 
 void main() {
@@ -25,7 +26,7 @@ void main() {
 
   test('the report starts with the versions of the application and of the system', () {
     final report = buildErrorReport(errors);
-    expect(report, startsWith('Scoring Pad 2.0.0 (build 0)\n'));
+    expect(report, startsWith('Scoring Pad ${Pubspec.version} (build ${Pubspec.versionBuild})\n'));
     expect(report, endsWith(errors));
   });
 
@@ -35,7 +36,7 @@ void main() {
     final email = emails.single;
     expect(email.recipients, ['reports@example.com']);
     expect(email.subject, 'Scoring Pad - Error report');
-    expect(email.body, startsWith('Scoring Pad 2.0.0'));
+    expect(email.body, startsWith('Scoring Pad ${Pubspec.version}'));
     final attachment = email.attachments.single;
     expect(attachment.fileName, errorReportFileName);
     expect(attachment.mimeType, 'text/plain');

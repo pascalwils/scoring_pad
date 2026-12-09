@@ -7,13 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-09
+
 ### Added
 
 - Error report: in release builds, unhandled errors are recorded in a local file (nothing is sent automatically). The about screen shares or deletes it, and the application offers to send it by email at the next start after an error.
 
 ### Changed
 
-### Removed
+- The Android release build is shrunk and obfuscated (R8).
+- The application icon is generated for Android and macOS from a single image.
 
 ## [2.0.0] - 2026-12-06
 
