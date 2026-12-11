@@ -1,4 +1,6 @@
-// Only to theme flutter_colorpicker, see _withFlutterTheme
+// Only to theme flutter_colorpicker, see _withFlutterTheme. The library is deprecated, but the package still reads its
+// theme: the import has to stay until the package uses material_ui, or is replaced.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart' as flutter_material show Theme, ThemeData;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
