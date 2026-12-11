@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The presentation of the application is readable with the dark theme.
 - Web: the scoreboard can be shared, or is downloaded when the browser cannot share it.
 - Web: the error report, which cannot be recorded in a browser, is not shown anymore. The errors stay in the console.
+- Web: the icons of the application, instead of the default ones of Flutter.
 
 ## [2.1.0] - 2026-12-09
 
