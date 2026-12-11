@@ -18,6 +18,13 @@ fun requiredKeystoreProperty(name: String): String =
     keystoreProperties.getProperty(name)?.takeIf { it.isNotBlank() }
         ?: throw GradleException("Missing '$name' in ${keystorePropertiesFile.path}")
 
+// Impeller, the rendering engine of Flutter, is used by default. For the devices that display badly with it, a version
+// without it can be built: `flutter build apk --release --android-project-arg=impeller=false`.
+// Flutter deprecated this opt-out: it will disappear in an upcoming version.
+val impellerProperty = providers.gradleProperty("impeller").getOrElse("true")
+val impellerEnabled = impellerProperty.toBooleanStrictOrNull()
+    ?: throw GradleException("The 'impeller' property must be 'true' or 'false', not '$impellerProperty'")
+
 android {
     namespace = "fr.pascalwils.scoring_pad"
     compileSdk = flutter.compileSdkVersion
@@ -36,6 +43,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["enableImpeller"] = impellerEnabled.toString()
     }
 
     signingConfigs {
