@@ -19,7 +19,10 @@ Talker createTalker({required bool enabled, ErrorLog? errorLog}) {
 /// The logger of the application: a single instance, shared by all the code.
 /// It is disabled in the release builds, which are the ones that are published: they only keep the errors,
 /// in the [errorLog].
-final talker = createTalker(enabled: !kReleaseMode, errorLog: kReleaseMode ? errorLog : null);
+final talker = createTalker(
+  enabled: !kReleaseMode,
+  errorLog: kReleaseMode && errorReportingSupported ? errorLog : null,
+);
 
 /// The errors of the release builds, that the user can share to report a problem
 final errorLog = ErrorLog.inApplicationSupport();

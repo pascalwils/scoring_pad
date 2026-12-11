@@ -5,6 +5,7 @@ import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../common/error_log.dart';
 import '../../common/logger.dart';
 import '../../data/models/game_state.dart';
 import '../../l10n/app_localizations.dart';
@@ -31,7 +32,7 @@ class MainScreen extends WatchingWidget {
     // After an error in a previous use, offer to report it, once the screen is shown
     callOnce((context) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) {
+        if (errorReportingSupported && context.mounted) {
           unawaited(offerErrorReport(context, log: errorLog, prefs: di<PrefServiceShared>()));
         }
       });

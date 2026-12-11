@@ -5,6 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:talker/talker.dart';
 
+/// The errors are recorded in a file: not in a browser, which has none. There, the report is not offered, and the errors
+/// are left to the console of the browser.
+const errorReportingSupported = !kIsWeb;
+
 /// The errors that happened in a release build, kept in a file of the device.
 ///
 /// Nothing is sent: there is no network access. The user can share the report to tell about a problem.

@@ -2,10 +2,12 @@ import 'package:about/about.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../common/error_log.dart';
 import '../../common/logger.dart';
 import '../../pubspec.dart';
 import '../error_report_sharing.dart';
 import '../widgets/error_report_tile.dart';
+import 'readme_screen.dart';
 import '../../l10n/app_localizations.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -16,7 +18,6 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppLocalizations tr = AppLocalizations.of(context);
-    Locale currentLocale = Localizations.localeOf(context);
     return AboutPage(
       scaffoldBuilder: (_, _, child) {
         return Scaffold(
@@ -49,24 +50,19 @@ class AboutScreen extends StatelessWidget {
       ),
       applicationLegalese: 'Copyright © Pascal WILS, {{ year }}',
       children: <Widget>[
-        MarkdownPageListTile(
-          filename: _getReadMeFilename(currentLocale),
+        ListTile(
+          leading: const Icon(Icons.all_inclusive),
           title: Text(tr.aboutViewReadme),
-          icon: const Icon(Icons.all_inclusive),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/$path/${ReadmeScreen.path}'),
         ),
         LicensesPageListTile(title: Text(tr.aboutOpenSourceLicenses), icon: const Icon(Icons.favorite)),
-        ErrorReportTile(
-          log: errorLog,
-          share: (errors, subject) => sendErrorReport(errors, subject: subject),
-        ),
+        if (errorReportingSupported)
+          ErrorReportTile(
+            log: errorLog,
+            share: (errors, subject) => sendErrorReport(errors, subject: subject),
+          ),
       ],
     );
-  }
-
-  String _getReadMeFilename(Locale locale) {
-    if (locale.languageCode == "en") {
-      return "README.md";
-    }
-    return "README.$locale.md";
   }
 }

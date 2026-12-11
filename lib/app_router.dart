@@ -22,6 +22,7 @@ import 'ui/screens/standard_game/standard_game_round_edit_screen.dart';
 import 'ui/screens/standard_game/standard_game_end_screen.dart';
 import 'ui/screens/settings_screen.dart';
 import 'ui/screens/about_screen.dart';
+import 'ui/screens/readme_screen.dart';
 
 import 'common/logger.dart';
 
@@ -96,7 +97,11 @@ class AppRouter {
           ),
           GoRoute(path: GamesListScreen.path, pageBuilder: _createBuilder(const GamesListScreen())),
           GoRoute(path: SettingsScreen.path, pageBuilder: _createBuilder(const SettingsScreen())),
-          GoRoute(path: AboutScreen.path, pageBuilder: _createBuilder(const AboutScreen())),
+          GoRoute(
+            path: AboutScreen.path,
+            pageBuilder: _createBuilder(const AboutScreen()),
+            routes: [GoRoute(path: ReadmeScreen.path, pageBuilder: _createBuilder(const ReadmeScreen()))],
+          ),
         ],
       ),
     ],

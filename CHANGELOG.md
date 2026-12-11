@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Android: a version without the Impeller rendering engine can be built, for the devices that display badly with it.
 
+### Fixed
+
+- The presentation of the application is readable with the dark theme.
+- Web: the scoreboard can be shared, or is downloaded when the browser cannot share it.
+- Web: the error report, which cannot be recorded in a browser, is not shown anymore. The errors stay in the console.
+
 ## [2.1.0] - 2026-12-09
 
 ### Added

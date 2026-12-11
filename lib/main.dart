@@ -14,7 +14,7 @@ import 'settings/pref_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (kReleaseMode) {
+  if (kReleaseMode && errorReportingSupported) {
     // Before anything else, to keep the errors of the start of the application too
     installErrorReporting(errorLog);
   }
