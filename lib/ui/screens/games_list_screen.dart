@@ -158,6 +158,8 @@ class GamesListScreen extends WatchingWidget {
       ..showSnackBar(
         SnackBar(
           content: Text(tr.gamesDeleted(games.length)),
+          // A snack bar with an action stays until it is used, unless told otherwise
+          persist: false,
           action: SnackBarAction(label: tr.undo, onPressed: () => unawaited(manager.undoRemove())),
         ),
       );

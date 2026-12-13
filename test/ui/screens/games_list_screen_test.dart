@@ -126,6 +126,19 @@ void main() {
     expect(await gamesRepository.getAll(), hasLength(3));
   });
 
+  testWidgets('the message of a deletion goes away by itself, the game stays deleted', (tester) async {
+    await pumpScreen(tester);
+    await tester.drag(find.byType(ListTile).first, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Game deleted'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Game deleted'), findsNothing);
+    expect(await gamesRepository.getAll(), hasLength(2));
+  });
+
   testWidgets('long press selects games and deletes them', (tester) async {
     await pumpScreen(tester);
 
