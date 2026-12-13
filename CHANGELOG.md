@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-13
+
 ### Added
 
 - Android: a version without the Impeller rendering engine can be built, for the devices that display badly with it.
+
+### Changed
+
+- The application is built with Flutter 3.50.2.
 
 ### Fixed
 
